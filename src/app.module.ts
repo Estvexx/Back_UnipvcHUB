@@ -6,6 +6,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ModelsModule } from './models/models.module';
 
+import { APP_FILTER } from '@nestjs/core';
+import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
+
+import { AcademicModule } from './modules/academic.module';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -19,9 +24,15 @@ import { ModelsModule } from './models/models.module';
       }),
     }),
 
-    ModelsModule,
+    AcademicModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_FILTER,
+      useClass: MongoExceptionFilter,
+    },
+  ],
 })
 export class AppModule {}
