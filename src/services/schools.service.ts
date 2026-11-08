@@ -9,6 +9,7 @@ import { Model } from 'mongoose';
 import { School, SchoolDocument } from '../models/school.schema';
 import { CreateSchoolDto } from '../dto/schools/create-school.dto';
 import { UpdateSchoolDto } from '../dto/schools/update-school.dto';
+import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
 
 @Injectable()
 export class SchoolsService {
@@ -21,12 +22,39 @@ export class SchoolsService {
     return this.schoolModel.create(dto);
   }
 
-  async findAll(): Promise<SchoolDocument[]> {
-    return this.schoolModel.find().sort({ name: 1 }).exec();
+  async findAll(query: ListSchoolsQueryDto) {
+    const { page, limit, sortBy, order } = query;
+
+    const filter = { active: true };
+    const skip = (page - 1) * limit;
+    const direction: 1 | -1 = order === 'asc' ? 1 : -1;
+
+    const [data, total] = await Promise.all([
+      this.schoolModel
+        .find(filter)
+        .sort({ [sortBy]: direction, _id: direction })
+        .skip(skip)
+        .limit(limit)
+        .exec(),
+
+      this.schoolModel.countDocuments(filter).exec(),
+    ]);
+
+    return {
+      data,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   }
 
   async findOne(id: string): Promise<SchoolDocument> {
-    const school = await this.schoolModel.findById(id).exec();
+    const school = await this.schoolModel
+      .findOne({ _id: id, active: true })
+      .exec();
 
     if (!school) {
       throw new NotFoundException('Escola não encontrada.');
@@ -43,8 +71,8 @@ export class SchoolsService {
     }
 
     const school = await this.schoolModel
-      .findByIdAndUpdate(
-        id,
+      .findOneAndUpdate(
+        { _id: id, active: true },
         { $set: dto },
         {
           new: true,
@@ -54,7 +82,7 @@ export class SchoolsService {
       .exec();
 
     if (!school) {
-      throw new NotFoundException('Escola não encontrada.');
+      throw new NotFoundException('Polo não encontrado ou inativo.');
     }
 
     return school;
@@ -62,5 +90,24 @@ export class SchoolsService {
 
   async remove(id: string): Promise<SchoolDocument> {
     return this.update(id, { active: false });
+  }
+
+  async restore(id: string): Promise<SchoolDocument> {
+    const school = await this.schoolModel
+      .findOneAndUpdate(
+        { _id: id, active: false },
+        { $set: { active: true } },
+        {
+          new: true,
+          runValidators: true,
+        },
+      )
+      .exec();
+
+    if (!school) {
+      throw new NotFoundException('Escola não encontrada ou já está ativa.');
+    }
+
+    return school;
   }
 }
