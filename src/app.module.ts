@@ -4,7 +4,6 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ModelsModule } from './models/models.module';
 
 import { APP_FILTER } from '@nestjs/core';
 import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
