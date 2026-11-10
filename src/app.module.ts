@@ -9,6 +9,7 @@ import { APP_FILTER } from '@nestjs/core';
 import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
 
 import { AcademicModule } from './modules/academic.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { AcademicModule } from './modules/academic.module';
     }),
 
     AcademicModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [

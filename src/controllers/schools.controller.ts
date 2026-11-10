@@ -15,6 +15,7 @@ import { CreateSchoolDto } from '../dto/schools/create-school.dto';
 import { UpdateSchoolDto } from '../dto/schools/update-school.dto';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
+import { Roles } from '../auth/decorators/roles.decorator';
 
 @ApiTags('Schools')
 @Controller('schools')
@@ -22,6 +23,7 @@ export class SchoolsController {
   constructor(private readonly schoolsService: SchoolsService) {}
 
   @Post()
+  @Roles('admin')
   @ApiOperation({ summary: 'Criar uma escola' })
   create(@Body() dto: CreateSchoolDto) {
     return this.schoolsService.create(dto);
@@ -40,6 +42,7 @@ export class SchoolsController {
   }
 
   @Patch(':id')
+  @Roles('admin')
   @ApiOperation({ summary: 'Atualizar uma escola' })
   update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -49,12 +52,14 @@ export class SchoolsController {
   }
 
   @Delete(':id')
+  @Roles('admin')
   @ApiOperation({ summary: 'Desativar uma escola' })
   remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.schoolsService.remove(id);
   }
 
   @Patch(':id/restore')
+  @Roles('admin')
   @ApiOperation({ summary: 'Reativar uma escola' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
     return this.schoolsService.restore(id);
