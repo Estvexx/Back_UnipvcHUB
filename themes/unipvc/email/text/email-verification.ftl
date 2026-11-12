@@ -1,4 +1,4 @@
-Confirma o teu email<#if user.firstName?has_content>, ${user.firstName}</#if>
+Confirma o teu email<#if user.username?has_content>, ${user.username}</#if>
 
 Falta pouco! Usa o link abaixo para confirmares o teu endereço de email e ativares a tua conta:
 

@@ -1,7 +1,7 @@
 <#import "template.ftl" as layout>
 <@layout.emailLayout>
   <h1 style="margin:0 0 12px 0;font-size:24px;line-height:30px;font-weight:700;color:#FFFFFF;">
-    Confirma o teu email<#if user.firstName?has_content>, ${user.firstName}</#if>
+    Confirma o teu email<#if user.username?has_content>, ${user.username}</#if>
   </h1>
 
   <p style="margin:0 0 28px 0;font-size:15px;line-height:24px;color:#8A8A90;">
