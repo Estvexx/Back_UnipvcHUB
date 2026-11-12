@@ -38,7 +38,11 @@ services:
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Define KEYCLOAK_DB_PASSWORD}
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?Define KEYCLOAK_ADMIN_USERNAME}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Define KEYCLOAK_ADMIN_PASSWORD}
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM:?Define KEYCLOAK_REALM}
+      KEYCLOAK_CLIENT: ${KEYCLOAK_CLIENT:?Define KEYCLOAK_CLIENT}
+      UNIPVC_TEST_STAFF_EMAIL: ${UNIPVC_TEST_STAFF_EMAIL:-}
     volumes:
+      - ./keycloak-role-listener/target/role-listener.jar:/opt/keycloak/providers/role-listener.jar
       - ./themes:/opt/keycloak/themes
     depends_on:
       keycloak-db:
