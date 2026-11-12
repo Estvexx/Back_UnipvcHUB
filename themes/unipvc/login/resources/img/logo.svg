@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Símbolo UNIPVC Hub</title>
+  <desc id="desc">Cubo isométrico em amarelo, âmbar e cinzento-carvão, com três nós ligados a um ponto central branco.</desc>
+  <path fill="#161616" d="M0 0H256V256H0Z"/>
+  <path fill="#FFAB0F" d="M128 46L199 87V169L128 210L57 169V87Z"/>
+  <path fill="#FFCC00" d="M128 46L199 87L128 128L57 87Z"/>
+  <path fill="#383838" d="M199 87V169L128 210V128Z"/>
+  <g fill="#383838">
+    <path d="M128 69V128L76 158M128 128L180 158" fill="none" stroke="#383838" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="128" cy="128" r="15.5"/>
+    <circle cx="128" cy="69" r="13.5"/>
+    <circle cx="76" cy="158" r="13.5"/>
+    <circle cx="180" cy="158" r="13.5"/>
+  </g>
+  <g fill="#FFFFFF">
+    <path d="M128 69V128L76 158M128 128L180 158" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="128" cy="128" r="12.5"/>
+    <circle cx="128" cy="69" r="10.5"/>
+    <circle cx="76" cy="158" r="10.5"/>
+    <circle cx="180" cy="158" r="10.5"/>
+  </g>
+</svg>
