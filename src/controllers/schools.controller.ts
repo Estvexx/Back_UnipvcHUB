@@ -23,7 +23,7 @@ export class SchoolsController {
   constructor(private readonly schoolsService: SchoolsService) {}
 
   @Post()
-  @Roles('admin')
+  @Roles('admin', 'staff')
   @ApiOperation({ summary: 'Criar uma escola' })
   create(@Body() dto: CreateSchoolDto) {
     return this.schoolsService.create(dto);
