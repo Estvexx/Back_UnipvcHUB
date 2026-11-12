@@ -4,7 +4,12 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ModelsModule } from './models/models.module';
+
+import { APP_FILTER } from '@nestjs/core';
+import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
+
+import { AcademicModule } from './modules/academic.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -19,9 +24,16 @@ import { ModelsModule } from './models/models.module';
       }),
     }),
 
-    ModelsModule,
+    AcademicModule,
+    AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_FILTER,
+      useClass: MongoExceptionFilter,
+    },
+  ],
 })
 export class AppModule {}
