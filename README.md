@@ -69,6 +69,21 @@ disciplinas inativas. Novas operações de escrita em cursos, disciplinas e
 espaços devem coordenar-se com o estado do polo para evitar criações
 concorrentes durante a cascata.
 
+### Perfil de utilizador
+
+O Keycloak gere a autenticação e as credenciais. O token de acesso validado
+tem de incluir `sub`, `preferred_username` e `email` para criar o perfil local;
+configura os mappers do cliente Keycloak para disponibilizar estas claims.
+Os papéis são lidos dos papéis do cliente configurado em `KEYCLOAK_AUDIENCE`.
+
+Após autenticação, os estudantes sem perfil podem consultar polos e cursos
+ativos e usar `GET /users/me` e `POST /users/me`. Para completar o perfil,
+enviam `courseId`, `academicYear` (1 a 6) e `isErasmus` (booleano).
+`GET /users/me` devolve 404 até o perfil existir; as restantes operações
+protegidas devolvem 403 enquanto o perfil não estiver completo. Depois,
+`PATCH /users/me` permite alterar os dados académicos. Contas `staff` e `admin`
+recebem automaticamente um perfil local sem dados académicos.
+
 ```bash
 $ npm install
 ```

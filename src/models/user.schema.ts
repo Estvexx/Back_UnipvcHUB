@@ -15,22 +15,30 @@ export class User {
   @Prop({ required: true, trim: true, unique: true })
   keycloakId!: string;
 
+  @Prop({ required: true, trim: true })
+  username!: string;
+
+  @Prop({ required: true, trim: true })
+  email!: string;
+
   @Prop({
     type: MongooseSchema.Types.ObjectId,
     ref: 'Course',
-    required: true,
   })
-  courseId!: Types.ObjectId;
+  courseId?: Types.ObjectId;
 
   @Prop({
-    required: true,
     min: 1,
+    max: 6,
     validate: {
       validator: Number.isInteger,
       message: 'O ano curricular deve ser um número inteiro.',
     },
   })
-  academicYear!: number;
+  academicYear?: number;
+
+  @Prop({ type: Boolean })
+  isErasmus?: boolean;
 
   @Prop({
     required: true,
@@ -39,8 +47,8 @@ export class User {
   })
   //pending - situação académica por verificar
   //active - validado como estudante
-  //former_student - aluno que já terminou e agora só tem acesso a algumas coisas
-  academicStatus!: 'pending' | 'active' | 'former_student';
+  //alumni - aluno que já terminou e agora só tem acesso a algumas coisas
+  academicStatus!: 'pending' | 'active' | 'alumni';
 
   created_at!: Date;
   updated_at!: Date;
