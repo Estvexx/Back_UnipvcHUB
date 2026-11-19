@@ -58,17 +58,17 @@ export class SchoolsController {
     return this.schoolsService.update(id, dto);
   }
 
-  @Delete(':id')
-  @Roles('admin')
-  @ApiOperation({ summary: 'Desativar um polo' })
-  remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.schoolsService.remove(id);
-  }
-
   @Patch(':id/restore')
   @Roles('admin')
   @ApiOperation({ summary: 'Reativar um polo' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
     return this.schoolsService.restore(id);
+  }
+
+  @Delete(':id')
+  @Roles('admin')
+  @ApiOperation({ summary: 'Desativar um polo' })
+  remove(@Param('id', ParseObjectIdPipe) id: string) {
+    return this.schoolsService.remove(id);
   }
 }
