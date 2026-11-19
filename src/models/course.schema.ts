@@ -2,6 +2,12 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
 
 export type CourseDocument = HydratedDocument<Course>;
+export const COURSE_DEGREES = [
+  'CTeSP',
+  'Licenciatura',
+  'Mestrado',
+  'Doutoramento',
+] as const;
 
 @Schema({
   collection: 'courses',
@@ -25,8 +31,8 @@ export class Course {
   })
   schoolId!: Types.ObjectId; // polo da UNI
 
-  @Prop({ required: true, trim: true })
-  degree!: string;
+  @Prop({ type: String, required: true, trim: true, enum: COURSE_DEGREES })
+  degree!: (typeof COURSE_DEGREES)[number];
 
   @Prop({ required: true, trim: true })
   sourceUrl!: string; // aqui guardo o link responsável para o webscrapper

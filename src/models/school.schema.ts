@@ -12,10 +12,18 @@ export type SchoolDocument = HydratedDocument<School>;
   },
 })
 export class School {
-  @Prop({ required: true, trim: true, unique: true })
+  @Prop({ required: true, trim: true, minlength: 7, maxlength: 100 })
   name!: string;
 
-  @Prop({ required: true, trim: true, uppercase: true, unique: true })
+  @Prop({
+    required: true,
+    trim: true,
+    uppercase: true,
+    unique: true,
+    minlength: 2,
+    maxlength: 8,
+    match: /^[A-Z]+$/,
+  })
   code!: string;
 
   @Prop({ required: true, default: true })
@@ -26,3 +34,12 @@ export class School {
 }
 
 export const SchoolSchema = SchemaFactory.createForClass(School);
+
+SchoolSchema.index(
+  { name: 1 },
+  {
+    name: 'school_name_unique_insensitive',
+    unique: true,
+    collation: { locale: 'pt', strength: 1 }, // strength 1 basicamente garante unicidade ignorando acentos e min e maisculos
+  },
+);

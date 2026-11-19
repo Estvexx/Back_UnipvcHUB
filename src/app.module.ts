@@ -2,8 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { HealthController } from './controllers/health.controller';
 
 import { APP_FILTER } from '@nestjs/core';
 import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
@@ -27,9 +26,8 @@ import { AuthModule } from './auth/auth.module';
     AcademicModule,
     AuthModule,
   ],
-  controllers: [AppController],
+  controllers: [HealthController],
   providers: [
-    AppService,
     {
       provide: APP_FILTER,
       useClass: MongoExceptionFilter,

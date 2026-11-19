@@ -64,6 +64,9 @@ export class Space {
   })
   status!: 'open' | 'closed';
 
+  @Prop({ required: true, default: true })
+  active!: boolean;
+
   created_at!: Date;
   updated_at!: Date;
 }
