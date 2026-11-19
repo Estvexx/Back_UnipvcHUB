@@ -1,0 +1,135 @@
+import { NotFoundException } from '@nestjs/common';
+import { Connection, Model, Types } from 'mongoose';
+import { SchoolsService } from '../../src/services/schools.service';
+import { School } from '../../src/models/school.schema';
+import { Course } from '../../src/models/course.schema';
+import { Subject } from '../../src/models/subject.schema';
+import { Space } from '../../src/models/space.schema';
+import { ListSchoolsQueryDto } from '../../src/dto/schools/list-schools-query.dto';
+
+describe('SchoolsService', () => {
+  const id = new Types.ObjectId();
+  const courseId = new Types.ObjectId();
+  const exec = (value: unknown) => ({
+    exec: jest.fn().mockResolvedValue(value),
+  });
+  let service: SchoolsService;
+  let school: {
+    findOneAndUpdate: jest.Mock;
+    find: jest.Mock;
+    countDocuments: jest.Mock;
+  };
+  let course: { find: jest.Mock; updateMany: jest.Mock };
+  let subject: { updateMany: jest.Mock };
+  let space: { updateMany: jest.Mock };
+  let session: { withTransaction: jest.Mock; endSession: jest.Mock };
+
+  beforeEach(() => {
+    session = {
+      withTransaction: jest.fn((callback: () => Promise<unknown>) =>
+        callback(),
+      ),
+      endSession: jest.fn().mockResolvedValue(undefined),
+    };
+    school = {
+      findOneAndUpdate: jest.fn().mockReturnValue(exec({ _id: id })),
+      find: jest.fn(),
+      countDocuments: jest.fn(),
+    };
+    course = {
+      find: jest.fn().mockReturnValue({
+        select: () => ({
+          session: () => ({ lean: () => exec([{ _id: courseId }]) }),
+        }),
+      }),
+      updateMany: jest.fn().mockReturnValue(exec({})),
+    };
+    subject = { updateMany: jest.fn().mockReturnValue(exec({})) };
+    space = { updateMany: jest.fn().mockReturnValue(exec({})) };
+    service = new SchoolsService(
+      school as unknown as Model<School>,
+      course as unknown as Model<Course>,
+      subject as unknown as Model<Subject>,
+      space as unknown as Model<Space>,
+      {
+        startSession: jest.fn().mockResolvedValue(session),
+      } as unknown as Connection,
+    );
+  });
+
+  it('desativa os descendentes ativos na mesma transação', async () => {
+    await service.remove(id.toString());
+    const changes = { $set: { active: false } };
+    expect(course.find).toHaveBeenCalledWith({ schoolId: id, active: true });
+    expect(subject.updateMany).toHaveBeenCalledWith(
+      { courseId: { $in: [courseId] }, active: true },
+      changes,
+      { session },
+    );
+    expect(course.updateMany).toHaveBeenCalledWith(
+      { schoolId: id, active: true },
+      changes,
+      { session },
+    );
+    expect(space.updateMany).toHaveBeenCalledWith(
+      { schoolId: id, active: { $ne: false } },
+      changes,
+      { session },
+    );
+    expect(session.endSession).toHaveBeenCalled();
+  });
+
+  it('restaura apenas o polo, mantendo os descendentes inativos', async () => {
+    await service.restore(id.toString());
+    expect(school.findOneAndUpdate).toHaveBeenCalledWith(
+      { _id: id.toString(), active: false },
+      { $set: { active: true } },
+      { new: true, runValidators: true },
+    );
+    for (const model of [course, subject, space]) {
+      expect(model.updateMany).not.toHaveBeenCalled();
+    }
+    expect(session.withTransaction).not.toHaveBeenCalled();
+  });
+
+  it('rejeita o restauro de um polo inexistente ou ativo', async () => {
+    school.findOneAndUpdate.mockReturnValue(exec(null));
+    await expect(service.restore(id.toString())).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+  });
+
+  it('não altera descendentes quando o polo não existe', async () => {
+    school.findOneAndUpdate.mockReturnValue(exec(null));
+    await expect(service.remove(id.toString())).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+    expect(course.updateMany).not.toHaveBeenCalled();
+    expect(session.endSession).toHaveBeenCalled();
+  });
+
+  it('propaga falhas e termina a sessão', async () => {
+    subject.updateMany.mockReturnValue({
+      exec: jest.fn().mockRejectedValue(new Error('falha')),
+    });
+    await expect(service.remove(id.toString())).rejects.toThrow('falha');
+    expect(course.updateMany).not.toHaveBeenCalled();
+    expect(session.endSession).toHaveBeenCalled();
+  });
+
+  it('filtra polos inativos na listagem administrativa', async () => {
+    const chain = {
+      sort: jest.fn(),
+      skip: jest.fn(),
+      limit: jest.fn(),
+      exec: jest.fn().mockResolvedValue([]),
+    };
+    chain.sort.mockReturnValue(chain);
+    chain.skip.mockReturnValue(chain);
+    chain.limit.mockReturnValue(chain);
+    school.find.mockReturnValue(chain);
+    school.countDocuments.mockReturnValue(exec(0));
+    await service.findAll(new ListSchoolsQueryDto(), false);
+    expect(school.find).toHaveBeenCalledWith({ active: false });
+  });
+});

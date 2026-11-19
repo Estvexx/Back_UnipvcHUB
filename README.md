@@ -27,6 +27,40 @@
 
 ## Project setup
 
+### MongoDB e transações
+
+A desativação de polos usa transações para evitar alterações parciais. O
+`compose.yaml` configura um replica set local de um único membro, preservando
+o volume `mongo_data` e a autenticação. A cascata desativa os cursos ativos e
+as suas disciplinas, bem como os espaços do polo. O restauro reativa apenas o
+polo.
+
+Antes de arrancar:
+
+1. Define `MONGO_REPLICA_KEY` no `.env` com uma chave aleatória base64 de
+   64 a 1024 caracteres. Por exemplo, gera-a localmente com
+   `openssl rand -base64 756` e coloca o resultado numa única linha. Não
+   partilhes nem registes a chave.
+2. Acrescenta `replicaSet=rs0` à `MONGODB_URI` no `.env`, como no
+   `.env.example`. A configuração anunciada usa `127.0.0.1` e destina-se ao
+   backend executado na máquina, não noutro contentor.
+3. Executa `docker compose up -d mongo` e aguarda que o serviço fique
+   saudável com `docker compose ps`. A inicialização é automática e não
+   remove o volume. Mantém as credenciais do MongoDB já existente.
+
+A chave é criada num ficheiro temporário com permissões restritas em cada
+arranque. Não uses `docker compose down -v`: esse comando remove os volumes.
+
+Os espaços antigos sem o campo `active` são considerados ativos pela cascata.
+Os novos tipos de formação aceites em `Course.degree` são `CTeSP`,
+`Licenciatura`, `Mestrado` e `Doutoramento`; dados existentes com outros
+valores devem ser revistos antes de serem atualizados com validação.
+
+Quando forem implementadas consultas de notas, estas devem excluir notas de
+disciplinas inativas. Novas operações de escrita em cursos, disciplinas e
+espaços devem coordenar-se com o estado do polo para evitar criações
+concorrentes durante a cascata.
+
 ```bash
 $ npm install
 ```

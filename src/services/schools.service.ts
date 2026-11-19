@@ -3,29 +3,39 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import { Connection, Model } from 'mongoose';
 
 import { School, SchoolDocument } from '../models/school.schema';
 import { CreateSchoolDto } from '../dto/schools/create-school.dto';
 import { UpdateSchoolDto } from '../dto/schools/update-school.dto';
 import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
+import { Course } from '../models/course.schema';
+import { Subject } from '../models/subject.schema';
+import { Space } from '../models/space.schema';
 
 @Injectable()
 export class SchoolsService {
   constructor(
     @InjectModel(School.name)
     private readonly schoolModel: Model<School>,
+    @InjectModel(Course.name)
+    private readonly courseModel: Model<Course>,
+    @InjectModel(Subject.name)
+    private readonly subjectModel: Model<Subject>,
+    @InjectModel(Space.name)
+    private readonly spaceModel: Model<Space>,
+    @InjectConnection() private readonly connection: Connection,
   ) {}
 
   async create(dto: CreateSchoolDto): Promise<SchoolDocument> {
     return this.schoolModel.create(dto);
   }
 
-  async findAll(query: ListSchoolsQueryDto) {
+  async findAll(query: ListSchoolsQueryDto, active = true) {
     const { page, limit, sortBy, order } = query;
 
-    const filter = { active: true };
+    const filter = { active };
     const skip = (page - 1) * limit;
     const direction: 1 | -1 = order === 'asc' ? 1 : -1;
 
@@ -57,7 +67,7 @@ export class SchoolsService {
       .exec();
 
     if (!school) {
-      throw new NotFoundException('Escola não encontrada.');
+      throw new NotFoundException('Polo não encontrada.');
     }
 
     return school;
@@ -89,7 +99,54 @@ export class SchoolsService {
   }
 
   async remove(id: string): Promise<SchoolDocument> {
-    return this.update(id, { active: false });
+    const session = await this.connection.startSession();
+    try {
+      return await session.withTransaction(async () => {
+        const school = await this.schoolModel
+          .findOneAndUpdate(
+            { _id: id, active: true },
+            { $set: { active: false } },
+            { new: true, session },
+          )
+          .exec();
+        if (!school) {
+          throw new NotFoundException('Polo não encontrado ou inativo.');
+        }
+
+        const courses = await this.courseModel
+          .find({ schoolId: school._id, active: true })
+          .select('_id')
+          .session(session)
+          .lean()
+          .exec();
+        const changes = { $set: { active: false } };
+        await this.subjectModel
+          .updateMany(
+            {
+              courseId: { $in: courses.map((course) => course._id) },
+              active: true,
+            },
+            changes,
+            { session },
+          )
+          .exec();
+        await this.courseModel
+          .updateMany({ schoolId: school._id, active: true }, changes, {
+            session,
+          })
+          .exec();
+        await this.spaceModel
+          .updateMany(
+            { schoolId: school._id, active: { $ne: false } },
+            changes,
+            { session },
+          )
+          .exec();
+        return school;
+      });
+    } finally {
+      await session.endSession();
+    }
   }
 
   async restore(id: string): Promise<SchoolDocument> {
@@ -97,17 +154,12 @@ export class SchoolsService {
       .findOneAndUpdate(
         { _id: id, active: false },
         { $set: { active: true } },
-        {
-          new: true,
-          runValidators: true,
-        },
+        { new: true, runValidators: true },
       )
       .exec();
-
     if (!school) {
-      throw new NotFoundException('Escola não encontrada ou já está ativa.');
+      throw new NotFoundException('Polo não encontrado ou já está ativo.');
     }
-
     return school;
   }
 }

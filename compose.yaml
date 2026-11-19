@@ -2,13 +2,26 @@ services:
   mongo:
     image: mongo:8.0
     restart: unless-stopped
+    entrypoint: ['bash', '/opt/unipvc/mongo-entrypoint.sh']
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all', '--keyFile', '/run/mongo-key/keyfile']
     ports:
       - '127.0.0.1:27017:27017'
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Define MONGO_ROOT_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Define MONGO_ROOT_PASSWORD}
+      MONGO_REPLICA_KEY: ${MONGO_REPLICA_KEY:?Define MONGO_REPLICA_KEY no ficheiro .env}
     volumes:
       - mongo_data:/data/db
+      - ./scripts/mongo-entrypoint.sh:/opt/unipvc/mongo-entrypoint.sh:ro
+      - ./scripts/mongo-healthcheck.js:/opt/unipvc/mongo-healthcheck.js:ro
+    tmpfs:
+      - /run/mongo-key
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--host', '127.0.0.1', '/opt/unipvc/mongo-healthcheck.js']
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
 
   keycloak-db:
     image: postgres:17

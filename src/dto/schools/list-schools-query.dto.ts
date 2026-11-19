@@ -12,7 +12,7 @@ export class ListSchoolsQueryDto {
   @Type(() => Number)
   @IsInt({ message: 'A página deve ser um número inteiro.' })
   @Min(1, { message: 'A página deve ser igual ou superior a 1.' })
-  page: number = 1;
+  readonly page: number = 1;
 
   @ApiPropertyOptional({
     description: 'Quantidade de escolas por página',
@@ -25,7 +25,7 @@ export class ListSchoolsQueryDto {
   @IsInt({ message: 'O limite deve ser um número inteiro.' })
   @Min(1, { message: 'O limite deve ser igual ou superior a 1.' })
   @Max(100, { message: 'O limite máximo é 100.' })
-  limit: number = 10;
+  readonly limit: number = 10;
 
   @ApiPropertyOptional({
     description: 'Campo utilizado para ordenar',
@@ -36,7 +36,7 @@ export class ListSchoolsQueryDto {
   @IsIn(['name', 'code', 'created_at', 'updated_at'], {
     message: 'Ordena por name, code, created_at ou updated_at.',
   })
-  sortBy: 'name' | 'code' | 'created_at' | 'updated_at' = 'name';
+  readonly sortBy: 'name' | 'code' | 'created_at' | 'updated_at' = 'name';
 
   @ApiPropertyOptional({
     description: 'Sentido da ordenação',
@@ -47,5 +47,5 @@ export class ListSchoolsQueryDto {
   @IsIn(['asc', 'desc'], {
     message: 'A ordem deve ser asc ou desc.',
   })
-  order: 'asc' | 'desc' = 'asc';
+  readonly order: 'asc' | 'desc' = 'asc';
 }
