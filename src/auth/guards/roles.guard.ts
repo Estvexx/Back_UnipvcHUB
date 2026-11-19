@@ -11,6 +11,7 @@ import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import type { AppRole } from '../decorators/roles.decorator';
 import type { AuthenticatedRequest } from './authentication.guard';
+import { getClientRoles } from '../client-roles';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -29,6 +30,7 @@ export class RolesGuard implements CanActivate {
       [context.getHandler(), context.getClass()],
     );
 
+    // se nao existir roles a rota está publica
     if (!requiredRoles?.length) {
       return true;
     }
@@ -39,15 +41,9 @@ export class RolesGuard implements CanActivate {
       throw new UnauthorizedException('É necessário iniciar sessão.');
     }
 
-    const resourceAccess = request.user.resource_access as
-      Record<string, { roles?: unknown }> | undefined;
+    const roles = getClientRoles(request.user, this.audience);
 
-    const roles = resourceAccess?.[this.audience]?.roles;
-
-    if (
-      !Array.isArray(roles) ||
-      !requiredRoles.some((role) => roles.includes(role))
-    ) {
+    if (!requiredRoles.some((role) => roles.includes(role))) {
       throw new ForbiddenException(
         'Não tens permissão para executar esta operação.',
       );
