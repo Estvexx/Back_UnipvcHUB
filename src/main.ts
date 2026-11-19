@@ -12,8 +12,6 @@ async function bootstrap() {
   const keycloakUrl =
     'http://localhost:8080/realms/unipvc-hub/protocol/openid-connect';
 
-  app.setGlobalPrefix('api');
-
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -47,7 +45,7 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, openApiConfig);
-  const healthOperation = document.paths['/api/health']?.get;
+  const healthOperation = document.paths['/health']?.get;
   if (healthOperation) {
     healthOperation.security = [];
   }
