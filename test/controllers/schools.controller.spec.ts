@@ -4,6 +4,10 @@ import { ListSchoolsQueryDto } from '../../src/dto/schools/list-schools-query.dt
 import { CreateSchoolDto } from '../../src/dto/schools/create-school.dto';
 import { UpdateSchoolDto } from '../../src/dto/schools/update-school.dto';
 import { SchoolSchema } from '../../src/models/school.schema';
+import { SchoolsController } from '../../src/controllers/schools.controller';
+import { SchoolsService } from '../../src/services/schools.service';
+import { ROLES_KEY } from '../../src/auth/decorators/roles.decorator';
+import { PATH_METADATA } from '@nestjs/common/constants';
 
 describe('DTOs de schools', () => {
   it('mantém as transformações e a validação dos DTOs de entrada', async () => {
@@ -90,5 +94,26 @@ describe('DTOs de schools', () => {
         ],
       ]),
     );
+  });
+});
+
+describe('Listagens de escolas', () => {
+  it('reserva a rota all para administradores e inclui polos inativos', async () => {
+    const findAll = jest.fn().mockResolvedValue(undefined);
+    const controller = new SchoolsController({
+      findAll,
+    } as unknown as SchoolsService);
+    const query = new ListSchoolsQueryDto();
+
+    await controller.findAll(query);
+    expect(findAll).toHaveBeenCalledWith(query);
+    await controller.findAllForAdmin(query);
+    expect(findAll).toHaveBeenCalledWith(query, true);
+    const handler = Object.getOwnPropertyDescriptor(
+      SchoolsController.prototype,
+      'findAllForAdmin',
+    )!.value as object;
+    expect(Reflect.getMetadata(PATH_METADATA, handler)).toBe('all');
+    expect(Reflect.getMetadata(ROLES_KEY, handler)).toEqual(['admin']);
   });
 });

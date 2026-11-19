@@ -32,10 +32,10 @@ export class SchoolsService {
     return this.schoolModel.create(dto);
   }
 
-  async findAll(query: ListSchoolsQueryDto, active = true) {
+  async findAll(query: ListSchoolsQueryDto, includeInactive = false) {
     const { page, limit, sortBy, order } = query;
 
-    const filter = { active };
+    const filter = includeInactive ? {} : { active: true };
     const skip = (page - 1) * limit;
     const direction: 1 | -1 = order === 'asc' ? 1 : -1;
 

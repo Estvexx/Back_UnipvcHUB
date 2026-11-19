@@ -30,16 +30,16 @@ export class SchoolsController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Listar polos ativas com paginação' })
+  @ApiOperation({ summary: 'Listar polos ativos com paginação' })
   findAll(@Query() query: ListSchoolsQueryDto) {
     return this.schoolsService.findAll(query);
   }
 
-  @Get('inactive')
+  @Get('all')
   @Roles('admin')
-  @ApiOperation({ summary: 'Listar polos inativos com paginação' })
-  findInactive(@Query() query: ListSchoolsQueryDto) {
-    return this.schoolsService.findAll(query, false);
+  @ApiOperation({ summary: 'Listar todos os polos com paginação' })
+  findAllForAdmin(@Query() query: ListSchoolsQueryDto) {
+    return this.schoolsService.findAll(query, true);
   }
 
   @Get(':id')

@@ -117,19 +117,26 @@ describe('SchoolsService', () => {
     expect(session.endSession).toHaveBeenCalled();
   });
 
-  it('filtra polos inativos na listagem administrativa', async () => {
-    const chain = {
-      sort: jest.fn(),
-      skip: jest.fn(),
-      limit: jest.fn(),
-      exec: jest.fn().mockResolvedValue([]),
-    };
-    chain.sort.mockReturnValue(chain);
-    chain.skip.mockReturnValue(chain);
-    chain.limit.mockReturnValue(chain);
-    school.find.mockReturnValue(chain);
-    school.countDocuments.mockReturnValue(exec(0));
-    await service.findAll(new ListSchoolsQueryDto(), false);
-    expect(school.find).toHaveBeenCalledWith({ active: false });
-  });
+  it.each([
+    [false, { active: true }],
+    [true, {}],
+  ])(
+    'usa o filtro adequado na listagem (inclui inativos: %s)',
+    async (includeInactive, filter) => {
+      const chain = {
+        sort: jest.fn(),
+        skip: jest.fn(),
+        limit: jest.fn(),
+        exec: jest.fn().mockResolvedValue([]),
+      };
+      chain.sort.mockReturnValue(chain);
+      chain.skip.mockReturnValue(chain);
+      chain.limit.mockReturnValue(chain);
+      school.find.mockReturnValue(chain);
+      school.countDocuments.mockReturnValue(exec(0));
+      await service.findAll(new ListSchoolsQueryDto(), includeInactive);
+      expect(school.find).toHaveBeenCalledWith(filter);
+      expect(school.countDocuments).toHaveBeenCalledWith(filter);
+    },
+  );
 });
