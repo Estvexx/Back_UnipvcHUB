@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateCourseDto } from '../dto/courses/create-course.dto';
 import { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';
@@ -29,6 +30,7 @@ export class CoursesController {
   }
 
   @Get()
+  @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Listar cursos ativos' })
   findAll(@Query() query: ListCoursesQueryDto) {
     return this.service.findAll(query);
@@ -42,6 +44,7 @@ export class CoursesController {
   }
 
   @Get(':id')
+  @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Consultar curso ativo' })
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.service.findOne(id);
