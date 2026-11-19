@@ -18,10 +18,18 @@ export const COURSE_DEGREES = [
   },
 })
 export class Course {
-  @Prop({ required: true, trim: true, unique: true })
+  @Prop({ required: true, trim: true, minlength: 7, maxlength: 100 })
   name!: string;
 
-  @Prop({ required: true, trim: true, unique: true })
+  @Prop({
+    required: true,
+    trim: true,
+    uppercase: true,
+    unique: true,
+    minlength: 2,
+    maxlength: 8,
+    match: /^[A-Z]+$/,
+  })
   code!: string;
 
   @Prop({
@@ -34,9 +42,6 @@ export class Course {
   @Prop({ type: String, required: true, trim: true, enum: COURSE_DEGREES })
   degree!: (typeof COURSE_DEGREES)[number];
 
-  @Prop({ required: true, trim: true })
-  sourceUrl!: string; // aqui guardo o link responsável para o webscrapper
-
   @Prop({ required: true, default: true })
   active!: boolean;
 
@@ -45,3 +50,11 @@ export class Course {
 }
 
 export const CourseSchema = SchemaFactory.createForClass(Course);
+CourseSchema.index(
+  { schoolId: 1, name: 1 },
+  {
+    name: 'course_school_name_unique',
+    unique: true,
+    collation: { locale: 'pt', strength: 1 },
+  },
+);
