@@ -56,13 +56,13 @@ Os novos tipos de formação aceites em `Course.degree` são `CTeSP`,
 `Licenciatura`, `Mestrado` e `Doutoramento`; dados existentes com outros
 valores devem ser revistos antes de serem atualizados com validação.
 
-O nome de um curso é único por polo, ignorando maiúsculas e acentos. Numa
-base de dados criada com o schema
+O nome de um curso é único por polo, e o nome de uma disciplina é único por
+curso, ignorando maiúsculas e acentos. Numa base de dados criada com o schema
 anterior, verifica os índices da coleção `courses`: o antigo índice único
 global `name_1`, se existir, tem de ser removido manualmente para permitir o
 mesmo nome em polos diferentes. Confirma também que os novos índices únicos
-foram criados. A alteração do schema não remove automaticamente o antigo
-campo `sourceUrl` de documentos já existentes.
+foram criados. A alteração dos schemas não remove automaticamente os antigos
+campos `sourceUrl` e `planYear` de documentos já existentes.
 
 Quando forem implementadas consultas de notas, estas devem excluir notas de
 disciplinas inativas. Novas operações de escrita em cursos, disciplinas e
