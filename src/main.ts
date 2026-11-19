@@ -47,6 +47,10 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, openApiConfig);
+  const healthOperation = document.paths['/api/health']?.get;
+  if (healthOperation) {
+    healthOperation.security = [];
+  }
 
   app.use(
     '/docs',

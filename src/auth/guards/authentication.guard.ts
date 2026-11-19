@@ -6,8 +6,10 @@ import {
 } from '@nestjs/common';
 import type { Request } from 'express';
 import type { JWTPayload } from 'jose';
+import { Reflector } from '@nestjs/core';
 
 import { TokenVerifierService } from '../token-verifier.service';
+import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
 export interface AuthenticatedRequest extends Request {
   user?: JWTPayload;
@@ -16,9 +18,20 @@ export interface AuthenticatedRequest extends Request {
 // verifica o header do authorization
 @Injectable()
 export class AuthenticationGuard implements CanActivate {
-  constructor(private readonly tokenVerifier: TokenVerifierService) {}
+  constructor(
+    private readonly tokenVerifier: TokenVerifierService,
+    private readonly reflector: Reflector,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (isPublic) {
+      return true;
+    }
+
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     const authorization = request.headers.authorization;
@@ -28,7 +41,6 @@ export class AuthenticationGuard implements CanActivate {
     }
 
     const match = /^Bearer\s+(\S+)$/i.exec(authorization);
-    console.log(match);
 
     if (!match) {
       throw new UnauthorizedException(
