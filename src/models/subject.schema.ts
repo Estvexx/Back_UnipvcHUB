@@ -19,12 +19,13 @@ export class Subject {
   })
   courseId!: Types.ObjectId;
 
-  @Prop({ required: true, trim: true })
+  @Prop({ required: true, trim: true, minlength: 7, maxlength: 100 })
   name!: string;
 
   @Prop({
     required: true,
     min: 1,
+    max: 6,
     validate: {
       validator: Number.isInteger,
       message: 'O ano curricular deve ser um número inteiro.',
@@ -32,11 +33,8 @@ export class Subject {
   })
   curricularYear!: number;
 
-  @Prop({ required: true, trim: true })
-  semester!: string;
-
-  @Prop({ required: true, trim: true })
-  planYear!: string;
+  @Prop({ required: true, type: Number, enum: [1, 2] })
+  semester!: number;
 
   @Prop({ required: true, default: true })
   active!: boolean;
@@ -46,3 +44,11 @@ export class Subject {
 }
 
 export const SubjectSchema = SchemaFactory.createForClass(Subject);
+SubjectSchema.index(
+  { courseId: 1, name: 1 },
+  {
+    name: 'subject_course_name_unique',
+    unique: true,
+    collation: { locale: 'pt', strength: 1 },
+  },
+);
