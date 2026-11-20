@@ -19,7 +19,7 @@ export class Subject {
   })
   courseId!: Types.ObjectId;
 
-  @Prop({ required: true, trim: true, minlength: 7, maxlength: 100 })
+  @Prop({ required: true, trim: true, minlength: 6, maxlength: 100 })
   name!: string;
 
   @Prop({
