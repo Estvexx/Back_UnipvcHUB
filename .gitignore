@@ -16,6 +16,10 @@ lerna-debug.log*
 # OS
 .DS_Store
 
+# Local files
+/AGENTS.md
+/uploads/
+
 # Tests
 /coverage
 /.nyc_output
