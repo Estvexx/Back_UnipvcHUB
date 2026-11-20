@@ -29,6 +29,7 @@ export class SubjectsController {
   }
 
   @Get()
+  @Roles('user')
   @ApiOperation({ summary: 'Listar disciplinas ativas' })
   findAll(@Query() query: ListSubjectsQueryDto) {
     return this.service.findAll(query);
