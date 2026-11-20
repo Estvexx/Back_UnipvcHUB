@@ -45,6 +45,32 @@ não zero. O token pode expirar durante a importação e terá de ser renovado.
 Os códigos dos cursos são siglas internas, não códigos oficiais da DGES.
 As disciplinas anuais são representadas no semestre 1. Os dados rejeitados
 pelas validações da API são indicados no relatório.
+### Apontamentos e anexos
+
+Os anexos são guardados localmente em `uploads/notes` por defeito. A pasta
+fica fora do Git e deve ser preservada e incluída nas cópias de segurança.
+`NOTES_UPLOAD_DIR`, `NOTES_MAX_IMAGES`, `NOTES_MAX_PDFS`,
+`NOTES_MAX_FILE_BYTES` e `NOTES_MAX_TOTAL_BYTES` configuram o diretório e os
+limites; os valores de tamanho são expressos em bytes. Só são aceites imagens
+JPEG, PNG e WebP e ficheiros PDF. O backend corre na máquina; se for colocado
+num contentor, é necessário montar um volume persistente para os anexos.
+
+As rotas de pré-visualização e download exigem autenticação. O frontend deve
+enviar o token ao obter o conteúdo; abrir um URL diretamente no navegador pode
+não enviar o header `Authorization`. A verificação do formato usa a assinatura
+do ficheiro, não substitui uma análise antivírus. Falhas de armazenamento podem
+deixar ficheiros órfãos ou remoções parciais; não há reconciliação automática.
+
+Para descarregar vários anexos num ZIP, usa `POST /notes/:id/download` com
+`{ "attachmentIds": ["<id-do-anexo>"] }`. Para descarregar todos os anexos,
+envia `{}` ou omite o corpo. Uma lista vazia é rejeitada; se um dos IDs ou
+ficheiros não existir, o pedido falha. Os nomes repetidos são diferenciados no
+ZIP. Para descarregar apenas um ficheiro, envia uma lista com o respetivo ID.
+
+Verificação manual: publicar com imagens e PDFs, testar limites e tipos
+inválidos, autorizações de autor e administrador, filtros, pré-visualização e
+download, desativação de disciplina/curso/polo, reativação administrativa e
+remoção de anexos e apontamentos.
 
 ### MongoDB e transações
 
@@ -87,6 +113,21 @@ Quando forem implementadas consultas de notas, estas devem excluir notas de
 disciplinas inativas. Novas operações de escrita em cursos, disciplinas e
 espaços devem coordenar-se com o estado do polo para evitar criações
 concorrentes durante a cascata.
+
+### Perfil de utilizador
+
+O Keycloak gere a autenticação e as credenciais. O token de acesso validado
+tem de incluir `sub`, `preferred_username` e `email` para criar o perfil local;
+configura os mappers do cliente Keycloak para disponibilizar estas claims.
+Os papéis são lidos dos papéis do cliente configurado em `KEYCLOAK_AUDIENCE`.
+
+Após autenticação, os estudantes sem perfil podem consultar polos e cursos
+ativos e usar `GET /users/me` e `POST /users/me`. Para completar o perfil,
+enviam `courseId`, `academicYear` (1 a 6) e `isErasmus` (booleano).
+`GET /users/me` devolve 404 até o perfil existir; as restantes operações
+protegidas devolvem 403 enquanto o perfil não estiver completo. Depois,
+`PATCH /users/me` permite alterar os dados académicos. Contas `staff` e `admin`
+recebem automaticamente um perfil local sem dados académicos.
 
 ```bash
 $ npm install

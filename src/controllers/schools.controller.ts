@@ -16,6 +16,7 @@ import { UpdateSchoolDto } from '../dto/schools/update-school.dto';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
 
 @ApiTags('Schools')
 @Controller('schools')
@@ -30,6 +31,7 @@ export class SchoolsController {
   }
 
   @Get()
+  @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Listar polos ativos com paginação' })
   findAll(@Query() query: ListSchoolsQueryDto) {
     return this.schoolsService.findAll(query);
@@ -43,6 +45,7 @@ export class SchoolsController {
   }
 
   @Get(':id')
+  @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Consultar um polo' })
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.schoolsService.findOne(id);
@@ -58,17 +61,17 @@ export class SchoolsController {
     return this.schoolsService.update(id, dto);
   }
 
-  @Delete(':id')
-  @Roles('admin')
-  @ApiOperation({ summary: 'Desativar um polo' })
-  remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.schoolsService.remove(id);
-  }
-
   @Patch(':id/restore')
   @Roles('admin')
   @ApiOperation({ summary: 'Reativar um polo' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
     return this.schoolsService.restore(id);
+  }
+
+  @Delete(':id')
+  @Roles('admin')
+  @ApiOperation({ summary: 'Desativar um polo' })
+  remove(@Param('id', ParseObjectIdPipe) id: string) {
+    return this.schoolsService.remove(id);
   }
 }

@@ -13,6 +13,7 @@ import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
 import { Course } from '../models/course.schema';
 import { Subject } from '../models/subject.schema';
 import { Space } from '../models/space.schema';
+import { Note } from '../models/note.schema';
 
 @Injectable()
 export class SchoolsService {
@@ -25,6 +26,8 @@ export class SchoolsService {
     private readonly subjectModel: Model<Subject>,
     @InjectModel(Space.name)
     private readonly spaceModel: Model<Space>,
+    @InjectModel(Note.name)
+    private readonly noteModel: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
@@ -120,6 +123,25 @@ export class SchoolsService {
           .lean()
           .exec();
         const changes = { $set: { active: false } };
+        const subjects = await this.subjectModel
+          .find({
+            courseId: { $in: courses.map((course) => course._id) },
+            active: true,
+          })
+          .select('_id')
+          .session(session)
+          .lean()
+          .exec();
+        await this.noteModel
+          .updateMany(
+            {
+              subjectId: { $in: subjects.map((subject) => subject._id) },
+              status: 'published',
+            },
+            { $set: { status: 'unavailable' } },
+            { session },
+          )
+          .exec();
         await this.subjectModel
           .updateMany(
             {

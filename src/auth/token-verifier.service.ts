@@ -28,14 +28,20 @@ export class TokenVerifierService {
         audience: this.audience,
         algorithms: ['RS256'],
       });
-      if (payload.typ !== 'Bearer') throw new UnauthorizedException();
+      if (payload.typ !== 'Bearer') {
+        throw new UnauthorizedException(
+          'A sessão é inválida ou expirou. Inicia sessão novamente.',
+        );
+      }
       return payload;
     } catch (e) {
       if (e instanceof UnauthorizedException) throw e;
       if (e instanceof errors.JWKSTimeout || !(e instanceof errors.JOSEError)) {
         throw new ServiceUnavailableException();
       }
-      throw new UnauthorizedException();
+      throw new UnauthorizedException(
+        'A sessão é inválida ou expirou. Inicia sessão novamente.',
+      );
     }
   }
 }

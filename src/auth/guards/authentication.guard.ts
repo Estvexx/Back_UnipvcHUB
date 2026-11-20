@@ -25,26 +25,27 @@ export class AuthenticationGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
-      context.getHandler(),
-      context.getClass(),
+      context.getHandler(), // método
+      context.getClass(), // controller
     ]);
     if (isPublic) {
       return true;
     }
-
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     const authorization = request.headers.authorization;
 
     if (!authorization) {
-      throw new UnauthorizedException('É necessário iniciar sessão.');
+      throw new UnauthorizedException(
+        'Inicia sessão ou cria uma conta para continuar.',
+      );
     }
 
     const match = /^Bearer\s+(\S+)$/i.exec(authorization);
 
     if (!match) {
       throw new UnauthorizedException(
-        'O header Authorization deve usar o formato Bearer <token>.',
+        'Inicia sessão ou cria uma conta para continuar.',
       );
     }
 

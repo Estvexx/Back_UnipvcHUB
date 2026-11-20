@@ -9,6 +9,7 @@ import { Connection, Model } from 'mongoose';
 import { Course, CourseDocument } from '../models/course.schema';
 import { School } from '../models/school.schema';
 import { Subject } from '../models/subject.schema';
+import { Note } from '../models/note.schema';
 import { CreateCourseDto } from '../dto/courses/create-course.dto';
 import { UpdateCourseDto } from '../dto/courses/update-course.dto';
 import { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';
@@ -19,6 +20,7 @@ export class CoursesService {
     @InjectModel(Course.name) private readonly courseModel: Model<Course>,
     @InjectModel(School.name) private readonly schoolModel: Model<School>,
     @InjectModel(Subject.name) private readonly subjectModel: Model<Subject>,
+    @InjectModel(Note.name) private readonly noteModel: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
@@ -94,6 +96,22 @@ export class CoursesService {
           .exec();
         if (!course)
           throw new NotFoundException('Curso não encontrado ou inativo.');
+        const subjects = await this.subjectModel
+          .find({ courseId: course._id, active: true })
+          .select('_id')
+          .session(session)
+          .lean()
+          .exec();
+        await this.noteModel
+          .updateMany(
+            {
+              subjectId: { $in: subjects.map((subject) => subject._id) },
+              status: 'published',
+            },
+            { $set: { status: 'unavailable' } },
+            { session },
+          )
+          .exec();
         await this.subjectModel
           .updateMany(
             { courseId: course._id, active: true },
