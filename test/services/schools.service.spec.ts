@@ -5,6 +5,7 @@ import { School } from '../../src/models/school.schema';
 import { Course } from '../../src/models/course.schema';
 import { Subject } from '../../src/models/subject.schema';
 import { Space } from '../../src/models/space.schema';
+import { Note } from '../../src/models/note.schema';
 import { ListSchoolsQueryDto } from '../../src/dto/schools/list-schools-query.dto';
 
 describe('SchoolsService', () => {
@@ -20,7 +21,8 @@ describe('SchoolsService', () => {
     countDocuments: jest.Mock;
   };
   let course: { find: jest.Mock; updateMany: jest.Mock };
-  let subject: { updateMany: jest.Mock };
+  let subject: { find: jest.Mock; updateMany: jest.Mock };
+  let note: { updateMany: jest.Mock };
   let space: { updateMany: jest.Mock };
   let session: { withTransaction: jest.Mock; endSession: jest.Mock };
 
@@ -44,13 +46,20 @@ describe('SchoolsService', () => {
       }),
       updateMany: jest.fn().mockReturnValue(exec({})),
     };
-    subject = { updateMany: jest.fn().mockReturnValue(exec({})) };
+    subject = {
+      find: jest.fn().mockReturnValue({
+        select: () => ({ session: () => ({ lean: () => exec([]) }) }),
+      }),
+      updateMany: jest.fn().mockReturnValue(exec({})),
+    };
+    note = { updateMany: jest.fn().mockReturnValue(exec({})) };
     space = { updateMany: jest.fn().mockReturnValue(exec({})) };
     service = new SchoolsService(
       school as unknown as Model<School>,
       course as unknown as Model<Course>,
       subject as unknown as Model<Subject>,
       space as unknown as Model<Space>,
+      note as unknown as Model<Note>,
       {
         startSession: jest.fn().mockResolvedValue(session),
       } as unknown as Connection,
