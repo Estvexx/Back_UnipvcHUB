@@ -14,7 +14,7 @@ export class CreateCourseDto {
   @ApiProperty({
     description: 'Nome do curso',
     example: 'Engenharia Informática',
-    minLength: 7,
+    minLength: 1,
     maxLength: 100,
   })
   @Transform(({ value }: { value: unknown }) =>
@@ -22,7 +22,7 @@ export class CreateCourseDto {
   )
   @IsString({ message: 'O nome deve ser um texto.' })
   @IsNotEmpty({ message: 'O nome é obrigatório.' })
-  @Length(7, 100, { message: 'O nome deve ter entre 7 e 100 caracteres.' })
+  @Length(1, 100, { message: 'O nome deve ter entre 1 e 100 caracteres.' })
   readonly name!: string;
 
   @ApiProperty({

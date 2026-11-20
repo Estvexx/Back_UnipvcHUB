@@ -1,0 +1,5761 @@
+[
+  {
+    "polo": "Escola Superior de Educação",
+    "codigo_polo": "ESE",
+    "grau": "Licenciatura",
+    "curso": "Artes e Cinema Digital",
+    "codigo_curso": "ACD",
+    "disciplinas": [
+      {
+        "nome": "Processos Narrativos I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Teorias da Imagem e da Representação I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Metodologias de Investigação em Arte",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Artes Digitais - Produção de Imagem",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Artístico - Desenho e Ilustração",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Artes Performativas",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Processos Narrativos II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Teorias da Imagem e da Representação II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ética e Questões Autorais",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Artes Digitais - Produção de Som",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Artístico - Fotografia Documental",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Paisagens Sonoras",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Análise e Crítica das Artes Digitais",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "História do Cinema I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Animação",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Artes Digitais - Pós-Produção de Imagem",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Artístico - Cinema Experimental",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Design de Projetos Audiovisuais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "História do Cinema II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Modelação e Animação Digital",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Artes Digitais - Pós-Produção de Som",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Artístico - Artes Digitais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Comunidade, Artes Digitais e Cinema",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Cinematografias Virtuais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Práticas e Teorias da Arte Contemporânea I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Seminário I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Final de Licenciatura I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto de Investigação em Arte",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Práticas e Teorias da Arte Contemporânea II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Seminário II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final de Licenciatura II",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Educação",
+    "codigo_polo": "ESE",
+    "grau": "Licenciatura",
+    "curso": "Artes Plásticas e Tecnologias Artísticas",
+    "codigo_curso": "APTA",
+    "disciplinas": [
+      {
+        "nome": "Desenho I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Atelier de Artes Plásticas I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Laboratório de Tecnologias Artísticas I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História da Arte I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Estudos de Composição e Organização Plástica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Opção I - Arte e Comunicação Digital (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Arte, Cultura e Perceção Visual",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Investigação e Documentação em Arte",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Arte e Meios Digitais",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção II - Teoria e Prática da Performance (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desenho II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Atelier de Artes Plásticas II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Laboratório de Tecnologias Artísticas II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "História da Arte II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Teorias da Arte",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fotografia (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Cine -Vídeo I",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Estudos Interartes",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção IV - Metais, Plásticos e Madeiras (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Artístico",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Cine -Vídeo II",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Arte, Educação e Comunidade",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Opção 5 - Arte Intermédia, Som e Instalação (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Ilustração",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Práticas de Curadoria",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Serigrafia (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Educação",
+    "codigo_polo": "ESE",
+    "grau": "Licenciatura",
+    "curso": "Educação Básica",
+    "codigo_curso": "EB",
+    "disciplinas": [
+      {
+        "nome": "Ciências Físico-Naturais I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Comunicação Oral e Escrita",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Elementos da Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenvolvimento Motor",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Estudos Sociais",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Práticas Artísticas I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia do Desenvolvimento e da Aprendizagem",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História e Geografia de Portugal",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação à Prática Profissional I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Investigação em Educação",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Memória e Herança Cultural",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Oficina de Ciências",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Oficina de Discurso e Argumentação",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Oficina de Matemática para a Educação Básica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Práticas Artísticas II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Educação Físico-Motora",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gramática da Língua Portuguesa",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "História Moderna e Contemporânea de Portugal",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Iniciação à Prática Profissional II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Literatura Infanto-Juvenil",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciências Físico-Naturais II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenvolvimento Curricular e Avaliação",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Geometria",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Aspetos Psicopedagógicos da Inclusão",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Expressão Dramática",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Imagem e Comunicação",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Técnicas de Animação Artística e Cultural",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Teoria Elementar dos Números",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação à Prática Profissional III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Aquisição e Desenvolvimento da Língua Materna",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Artes Pedagogia e Cidadania Crítica",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Didática da Educação Artística e Educação Física",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Didática das Ciências",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Didática do Meio Social",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Literaturas de Língua Portuguesa",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática Integrada",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Didática da Matemática",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Didática do Português",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Literatura e Língua: teorias e práticas",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Educação para a Saúde e Ambiente",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "História, Arquivos e Museologia",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Literacia Digital na Matemática da Educação Básica",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Literacia Digital no Português da Educação Básica",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Organização e Gestão Escolar",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento de Projetos Artísticos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologias em Educação Matemática",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Educação",
+    "codigo_polo": "ESE",
+    "grau": "Licenciatura",
+    "curso": "Educação Social Gerontológica",
+    "codigo_curso": "ESG",
+    "disciplinas": [
+      {
+        "nome": "Biologia do Envelhecimento I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia da Informação e da Comunicação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Métodos e Técnicas de Investigação I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Aprendizagem e Educação de Adultos I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Opção 1 - Envelhecimento na literatura (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia do Desenvolvimento do Adulto e Envelhecimento I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Sociologia do Envelhecimento I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Comunicação e Produção Multimédia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação à Prática Profissional I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos e Técnicas de Investigação II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Biologia do Envelhecimento II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 2 - Optimização do Desenvolvimento Humano (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Psicologia do Desenvolvimento do Adulto e Envelhecimento II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sociologia do Envelhecimento II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 2 - Animação Sócio - Cultural (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Actividade Física e Envelhecimento",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Iniciação à Prática Profissional II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Problemáticas Jurídicas do Envelhecimento",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Problemáticas Económicas do Envelhecimento",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia Comunitária",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Geropsicologia I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia e Relação Interpessoal",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Opção 3 - Artes e Envelhecimento (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Administração e Gestão de Centros Assistenciais para Idosos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação à Prática Profissional III",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Nutrição em Idosos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Problemáticas Neurocognitivas do Comportamento",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 4 - Envelhecimento Bem-sucedido (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Geropsicologia II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gerontologia Educacional",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 4 - Programas Psico-Educativos em Gerontologia (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Seminário de Intervenção I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Seminário de Investigação I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Estágio I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Opção 5 - Modelos de  Avaliação em Gerontologia Social  (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Seminário de Intervenção II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Seminário de Investigação II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 6 - Políticas Sociais e Empreendedorismo Social (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 5 - Tópicos em Gerontologia Social (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção 6 - Métodos de Intervenção em Gerontologia Social (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Educação",
+    "codigo_polo": "ESE",
+    "grau": "Licenciatura",
+    "curso": "Gerontologia",
+    "codigo_curso": "GER",
+    "disciplinas": [
+      {
+        "nome": "Biologia do Envelhecimento",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia do Desenvolvimento Adulto e Envelhecimento I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução à Gerontologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Iniciação à Investigação em Gerontologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Relação Interpessoal em Gerontologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Sociologia do Envelhecimento I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Envelhecimento na Literatura (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Artes e Envelhecimento (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Promoção da Saúde",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Psicologia do Desenvolvimento Adulto e Envelhecimento II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Gerontologia Educacional",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos e Técnicas de Investigação",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação Prática Profissional I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sociologia do Envelhecimento II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Animação socio-cultural (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Promoção do Envelhecimento Bem Sucedido (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Geropsicologia I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Avaliação em Gerontologia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Envelhecimento e saúde",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Equipamentos e Serviços Gerontológicos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Políticas Sociais e envelhecimento populacional",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Iniciação Prática Profissional II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Género e envelhecimento (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Actividade Física e envelhecimento (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Geropsicologia II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Intervenção em Gerontologia",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Problemáticas Jurídicas do Envelhecimento",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação à Prática Profissional III",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Problemáticas Neurocognitivas do Comportamento",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Psicologia comunitária",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Programas Psico-Educativos em Gerontologia (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Optimização do Desenvolvimento Humano (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Seminário de Intervenção",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Seminário de Investigação",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Estágio",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tópicos em Gerontologia (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Saúde Social (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gerontotecnologia (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Inovação e Empreendedorismo em Gerontologia (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior Agrária",
+    "codigo_polo": "ESA",
+    "grau": "Licenciatura",
+    "curso": "Agronomia",
+    "codigo_curso": "AGR",
+    "disciplinas": [
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Química e Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Sociedade e Informação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Climatologia e Geomorfologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Produção Agrícola",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Física",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Microbiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ciência e Proteção do Solo",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ecologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estatística e Delineamento Experimental",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Cartografia e Sistemas de Observação da Terra",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Físiologia e Nutrição Vegetal",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Produção e Gestão Florestal",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Forragens Pastagens e Culturas Arvenses",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Plantas Ornamentais",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Anatomia e Fisiologia Animal",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia de Informação Geográfica",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Patologia e Entomologia Agrícola",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fruticultura",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Olericultura e Plantas Aromáticas e Medicinais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Nutrição e Alimentação Animal",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Produção de Monogástricos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Técnicas de Rega",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Produção de Poligástricos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Economia e Gestão",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Viticultura e Enologia",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Mecanização e Planeamento das Operações",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Materiais e Técnicas em Espaços Verdes",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Planeamento e Ordenamento do Território",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia de Produtos Animais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Produção de Outras Espécies Animais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Políticas e Mercados Agrícolas",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento e Análise de Projectos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Construção e Gestão de Espaços Verdes",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Proteção Integrada das Culturas",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Instalações e Equipamentos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Higiene e Sanidade Animal",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio e Projeto Individual",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior Agrária",
+    "codigo_polo": "ESA",
+    "grau": "Licenciatura",
+    "curso": "Biotecnologia",
+    "codigo_curso": "BIO",
+    "disciplinas": [
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biologia Celular e Molecular",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência de Dados e Inteligência Artificial",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência e Sustentabilidade",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Química",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisiologia Animal e Vegetal",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Genética",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Microbiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Introdução à Engenharia de Processos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratórios de Bioprocessos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratórios de Biologia Molecular",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Cultura de Células e Tecidos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioestatística",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia Enzimática",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Engenharia Genética",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Imunologia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioeconomia Circular",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Biotecnologia Animal",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Biotecnologia Vegetal",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Microbiologia Aplicada",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Recursos Biológicos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Processos de Separação e Purificação",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Biotecnologia Marinha",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Integrado I",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Integrado II",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Biotecnologia Ambiental",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Biotecnologia Alimentar",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Modelação de Sistemas e Processos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Empresas",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Uma Só Saúde",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Aplicações Biomédicas e Farmacêuticas",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Bioinformática",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Biotecnologia Industrial",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio de natureza Profissionalizante (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Trabalho Experimental (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior Agrária",
+    "codigo_polo": "ESA",
+    "grau": "Licenciatura",
+    "curso": "Enfermagem Veterinária",
+    "codigo_curso": "EV",
+    "disciplinas": [
+      {
+        "nome": "Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biologia e Histologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Anatomia e Morfologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fundamentos de Enfermagem Veterinária",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Etologia e Bem estar Animal",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioestatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Zootecnia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Fisiologia Animal",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Microbiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ensino e Estética de Animais de Companhia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Reprodução e Obstetrícia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Farmacologia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Imunologia e Profilaxia Veterinária",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Empresas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Semiologia e Patologia Médica",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Cirurgica e Dentisteria",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Nutrição e Alimentação Clínica",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Complementares de Diagnóstico",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Doenças Infeciosas I",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Doenças Infeciosas II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fisioterapia e Reabilitação",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Veterinária em Animais de Companhia",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Veterinária em Animais de Produção",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Urgências e Cuidados Intensivos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Higiene e Saúde Pública",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Veterinária de Animais Exóticos, Silvestres e de Laboratório",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio e Projeto Individual",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior Agrária",
+    "codigo_polo": "ESA",
+    "grau": "Licenciatura",
+    "curso": "Engenharia de Biossistemas",
+    "codigo_curso": "EBS",
+    "disciplinas": [
+      {
+        "nome": "Biologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência de Dados e Inteligência Artificial",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência e Sustentabilidade",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Climatologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Química",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Cartografia Digital",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ciência e Proteção do Solo",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ecologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Física",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Introdução à Engenharia de Processos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratório de Bioprocessos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Microbiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bioeconomia Circular",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Economia de recursos e serviços de natureza",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Engenharia de Bioprocessos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Hidrologia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Métodos Numéricos e Estatística",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sensores e Monitorização de Biosistemas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Economia do Mar",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Deteção Remota e Processamento de Imagem",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Engenharia de Biossistemas Costeiros",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Recursos Biológicos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Recursos Hídricos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Modelação de Biossistemas e Ecoinformátcia",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Informação Geográfica",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão da Qualidade do Ar",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Energias Renováveis Marinhas",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Integrada do Território",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Produção e Gestão Florestal Sustentável",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Integrado em Biossistemas",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias de Tratamento e Valorização de Água",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias de Tratamento e Valorização de Resíduos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Uma Só Saúde",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Avaliação e Gestão Ambiental",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Avaliação e Gestão de Riscos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Engenharia Natural e Soluções baseadas na Natureza",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio de Natureza Profissionalizante (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Trabalho Experimental (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Projetos",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior Agrária",
+    "codigo_polo": "ESA",
+    "grau": "Licenciatura",
+    "curso": "Engenharia do Ambiente e Geoinformática",
+    "codigo_curso": "EAG",
+    "disciplinas": [
+      {
+        "nome": "Biologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência de Dados e Inteligência Artificial",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência e Sustentabilidade",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Climatologia e Geomorfologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Geodesia e Geomática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Química e Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência e Proteção do Solo",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Deteção Remota",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ecologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Física",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Introdução à Engenharia de Processos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratório de Bioprocessos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Microbiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bioeconomia Circular",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioestatística",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Ecologia da Paisagem",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Hidrologia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Riscos e Proteção Civil",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Politica e Economia Ambiental",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Topografia e Cartografia Digital",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Cadastro de Propriedade e Infrarestruturas",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fotogrametria",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão da Qualidade do Ar e Ruído",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Recursos Biológicos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento e Gestão de Recursos Hídricos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Informação Geográfica",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Aplicações SIG",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Resíduos Sólidos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Energia e Mobilidade",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Planeamento e Ordenamento do Território",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Produção e Gestão Florestal Sustentável",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Abastecimento de Água e Saneamento",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Uma Só Saúde",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Avaliação e Gestão Ambiental",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Engenharia Natural e Sistemas Baseados na Natureza",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Projetos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio de Natureza Profissionalizante (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Trabalho Experimental (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Design de Ambientes",
+    "codigo_curso": "DA",
+    "disciplinas": [
+      {
+        "nome": "Introdução ao Projecto I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História da Arte e da Cultura",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fatores Humanos I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Maquetagem",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fotografia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução ao Projecto II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desenho II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "História e Crítica do Design",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Fatores Humanos II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desenho Técnico",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Materiais de Construção",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto de Ambientes I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho III",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "História da Arquitectura s. XX",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho Técnico Avançado",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Construtivos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Materiais de Revestimento e Acabamento I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto de Ambientes II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Animação de Ambientes 3D",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "História do Design de Interiores",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Modulação 3D",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Instalações",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Materiais de Revestimento e Acabamento II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto de Ambientes III/ Estágio",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Laboratoría da luz para ambientes",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Formação em Contexto Empresarial I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Design de Comunicação",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Medições/Orçamentos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Material Vegetal",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto de Ambientes IV",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Formação em Contexto Empresarial II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Comunicação e Multimédia",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Segurança e Saúde no Trabalho",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Materiais e Sustentabilidade",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Design do Produto",
+    "codigo_curso": "DP",
+    "disciplinas": [
+      {
+        "nome": "Desenho I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução ao Projeto I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História e Crítica do Design",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História da Arte e da Cultura",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho Técnico I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Teoria do Design",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Introdução ao Projeto II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estudos de Antropologia e do Património",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Composição de Imagem Fotográfica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Princípios de Gestão de Empresa",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estudos Sociais",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Projecto / Oficinas I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Materiais I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Ergonomia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Design Gráfico I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho Técnico II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Materiais II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projecto / Oficinas II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "História e Crítica do Design em Portugal",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Semiótica",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Design Gráfico II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Design e Produção I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projecto de Design em Empresas I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Modelação Avançada I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Design e Comunicação do Produto",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Marketing",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Multimédia Interactiva",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Estudos de Caso em Design",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Design e Produção II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projecto de Design em Empresas II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Modelação Avançada II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Design para a Sustentabilidade (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Multimédia (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia Alimentar",
+    "codigo_curso": "EA",
+    "disciplinas": [
+      {
+        "nome": "Analise Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Física",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Química",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biologia e Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução aos Processos Industriais",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Laboratórios de Química Alimentar",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratórios de Microbiologia Alimentar",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratórios de Análise Sensorial e Reologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Operações Unitárias",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Álgebra Linear e Estatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologias de Lacticínios",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise e Controlo de Qualidade de Lacticínios",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias de Vinhos e Outra Bebidas Alcoólicas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Analise e Controlo de Qualidade de Vinhos e Outra Bebidas Alcoólicas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto da Linha de Processamento Alimentar",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia dos Recursos Alimentares Marinhos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Análise e Controlo de Qualidade dos Recursos Alimentares Marinhos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologia de Hortofrutícolas e Cereais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Analise e Controlo de Qualidade Hortofrutícolas e Cereais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Higiene e Segurança Alimentar",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologia das Carnes e Produtos Cárneos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Analise e Controlo de Qualidade das Carnes e Produtos Cárneos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia do Azeite, Azeitona e Óleos Vegetais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Analise e Controlo de Qualidade do Azeite Azeitona e Óleos Vegetais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Empreendedorismo",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tratamento de Efluentes e Resíduos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Gestão de Segurança Alimentar",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Revestimentos e Tecnologias Emergentes",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Indústria e Inovação Alimentar",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto em Engenharia Alimentar (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia Civil e do Ambiente",
+    "codigo_curso": "ECA",
+    "disciplinas": [
+      {
+        "nome": "Álgebra Linear e Geometria Analítica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Competências Complementares de Especialidade 1 - Construções Civis",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Física",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Materiais de Construção",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Topografia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Complementos de Análise Matemática",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desenho Técnico",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Hidráulica Geral 1",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Mecânica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Numéricos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Projetos (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Competências Complementares de Especialidade 2 - Ambiente e Hidráulica",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Economia Azul e Sustentabilidade",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Física das Construções",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Hidráulica Geral 2",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Processos de Construção 1",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Resistência dos Materiais 1",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Resíduos Sólidos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Instalações em Edifícios",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Mecânica dos Solos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Ética e Deontologia Profissional (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Processos de Construção 2",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Resistência dos Materiais 2",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Competências Complementares de Especialidade 3 - Estruturas E Geotécnica",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Fundações",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Hidráulica Urbana e Ambiental",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Patologias e Reabilitação de Edifícios",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Teoria das Estruturas",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Segurança e Qualidade na Construção",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Betão Estrutural",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Obras",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Empresa e Informação Financeira (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento de Obras",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Integrado de Edifícios",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Rodovias e Infraestruturas Urbanas",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia da Computação Gráfica e Multimédia",
+    "codigo_curso": "ECGM",
+    "disciplinas": [
+      {
+        "nome": "Álgebra Linear e Geometria Analítica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Arquiteturas e Sistemas de Computadores",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Design Gráfico",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução à Programação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Propedêutica da Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Algoritmia e Programação",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Design Multimédia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Produção Audiovisual",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas Operativos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bases de Dados",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática para Computação Gráfica",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Modelação e Programação 3D",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Opção Livre 1 (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fotografia Digital (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação de Interfaces Gráficas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias Web",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Engenharia de Software",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Interação Humano-Máquina",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Programação Web",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto de Programação",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Redes e Cibersegurança",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Elementos de Inteligência Artificial",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação Móvel e Ubíqua",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto e Desenvolvimento",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Realidade Virtual, Aumentada e Mista",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Multimédia",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Computação Gráfica",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Opção Livre 2 (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Empreendedorismo (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Organização de Eventos Técnico-Científicos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Informação Geográfica",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologias Interativas",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia de Redes e Sistemas de Computadores",
+    "codigo_curso": "ERSC",
+    "disciplinas": [
+      {
+        "nome": "Álgebra Linear e Geometria Analítica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Algoritmos e Estruturas de Dados",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução à Engenharia de Redes e Sistemas de Computadores",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução aos Sistemas Operativos",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Digitais",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Arquitetura e Sistemas de Computadores",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Complementos de Matemática",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estatística Aplicada",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Física Aplicada",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Programação 1",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Telecomunicações",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Administração de Sistemas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Bases de Dados",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Investigação Operacional",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação 2",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Redes e Serviços de Comunicação 1",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Embebidos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Criptografia e Segurança nas Comunicações",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Princípios de Gestão Empresarial",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Processamento de Sinais e Inteligência Artificial",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Programação Web",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto 1",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Redes e Serviços de Comunicação 2",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Cibersegurança",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Projeto",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação Móvel",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto 2",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Redes e Serviços de Comunicação 3",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Ciber-Físicos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Redes e Sistemas",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratório de Hacking",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Ética e Legislação Informática",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Virtualização de Redes e Computação na Núvem",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto 3 (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia Informática",
+    "codigo_curso": "EI",
+    "disciplinas": [
+      {
+        "nome": "Álgebra Linear e Geometria Analítica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Algoritmos e Estruturas de Dados",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Arquiteturas e Sistemas de Computadores",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática Discreta",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Estatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Princípios de Gestão Empresarial",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês Técnico",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Programação Imperativa",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Redes de Computadores",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas Operativos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bases de Dados",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Engenharia de Software I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Investigação Operacional",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação Orientada aos Objetos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Administração Bases de Dados",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Desenvolvimento de Aplicações Web",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Engenharia de Software II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Interação Humano-Máquina",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Projetos Informáticos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Integração de Sistemas e Tecnologias",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Inteligência Artificial",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação Móvel e Ubíqua",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Ética e Deontologia Profissional",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto IV",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Segurança de Sistemas e Redes",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Apoio à Decisão",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologias Multimédia",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia Mecânica",
+    "codigo_curso": "EM",
+    "disciplinas": [
+      {
+        "nome": "Análise Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Álgebra Linear e Geometria Analítica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciência dos Materiais",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho Técnico e CAD",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação de Computadores",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Materiais Metálicos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desenho de Construção Mecânica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Numéricos e Estatísticos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Mecânica Aplicada I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Eletricidade e Magnetismo",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Processos de Fabrico I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Mecânica dos Materiais",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Mecânica Aplicada II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Termodinâmica",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Eletrónica e Instrumentação",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Processos de Fabrico II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Máquinas Térmicas",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Elementos de Máquinas",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Materiais Não-Metálicos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Mecânica dos Fluidos I",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Mecânica dos Fluidos II",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Concepção e Fabrico Assistido por Computador",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Vibrações e Ruído",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Transferência de Calor",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Pneumáticos e Hidráulicos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Manutenção Industrial",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Automação e Controlo",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão Industrial",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Construção Naval (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologia Automóvel (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Energias Renováveis (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Eficiência Energética na Indústria (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Engenharia Mecatrónica",
+    "codigo_curso": "EMT",
+    "disciplinas": [
+      {
+        "nome": "Álgebra Linear e Geometria Analítica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ciências Materais",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenho de Sistemas Mecatrónicos",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fundamentos de Engenharia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Complementos de Matemática",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Eletrónica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estatística Aplicada",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Programação",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Teoria da Eletricidade",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Investigação Operacional",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Mecânica Aplicada",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Programação Orientada a Objetos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Digitais e Microcontroladores",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Teoria do Sinal",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Automação Industrial",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Eletrónica de Potência",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Mecânica e Resistência dos Materiais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Sensores e Atuadores",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Teoria de Controlo",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Conceção e Fabrico Assistido por Computador",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Máquinas Industriais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto de Sistemas Mecatrónicos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Redes Industriais e Industria 4.0",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Embebidos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Distribuidos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas Robóticos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão Industrial",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio (opcional)",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Gastronomia e Artes Culinárias",
+    "codigo_curso": "GAC",
+    "disciplinas": [
+      {
+        "nome": "Francês Técnico",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História e Antropologia da Alimentação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês Técnico",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Operação e Serviço de Cozinha",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Turismo",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Produções e matérias primas",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Cultura Gastronómica Portuguesa",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Marketing  Digital",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Técnicas de Pastelaria/Padaria",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologias de Conservação e de Transformação de Alimentos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Turismo Gastronómico",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Cozinha Portuguesa I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Destinos Criativos de Gastronomia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Higiene e Segurança Alimentar",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Propriedades Físicas dos Alimentos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Storytelling Digital da Gastronomia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise Sensorial  de Alimentos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Cozinha Portuguesa II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Cultura Gastronómica Internacional",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Eventos Gastronómicos e Protocolo",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Serviços Gastronómicos e Networking",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gastronomia, Arte e Design",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Alimentação e Nutrição Humana",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Alimentação Sustentável",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Cozinha Internacional I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Modelos de negócio sustentáveis em micro empresas",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Património Vitivinícola e Enologia",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Técnicas de Vanguarda na Culinária",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Cozinha Internacional II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Técnicas de Serviço de Vinhos e Fine Dining",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Restauração",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Prática Profissional",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Gestão",
+    "codigo_curso": "GES",
+    "disciplinas": [
+      {
+        "nome": "Cálculo Infinitesimal",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Contabilidade Financeira I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Direito Empresarial I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Empreendedorismo",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução à Gestão",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Microeconomia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Álgebra Linear",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Contabilidade Financeira II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Finanças Empresariais I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês Técnico",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Macroeconomia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Probabilidades e Estatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Contabilidade de Gestão I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Estatística e Otimização",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Estratégia Empresarial",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Finanças Empresariais II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Relato Financeiro e da Sustentabilidade",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Contabilidade de Gestão II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Direito Empresarial II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Economia Industrial e da Empresa",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fiscalidade Empresarial I",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Marketing",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Negócios Internacionais",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fiscalidade Empresarial II",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão das Operações I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Recursos Humanos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Pesquisa de Marketing",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Empresarial",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Auditoria Financeira",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão das Operações II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Negociação, conflitos e liderança (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Informação (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento e Controlo de Gestão",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Empresarial Aplicado",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Tecnologia Alimentar e Nutrição",
+    "codigo_curso": "TAN",
+    "disciplinas": [
+      {
+        "nome": "Biologia e Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia Alimentar I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Química",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Microbiologia Alimentar",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biomatemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Nutrição Humana I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Física Alimentar",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Composição química e Nutricional de Alimentos I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bioestatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologia Alimentar II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Processamento Alimentar I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Composição química e Nutricional de Alimentos II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise Sensorial",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Laboratórios de Microbiologia Alimentar I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Nutrição Humana II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Laboratórios de Análise Sensorial e Reologia",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratórios de Microbiologia Alimentar II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Higiene e Segurança Alimentar",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Processamento Alimentar II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratórios de Química Alimentar",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologia Enzimática e das Fermentações",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Formulação e composição nutricional de alimentos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Consumidores e Comportamentos Alimentares",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Alimentar",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Processamento Alimentar III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Toxicologia Alimentar",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Gestão da Qualidade Alimentar (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Sustentabilidade na indústria agroalimentar (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Empreendedorismo Agroalimentar (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Rotulagem e alegações nutricionais",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Alimentos Funcionais e Nutracêuticos",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Tecnologia e Gestão",
+    "codigo_polo": "ESTG",
+    "grau": "Licenciatura",
+    "curso": "Turismo",
+    "codigo_curso": "TUR",
+    "disciplinas": [
+      {
+        "nome": "Comportamento Organizacional",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Operações em Serviços",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Língua Estrangeira I - Alemão (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Língua Estrangeira l - Espanhol (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Métodos e Técnicas de Investigação nas Ciências Sociais",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Turismo",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Antropologia e Património Cultural",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ferramentas de Comunicação e Promoção Digital",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Língua Estrangeira II - Alemão (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Língua Estrangeira II - Espanhol (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Organização e Gestão de Eventos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sociologia do Lazer",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Turismo Internacional",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Agência de Viagens e Operadores Turísticos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Hoteleira",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "História e Património",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês III",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Itinerários e Programas Turísticos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Língua Estrangeira III - Alemão (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Língua Estrangeira III - Espanhol (opcional)",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Economia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Economia do Turisno",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Estratégia Empresarial",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês IV",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Língua Estrangeira IV - Alemão (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Língua Estrangeira IV - Espanhol (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Mercados Turísticos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento Turístico",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Animação Turística",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Destinos Turísticos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Informação e Promoção Turística",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Marketing",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Produtos Turísticos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Financeira",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Museu e Território",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Tendências e Desafios em Turismo",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto em Turismo / Prática Profissional",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Saúde",
+    "codigo_polo": "ESS",
+    "grau": "Licenciatura",
+    "curso": "Enfermagem",
+    "codigo_curso": "ENF",
+    "disciplinas": [
+      {
+        "nome": "Anatomia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Bioquímica e Biofísica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Saúde e Promoção da Saúde",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia do Desenvolvimento e da Aprendizagem",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fundamentos de Enfermagem I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "História e Epistemologia de Enfermagem",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Farmacologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Novas Tecnologias de Informação e Comunicação na Enfermagem (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Empreendedorismo (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Ensino Clinico - Iniciação ao Cuidado de Enfermagem",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Expressão Corporal (opcional)",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bacteriologia, Parasitologia e Virologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Comunicação e Relação Terapêutica em Enfermagem",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ética e Aspetos Jurídicos da Profissão",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Fundamentos de Enfermagem II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Epidemiologia e Bioestatística",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Socioantropologia da Saúde",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Nutrição Humana",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Integrado I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Ensino Clinico - Fundamentos de Enfermagem",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Introdução à Patologia",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicologia da Saúde",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem de Saúde Mental e Psiquiatria",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem de Saúde Infantil e Pediatria",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem de Saúde Sexual e Reprodutiva",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Familiar",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Terapias Não Farmacológicas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Integrado II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão e Formação em Enfermagem",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem em Saúde Mental e Psiquiatria",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem em Saúde Sexual e Reprodutiva",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem em Saúde Infantil e Pediatria",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Enfermagem à Pessoa em Situação Crítica",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem de Saúde do Idoso e Geriatria",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Saúde do Adulto I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem Saúde do Adulto II",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Investigação",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Enfermagem em Cuidados Paliativos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Integrado III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem ao Adulto e Idoso - área médica",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem ao Adulto e Idoso - área cirúrgica",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Prática de Investigação",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem à Pessoa em Situação Critica",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Ensino Clinico - Cuidados de Enfermagem à Família",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Ensino Clínico - Cuidados de Enfermagem na Comunidade",
+        "ano": 4,
+        "semestre": 2
+      },
+      {
+        "nome": "Ensino Clinico Opcional",
+        "ano": 4,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Saúde",
+    "codigo_polo": "ESS",
+    "grau": "Licenciatura",
+    "curso": "Fisioterapia",
+    "codigo_curso": "FIS",
+    "disciplinas": [
+      {
+        "nome": "Análise Crítica da Evidência e da Investigação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Anatomofisiologia I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Biologia Celular e Bioquímica",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Epidemiologia e Bioestatística",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Estudo do Movimento Humano I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fundamentos de Fisioterapia I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Introdução à Prática da Fisioterapia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Psicossociologia da Saúde",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Anatomofisiologia II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Comunicação e Relação Terapêutica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Deontologia e Ética em Saúde",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Educação Clínica em Fisioterapia I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estudo do movimento Humano II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Introdução à Patologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Avaliação, Diagnóstico e Intervenção nas Condições Musculosqueléticas e Reumatológicas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Educação e Promoção de Saúde",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisiologia do Exercício",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisiopatologia das Condições Musculosqueléticas e Reumatológicas",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fundamentos de Fisioterapia II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Saúde Global",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Administração e Gestão em Saúde",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Avaliação, Diagnóstico e Intervenção nas Condições Neurológicas",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Educação Clínica em Fisioterapia II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fisiopatologia das Condições Neurológicas",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Princípios de Farmacologia e Terapêutica",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Avaliação, Diagnóstico e Intervenção nas Condições Cardiorrespiratórias",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisiopatologia das Condições Cardiorrespiratórias",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisioterapia na Família e Comunidade",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Intervenção Diferenciada e Inovadora em Fisioterapia",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Emocional e Desenvolvimento Pessoal (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Interdisciplinaridade e Multidisciplinaridade em Saúde (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Língua Gestual Portuguesa (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias de Informação e Comunicação em Saúde",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Educação Clínica em Fisioterapia III",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Fisioterapia em Saúde Pélvica",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisioterapia na Criança e no Jovem",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisioterapia na Pessoa em Cuidados Continuados e Paliativos",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisioterapia na Saúde da Pessoa Idosa",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisioterapia no Desporto",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Investigação em Fisioterapia I",
+        "ano": 4,
+        "semestre": 1
+      },
+      {
+        "nome": "Educação Clínica em Fisioterapia IV",
+        "ano": 4,
+        "semestre": 2
+      },
+      {
+        "nome": "Investigação em Fisioterapia II",
+        "ano": 4,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Ciências Empresariais",
+    "codigo_polo": "ESCE",
+    "grau": "Licenciatura",
+    "curso": "Contabilidade e Fiscalidade",
+    "codigo_curso": "CF",
+    "disciplinas": [
+      {
+        "nome": "Contabilidade Financeira I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Noções Fundamentais de Direito",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Organização de Empresas",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Economia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias de Informação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Cálculo Financeiro",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Contabilidade Financeira II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Direito Comercial e das Sociedades",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estatística I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Estratégia Empresarial e Internacionalização",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratório Contabilístico- Fiscal I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Contabilidade de Gestão I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Contabilidade Financeira Avançada",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Direito do Trabalho e da Segurança Social",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Estatística II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fiscalidade I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Financeira I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Contabilidade de Gestão II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fiscalidade II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Recursos Humanos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão Financeira II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratório Contabilístico- Fiscal II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Suporte à Decisão (opcional)",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Análise de Projetos de Investimento",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Contabilidade das Sociedades",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Ética e Deontologia Profissional (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Fiscalidade III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Simulação Empresarial I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Aplicações Setoriais da Contabilidade",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Auditoria",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Finanças",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Fiscalidade Internacional",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Relato",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Simulação Empresarial II",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Ciências Empresariais",
+    "codigo_polo": "ESCE",
+    "grau": "Licenciatura",
+    "curso": "Gestão da Distribuição e Logística",
+    "codigo_curso": "GDL",
+    "disciplinas": [
+      {
+        "nome": "Fundamentos de Logística",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Informática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês Técnico I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Organização de Empresas",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Contabilidade",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Aplicações e Sistemas Informáticos de Gestão",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Economia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão e Administração de Armazéns",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês Técnico II (opcional)",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Marketing",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Quantitativos",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Operações",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Recursos Humanos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Financeira e Análise de Investimentos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Investigação Operacional",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Aprovisionamento",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Gestão de Bases de Dados",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Análise e Controlo de Custos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Business Intelligence",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Complementos de Investigação Operacional",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Direito Empresarial e Legislação dos Transportes",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Sistemas de Transporte",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão Integrada de Projetos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Cadeias de Abastecimento",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Relacionamento Interpessoal, Negociação e Liderança",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Tecnológicos para Logística (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Gestão da Qualidade",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão e Controlo da Produção",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Retalho",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto Final em Sistemas Logísticos",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Ciências Empresariais",
+    "codigo_polo": "ESCE",
+    "grau": "Licenciatura",
+    "curso": "Marketing e Comunicação Empresariais",
+    "codigo_curso": "MCE",
+    "disciplinas": [
+      {
+        "nome": "Organização de Empresas",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologia de Informação e Comunicação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Marketing",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Direito Aplicado ao Marketing",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão do Produto e do Preço",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sociologia do Consumo",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Quantitativos I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Economia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Tecnologia de Desenho e Produção Gráfica",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Comunicação Integrada de Marketing",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Métodos Quantitativos II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Contabilidade",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Serviços de Marketing Relacional",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Comportamento de Compra",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Comunicação Publicitária",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Web Marketing e Comércio Eletrónico",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Laboratório de Comunicação Multimédia",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Pesquisa de Mercado",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Marketing Industrial",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão da Marca",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Projetos e Operações",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Distribuição e Gestão de Vendas",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Estratégia e Competitividade",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Princípios de Finanças Empresariais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Inovação e Empreendedorismo",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Informação de Marketing",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Marketing Internacional",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Marketing Social e Não Lucrativo",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Análise de Projetos de Investimento",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Relações Públicas e Assessoria de Imprensa",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Ética e Responsabilidade Social",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Ciências Empresariais",
+    "codigo_polo": "ESCE",
+    "grau": "Licenciatura",
+    "curso": "Organização e Gestão Empresariais",
+    "codigo_curso": "OGE",
+    "disciplinas": [
+      {
+        "nome": "Direito Empresarial I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Informática Empresarial",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Matemática Aplicada",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Microeconomia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Organização de Empresas",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Contabilidade Financeira I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Direito Empresarial II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Inglês II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Macroeconomia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Quantitativos I",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Sistemas de Informação Empresariais",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Contabilidade Financeira II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Financeira I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Inglês III",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Marketing",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Métodos Quantitativos II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas Informáticos de Apoio à Decisão",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Estratégia Empresarial",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fiscalidade",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão da Produção e Operações",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão de Equipas e Liderança",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão Financeira II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Planeamento e Controlo Orçamental",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Avaliação e Gestão de Projetos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Recursos Humanos",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão de Sistemas de Informação",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão Logística",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Inovação e Empreendedorismo (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemas de Gestão da Qualidade (opcional)",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Comunicação Empresarial",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Ética Empresarial",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão do Conhecimento (opcional)",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto Final em Ciências Empresariais",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Estágio",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Desporto e Lazer",
+    "codigo_polo": "ESDL",
+    "grau": "Licenciatura",
+    "curso": "Animação Desportiva e Turismo Ativo",
+    "codigo_curso": "ADTA",
+    "disciplinas": [
+      {
+        "nome": "Projeto 1",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Anatomofisiologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Comunicação Digital",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Património Natural, Ambiente, Saúde e Animação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Fitness e Wellness 1",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenvolvimento Humano e Ciclos de Vida",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desporto de Natureza Montanha",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desporto, Turismo e Lazer",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Bases Anatómicas do Movimento",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Desportos Individuais",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto 2",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Técnicas de Segurança, resgate e gestão de risco",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Lazer e Animação Desportiva nas Crianças e Jovens",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Desporto para pessoas com deficiência",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Lazer e Animação Desportiva no Envelhecimento",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Fisiologia do Exercicio",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fitness e Wellness 2",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Técnicas de Animação e Dinâmicas de Grupo",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Desportos Coletivos",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Turismo na Natureza e Aventura",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Desporto de Natureza Água",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto 3",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Iniciação à Prática Profissional",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Team Building",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Gestão do Empreendedorismo",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Comunicação Interpessoal",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Organização de Eventos Desportivos e de Lazer",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Marketing Empresarial",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  },
+  {
+    "polo": "Escola Superior de Desporto e Lazer",
+    "codigo_polo": "ESDL",
+    "grau": "Licenciatura",
+    "curso": "Desporto e Lazer",
+    "codigo_curso": "DL",
+    "disciplinas": [
+      {
+        "nome": "Projeto de Desenvolvimento Desportivo I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemática do Desporto I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Anatomia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Atividade Física de Natureza e Fitness I",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Cinesiologia",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Desenvolvimento Motor",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Tecnologias da Informação e Comunicação",
+        "ano": 1,
+        "semestre": 1
+      },
+      {
+        "nome": "Atividade Física de Natureza e Fitness II",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Fisiologia",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Métodos Estatísticos em Desporto",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Psicologia do Desporto e Lazer",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Saúde, Nutrição e Actividade Física",
+        "ano": 1,
+        "semestre": 2
+      },
+      {
+        "nome": "Projeto de Desenvolvimento Desportivo II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sistemática do Desporto II",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Aprendizagem Motora",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Atividade Física de Natureza e Fitness III",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Espaços e Equipamentos Lúdico-Desportivos",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Pedagogia do Desporto I",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Sociologia do Desporto e Lazer",
+        "ano": 2,
+        "semestre": 1
+      },
+      {
+        "nome": "Atividade Física de Natureza e Fitness IV",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Fisiologia do Exercício",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Pedagogia do Desporto II",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Teoria do Treino",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Traumatologia e Socorrismo",
+        "ano": 2,
+        "semestre": 2
+      },
+      {
+        "nome": "Iniciação á Prática Profissional I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Iniciação á Prática Profissional II",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Projeto de Desenvolvimento Desportivo III",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Seminário",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Atividade Física Adaptada e Populações Especiais",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Avaliação e Prescrição do Exercício",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Didática do Desporto I",
+        "ano": 3,
+        "semestre": 1
+      },
+      {
+        "nome": "Didática do Desporto II",
+        "ano": 3,
+        "semestre": 2
+      },
+      {
+        "nome": "Gestão e Marketing das Actividades Físico-Desportivas",
+        "ano": 3,
+        "semestre": 2
+      }
+    ]
+  }
+]

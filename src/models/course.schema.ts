@@ -18,7 +18,7 @@ export const COURSE_DEGREES = [
   },
 })
 export class Course {
-  @Prop({ required: true, trim: true, minlength: 7, maxlength: 100 })
+  @Prop({ required: true, trim: true, minlength: 1, maxlength: 100 })
   name!: string;
 
   @Prop({

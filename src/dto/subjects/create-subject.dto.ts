@@ -15,7 +15,7 @@ export class CreateSubjectDto {
   @ApiProperty({
     description: 'Nome da disciplina',
     example: 'Programação Web',
-    minLength: 6,
+    minLength: 1,
     maxLength: 100,
   })
   @Transform(({ value }: { value: unknown }) =>
@@ -23,7 +23,7 @@ export class CreateSubjectDto {
   )
   @IsString({ message: 'O nome deve ser um texto.' })
   @IsNotEmpty({ message: 'O nome é obrigatório.' })
-  @Length(6, 100, { message: 'O nome deve ter entre 6 e 100 caracteres.' })
+  @Length(1, 100, { message: 'O nome deve ter entre 1 e 100 caracteres.' })
   readonly name!: string;
 
   @ApiProperty({

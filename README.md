@@ -27,6 +27,24 @@
 
 ## Project setup
 
+### Importação de dados académicos
+
+O scraper em `scraper/` produz `unipvc_dados.json`, incluído no repositório.
+Para importar esse ficheiro, inicia o backend e o Keycloak, obtém um token
+Keycloak de um utilizador com papel `admin` para o cliente da API e coloca-o
+em `POPULATE_ADMIN_TOKEN` no `.env` local. Não partilhes o token.
+
+Na pasta `backend`, executa `npm run populate`. O comando usa a porta `PORT`
+do `.env` (por defeito, 3000), cria ou reutiliza polos, cursos e disciplinas
+pela API e apresenta um relatório. Não executa o scraper nem apaga ou atualiza
+dados. Conflitos e registos inativos são reportados; os respetivos dependentes
+são ignorados. Se a autenticação ou ligação falhar, a importação para; corrige
+o problema e volta a executar. Erros individuais produzem um código de saída
+não zero. O token pode expirar durante a importação e terá de ser renovado.
+
+Os códigos dos cursos são siglas internas, não códigos oficiais da DGES.
+As disciplinas anuais são representadas no semestre 1. Os dados rejeitados
+pelas validações da API são indicados no relatório.
 ### Apontamentos e anexos
 
 Os anexos são guardados localmente em `uploads/notes` por defeito. A pasta
