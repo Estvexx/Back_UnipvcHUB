@@ -36,14 +36,16 @@ export class AuthenticationGuard implements CanActivate {
     const authorization = request.headers.authorization;
 
     if (!authorization) {
-      throw new UnauthorizedException('É necessário iniciar sessão.');
+      throw new UnauthorizedException(
+        'Inicia sessão ou cria uma conta para continuar.',
+      );
     }
 
     const match = /^Bearer\s+(\S+)$/i.exec(authorization);
 
     if (!match) {
       throw new UnauthorizedException(
-        'O header Authorization deve usar o formato Bearer <token>.',
+        'Inicia sessão ou cria uma conta para continuar.',
       );
     }
 
