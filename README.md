@@ -27,6 +27,33 @@
 
 ## Project setup
 
+### Apontamentos e anexos
+
+Os anexos são guardados localmente em `uploads/notes` por defeito. A pasta
+fica fora do Git e deve ser preservada e incluída nas cópias de segurança.
+`NOTES_UPLOAD_DIR`, `NOTES_MAX_IMAGES`, `NOTES_MAX_PDFS`,
+`NOTES_MAX_FILE_BYTES` e `NOTES_MAX_TOTAL_BYTES` configuram o diretório e os
+limites; os valores de tamanho são expressos em bytes. Só são aceites imagens
+JPEG, PNG e WebP e ficheiros PDF. O backend corre na máquina; se for colocado
+num contentor, é necessário montar um volume persistente para os anexos.
+
+As rotas de pré-visualização e download exigem autenticação. O frontend deve
+enviar o token ao obter o conteúdo; abrir um URL diretamente no navegador pode
+não enviar o header `Authorization`. A verificação do formato usa a assinatura
+do ficheiro, não substitui uma análise antivírus. Falhas de armazenamento podem
+deixar ficheiros órfãos ou remoções parciais; não há reconciliação automática.
+
+Para descarregar vários anexos num ZIP, usa `POST /notes/:id/download` com
+`{ "attachmentIds": ["<id-do-anexo>"] }`. Para descarregar todos os anexos,
+envia `{}` ou omite o corpo. Uma lista vazia é rejeitada; se um dos IDs ou
+ficheiros não existir, o pedido falha. Os nomes repetidos são diferenciados no
+ZIP. Para descarregar apenas um ficheiro, envia uma lista com o respetivo ID.
+
+Verificação manual: publicar com imagens e PDFs, testar limites e tipos
+inválidos, autorizações de autor e administrador, filtros, pré-visualização e
+download, desativação de disciplina/curso/polo, reativação administrativa e
+remoção de anexos e apontamentos.
+
 ### MongoDB e transações
 
 A desativação de polos usa transações para evitar alterações parciais. O

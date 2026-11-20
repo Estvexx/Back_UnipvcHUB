@@ -4,14 +4,15 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import { Connection, Model } from 'mongoose';
 import { Course } from '../models/course.schema';
 import { School } from '../models/school.schema';
 import { Subject, SubjectDocument } from '../models/subject.schema';
 import { CreateSubjectDto } from '../dto/subjects/create-subject.dto';
 import { UpdateSubjectDto } from '../dto/subjects/update-subject.dto';
 import { ListSubjectsQueryDto } from '../dto/subjects/list-subjects-query.dto';
+import { Note } from '../models/note.schema';
 
 @Injectable()
 export class SubjectsService {
@@ -19,6 +20,8 @@ export class SubjectsService {
     @InjectModel(Subject.name) private readonly subjectModel: Model<Subject>,
     @InjectModel(Course.name) private readonly courseModel: Model<Course>,
     @InjectModel(School.name) private readonly schoolModel: Model<School>,
+    @InjectModel(Note.name) private readonly noteModel: Model<Note>,
+    @InjectConnection() private readonly connection: Connection,
   ) {}
 
   private async requireActiveCourse(id: string): Promise<void> {
@@ -84,16 +87,30 @@ export class SubjectsService {
   }
 
   async remove(id: string): Promise<SubjectDocument> {
-    const subject = await this.subjectModel
-      .findOneAndUpdate(
-        { _id: id, active: true },
-        { $set: { active: false } },
-        { new: true, runValidators: true },
-      )
-      .exec();
-    if (!subject)
-      throw new NotFoundException('Disciplina não encontrada ou inativa.');
-    return subject;
+    const session = await this.connection.startSession();
+    try {
+      return await session.withTransaction(async () => {
+        const subject = await this.subjectModel
+          .findOneAndUpdate(
+            { _id: id, active: true },
+            { $set: { active: false } },
+            { new: true, runValidators: true, session },
+          )
+          .exec();
+        if (!subject)
+          throw new NotFoundException('Disciplina não encontrada ou inativa.');
+        await this.noteModel
+          .updateMany(
+            { subjectId: subject._id, status: 'published' },
+            { $set: { status: 'unavailable' } },
+            { session },
+          )
+          .exec();
+        return subject;
+      });
+    } finally {
+      await session.endSession();
+    }
   }
 
   async restore(id: string): Promise<SubjectDocument> {
