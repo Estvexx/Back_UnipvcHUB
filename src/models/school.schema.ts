@@ -12,7 +12,7 @@ export type SchoolDocument = HydratedDocument<School>;
   },
 })
 export class School {
-  @Prop({ required: true, trim: true, minlength: 7, maxlength: 100 })
+  @Prop({ required: true, trim: true, minlength: 1, maxlength: 100 })
   name!: string;
 
   @Prop({
