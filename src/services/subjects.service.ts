@@ -14,7 +14,7 @@ import { SubjectsRepository } from '../repositories/subjects.repository';
 @Injectable()
 export class SubjectsService {
   constructor(
-    private readonly subjects: SubjectsRepository,
+    private readonly subjectsRepository: SubjectsRepository,
     private readonly coursesRepository: CoursesRepository,
     private readonly schoolsRepository: SchoolsRepository,
   ) {}
@@ -31,11 +31,11 @@ export class SubjectsService {
 
   async createSubject(dto: CreateSubjectDto) {
     await this.validateCourseAndSchoolAreActive(dto.courseId);
-    return this.subjects.createSubject(dto);
+    return this.subjectsRepository.createSubject(dto);
   }
 
   async listSubjects(query: ListSubjectsQueryDto, includeInactive = false) {
-    const { data, total } = await this.subjects.listSubjects(
+    const { data, total } = await this.subjectsRepository.listSubjects(
       query,
       includeInactive,
     );
@@ -43,7 +43,7 @@ export class SubjectsService {
   }
 
   async findSubjectById(id: string) {
-    const subject = await this.subjects.findActiveSubjectById(id);
+    const subject = await this.subjectsRepository.findActiveSubjectById(id);
     if (!subject)
       throw new NotFoundException('Disciplina não encontrada.');
     return subject;
@@ -54,27 +54,27 @@ export class SubjectsService {
       throw new BadRequestException(
         'Indica pelo menos um campo para atualizar.',
       );
-    const subject = await this.subjects.updateActiveSubject(id, dto);
+    const subject = await this.subjectsRepository.updateActiveSubject(id, dto);
     if (!subject)
       throw new NotFoundException('Disciplina não encontrada.');
     return subject;
   }
 
   async deactivateSubject(id: string) {
-    const subject = await this.subjects.deactivateSubject(id);
+    const subject = await this.subjectsRepository.deactivateSubject(id);
     if (!subject)
       throw new NotFoundException('Disciplina não encontrada.');
     return subject;
   }
 
   async restoreSubject(id: string) {
-    const subject = await this.subjects.findInactiveSubjectById(id);
+    const subject = await this.subjectsRepository.findInactiveSubjectById(id);
     if (!subject)
       throw new NotFoundException(
         'Disciplina não encontrada.',
       );
     await this.validateCourseAndSchoolAreActive(subject.courseId.toString());
-    const restored = await this.subjects.restoreInactiveSubject(id);
+    const restored = await this.subjectsRepository.restoreInactiveSubject(id);
     if (!restored)
       throw new NotFoundException(
         'Disciplina não encontrada.',

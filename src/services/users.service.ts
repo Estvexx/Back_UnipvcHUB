@@ -20,7 +20,7 @@ export class UsersService {
   private readonly audience: string;
 
   constructor(
-    private readonly users: UsersRepository,
+    private readonly usersRepository: UsersRepository,
     config: ConfigService,
     private readonly coursesRepository: CoursesRepository,
     private readonly schoolsRepository: SchoolsRepository,
@@ -60,14 +60,14 @@ export class UsersService {
   }
 
   private async findByKeycloakIdentity(payload: JWTPayload) {
-    return this.users.findUserByKeycloakId(this.getKeycloakId(payload));
+    return this.usersRepository.findUserByKeycloakId(this.getKeycloakId(payload));
   }
 
   async ensureStaffProfile(payload: JWTPayload) {
     const existing = await this.findByKeycloakIdentity(payload);
     if (existing) return existing;
     const identity = this.getKeycloakIdentity(payload);
-    return this.users.ensureStaffProfile(identity);
+    return this.usersRepository.ensureStaffProfile(identity);
   }
 
   async getOwnProfile(payload: JWTPayload) {
@@ -111,7 +111,7 @@ export class UsersService {
     if (await this.findByKeycloakIdentity(payload))
       throw new ConflictException('O perfil já existe.');
     await this.validateCourseAndSchoolAreActive(dto.courseId);
-    return this.users.createUserProfile(identity, dto);
+    return this.usersRepository.createUserProfile(identity, dto);
   }
 
   async updateOwnProfile(payload: JWTPayload, dto: UpdateUserProfileDto) {
@@ -122,7 +122,7 @@ export class UsersService {
       );
     if (dto.courseId !== undefined)
       await this.validateCourseAndSchoolAreActive(dto.courseId);
-    const user = await this.users.updateUserByKeycloakId(
+    const user = await this.usersRepository.updateUserByKeycloakId(
       this.getKeycloakId(payload),
       dto,
     );
