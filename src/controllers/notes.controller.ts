@@ -1,3 +1,6 @@
+import { createReadStream } from 'node:fs';
+import { basename, extname } from 'node:path';
+import type { PassThrough } from 'node:stream';
 import {
   Body,
   Controller,
@@ -24,19 +27,16 @@ import {
 } from '@nestjs/swagger';
 import type { Response } from 'express';
 import type { JWTPayload } from 'jose';
-import { createReadStream } from 'node:fs';
-import { basename, extname } from 'node:path';
-import { PassThrough } from 'node:stream';
 import { ZipFile } from 'yazl';
 import { Roles } from '../auth/decorators/roles.decorator';
 import type { AuthenticatedRequest } from '../auth/guards/authentication.guard';
 import { NoteFilesInterceptor } from '../common/interceptors/note-files.interceptor';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateNoteDto } from '../dto/notes/create-note.dto';
+import { DownloadNoteAttachmentsDto } from '../dto/notes/download-note-attachments.dto';
 import { ListAllNotesQueryDto } from '../dto/notes/list-all-notes-query.dto';
 import { ListNotesQueryDto } from '../dto/notes/list-notes-query.dto';
 import { UpdateNoteDto } from '../dto/notes/update-note.dto';
-import { DownloadNoteAttachmentsDto } from '../dto/notes/download-note-attachments.dto';
 import type { UploadedNoteFile } from '../services/note-files.service';
 import { NotesService } from '../services/notes.service';
 

@@ -28,8 +28,11 @@ export class ListSubjectsQueryDto {
       'Ordena por name, curricularYear, semester, created_at ou updated_at.',
   })
   readonly sortBy:
-    'name' | 'curricularYear' | 'semester' | 'created_at' | 'updated_at' =
-    'name';
+    | 'name'
+    | 'curricularYear'
+    | 'semester'
+    | 'created_at'
+    | 'updated_at' = 'name';
 
   @ApiPropertyOptional({ enum: ['asc', 'desc'], default: 'asc' })
   @IsOptional()

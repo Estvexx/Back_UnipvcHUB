@@ -9,8 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Roles } from '../auth/decorators/roles.decorator';
 import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
+import { Roles } from '../auth/decorators/roles.decorator';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateCourseDto } from '../dto/courses/create-course.dto';
 import { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';

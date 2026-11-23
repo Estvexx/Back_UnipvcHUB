@@ -1,13 +1,13 @@
+import { PATH_METADATA } from '@nestjs/common/constants';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { ListSchoolsQueryDto } from '../../src/dto/schools/list-schools-query.dto';
+import { ROLES_KEY } from '../../src/auth/decorators/roles.decorator';
+import { SchoolsController } from '../../src/controllers/schools.controller';
 import { CreateSchoolDto } from '../../src/dto/schools/create-school.dto';
+import { ListSchoolsQueryDto } from '../../src/dto/schools/list-schools-query.dto';
 import { UpdateSchoolDto } from '../../src/dto/schools/update-school.dto';
 import { SchoolSchema } from '../../src/models/school.schema';
-import { SchoolsController } from '../../src/controllers/schools.controller';
-import { SchoolsService } from '../../src/services/schools.service';
-import { ROLES_KEY } from '../../src/auth/decorators/roles.decorator';
-import { PATH_METADATA } from '@nestjs/common/constants';
+import type { SchoolsService } from '../../src/services/schools.service';
 
 describe('DTOs de schools', () => {
   it('mantém as transformações e a validação dos DTOs de entrada', async () => {

@@ -1,14 +1,14 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, stat, unlink, writeFile } from 'node:fs/promises';
+import { basename, extname, join, resolve } from 'node:path';
 import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { randomUUID } from 'node:crypto';
-import { mkdir, stat, unlink, writeFile } from 'node:fs/promises';
-import { basename, extname, join, resolve } from 'node:path';
 import { Types } from 'mongoose';
-import { NoteAttachment } from '../models/note.schema';
+import type { NoteAttachment } from '../models/note.schema';
 
 export interface UploadedNoteFile {
   originalname: string;

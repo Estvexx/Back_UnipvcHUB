@@ -2,13 +2,13 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { Course, CourseSchema } from './course.schema';
+import { Listing, ListingSchema } from './listing.schema';
+import { Note, NoteSchema } from './note.schema';
+import { Request, RequestSchema } from './request.schema';
 import { School, SchoolSchema } from './school.schema';
+import { Space, SpaceSchema } from './space.schema';
 import { Subject, SubjectSchema } from './subject.schema';
 import { User, UserSchema } from './user.schema';
-import { Space, SpaceSchema } from './space.schema';
-import { Listing, ListingSchema } from './listing.schema';
-import { Request, RequestSchema } from './request.schema';
-import { Note, NoteSchema } from './note.schema';
 
 @Module({
   imports: [

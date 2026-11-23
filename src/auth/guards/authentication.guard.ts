@@ -4,12 +4,11 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
 import type { JWTPayload } from 'jose';
-import { Reflector } from '@nestjs/core';
-
-import { TokenVerifierService } from '../token-verifier.service';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
+import { TokenVerifierService } from '../token-verifier.service';
 
 export interface AuthenticatedRequest extends Request {
   user?: JWTPayload;

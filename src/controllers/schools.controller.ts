@@ -9,14 +9,13 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-
-import { SchoolsService } from '../services/schools.service';
-import { CreateSchoolDto } from '../dto/schools/create-school.dto';
-import { UpdateSchoolDto } from '../dto/schools/update-school.dto';
-import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
-import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
-import { Roles } from '../auth/decorators/roles.decorator';
 import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
+import { CreateSchoolDto } from '../dto/schools/create-school.dto';
+import { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
+import { UpdateSchoolDto } from '../dto/schools/update-school.dto';
+import { SchoolsService } from '../services/schools.service';
 
 @ApiTags('Schools')
 @Controller('schools')

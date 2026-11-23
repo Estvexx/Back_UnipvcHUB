@@ -8,12 +8,12 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import type { JWTPayload } from 'jose';
 import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
 import type { AuthenticatedRequest } from '../auth/guards/authentication.guard';
 import { CreateUserProfileDto } from '../dto/users/create-user-profile.dto';
 import { UpdateUserProfileDto } from '../dto/users/update-user-profile.dto';
 import { UsersService } from '../services/users.service';
-import type { JWTPayload } from 'jose';
 
 @ApiTags('Users')
 @Controller('users')
