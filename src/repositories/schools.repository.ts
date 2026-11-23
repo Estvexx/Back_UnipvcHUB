@@ -21,11 +21,15 @@ export class SchoolsRepository {
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
-  create(dto: CreateSchoolDto) {
+  async isSchoolActive(id: string): Promise<boolean> {
+    return (await this.schoolModel.exists({ _id: id, active: true })) !== null;
+  }
+
+  createSchool(dto: CreateSchoolDto) {
     return this.schoolModel.create(dto);
   }
 
-  async findAll(query: ListSchoolsQueryDto, includeInactive: boolean) {
+  async listSchools(query: ListSchoolsQueryDto, includeInactive: boolean) {
     const { page, limit, sortBy, order } = query;
     const filter = includeInactive ? {} : { active: true };
     const direction: 1 | -1 = order === 'asc' ? 1 : -1;
@@ -41,11 +45,11 @@ export class SchoolsRepository {
     return { data, total };
   }
 
-  findActiveById(id: string) {
+  findActiveSchoolById(id: string) {
     return this.schoolModel.findOne({ _id: id, active: true }).exec();
   }
 
-  updateActive(id: string, dto: UpdateSchoolDto) {
+  updateActiveSchool(id: string, dto: UpdateSchoolDto) {
     return this.schoolModel
       .findOneAndUpdate(
         { _id: id, active: true },
@@ -55,7 +59,8 @@ export class SchoolsRepository {
       .exec();
   }
 
-  async deactivateWithDependents(id: string) {
+  /** Desativa o polo, cursos, disciplinas e espaços, e indisponibiliza apontamentos. */
+  async deactivateSchool(id: string) {
     const session = await this.connection.startSession();
     try {
       return await session.withTransaction(async () => {
@@ -119,7 +124,7 @@ export class SchoolsRepository {
     }
   }
 
-  restoreInactive(id: string) {
+  restoreInactiveSchool(id: string) {
     return this.schoolModel
       .findOneAndUpdate(
         { _id: id, active: false },

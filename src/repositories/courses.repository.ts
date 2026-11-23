@@ -6,28 +6,41 @@ import type { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto'
 import type { UpdateCourseDto } from '../dto/courses/update-course.dto';
 import { Course } from '../models/course.schema';
 import { Note } from '../models/note.schema';
-import { School } from '../models/school.schema';
 import { Subject } from '../models/subject.schema';
 
 @Injectable()
 export class CoursesRepository {
   constructor(
     @InjectModel(Course.name) private readonly courses: Model<Course>,
-    @InjectModel(School.name) private readonly schools: Model<School>,
     @InjectModel(Subject.name) private readonly subjects: Model<Subject>,
     @InjectModel(Note.name) private readonly notes: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
-  findSchoolById(id: string) {
-    return this.schools.findById(id).exec();
+  findCourseById(id: string) {
+    return this.courses.findById(id).exec();
   }
 
-  create(dto: CreateCourseDto) {
+  async isCourseActive(id: string): Promise<boolean> {
+    return (await this.courses.exists({ _id: id, active: true })) !== null;
+  }
+
+  listCourseIds(includeInactive: boolean, courseId?: string) {
+    return this.courses
+      .find({
+        ...(includeInactive ? {} : { active: true }),
+        ...(courseId ? { _id: courseId } : {}),
+      })
+      .select('_id')
+      .lean()
+      .exec();
+  }
+
+  createCourse(dto: CreateCourseDto) {
     return this.courses.create(dto);
   }
 
-  async findAll(query: ListCoursesQueryDto, includeInactive: boolean) {
+  async listCourses(query: ListCoursesQueryDto, includeInactive: boolean) {
     const { page, limit, sortBy, order, schoolId } = query;
     const filter = {
       ...(includeInactive ? {} : { active: true }),
@@ -46,15 +59,15 @@ export class CoursesRepository {
     return { data, total };
   }
 
-  findActiveById(id: string) {
+  findActiveCourseById(id: string) {
     return this.courses.findOne({ _id: id, active: true }).exec();
   }
 
-  findInactiveById(id: string) {
+  findInactiveCourseById(id: string) {
     return this.courses.findOne({ _id: id, active: false }).exec();
   }
 
-  updateActive(id: string, dto: UpdateCourseDto) {
+  updateActiveCourse(id: string, dto: UpdateCourseDto) {
     return this.courses
       .findOneAndUpdate(
         { _id: id, active: true },
@@ -64,7 +77,7 @@ export class CoursesRepository {
       .exec();
   }
 
-  restoreInactive(id: string) {
+  restoreInactiveCourse(id: string) {
     return this.courses
       .findOneAndUpdate(
         { _id: id, active: false },
@@ -74,7 +87,8 @@ export class CoursesRepository {
       .exec();
   }
 
-  async deactivateWithDependents(id: string) {
+  /** Desativa o curso e as disciplinas e indisponibiliza os seus apontamentos. */
+  async deactivateCourse(id: string) {
     const session = await this.connection.startSession();
     try {
       return await session.withTransaction(async () => {

@@ -1,35 +1,44 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import type { Connection, Model } from 'mongoose';
+import type { Connection, Model, Types } from 'mongoose';
 import type { CreateSubjectDto } from '../dto/subjects/create-subject.dto';
 import type { ListSubjectsQueryDto } from '../dto/subjects/list-subjects-query.dto';
 import type { UpdateSubjectDto } from '../dto/subjects/update-subject.dto';
-import { Course } from '../models/course.schema';
 import { Note } from '../models/note.schema';
-import { School } from '../models/school.schema';
 import { Subject } from '../models/subject.schema';
 
 @Injectable()
 export class SubjectsRepository {
   constructor(
     @InjectModel(Subject.name) private readonly subjects: Model<Subject>,
-    @InjectModel(Course.name) private readonly courses: Model<Course>,
-    @InjectModel(School.name) private readonly schools: Model<School>,
     @InjectModel(Note.name) private readonly notes: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
-  findCourseById(id: string) {
-    return this.courses.findById(id).exec();
+  findSubjectById(id: string) {
+    return this.subjects.findById(id).exec();
   }
-  findSchoolById(id: string) {
-    return this.schools.findById(id).exec();
+
+  listSubjectIds(
+    courseIds: Types.ObjectId[],
+    includeInactive: boolean,
+    subjectId?: string,
+  ) {
+    return this.subjects
+      .find({
+        ...(includeInactive ? {} : { active: true }),
+        courseId: { $in: courseIds },
+        ...(subjectId ? { _id: subjectId } : {}),
+      })
+      .select('_id')
+      .lean()
+      .exec();
   }
-  create(dto: CreateSubjectDto) {
+  createSubject(dto: CreateSubjectDto) {
     return this.subjects.create(dto);
   }
 
-  async findAll(query: ListSubjectsQueryDto, includeInactive: boolean) {
+  async listSubjects(query: ListSubjectsQueryDto, includeInactive: boolean) {
     const { page, limit, sortBy, order, courseId } = query;
     const filter = {
       ...(includeInactive ? {} : { active: true }),
@@ -48,13 +57,13 @@ export class SubjectsRepository {
     return { data, total };
   }
 
-  findActiveById(id: string) {
+  findActiveSubjectById(id: string) {
     return this.subjects.findOne({ _id: id, active: true }).exec();
   }
-  findInactiveById(id: string) {
+  findInactiveSubjectById(id: string) {
     return this.subjects.findOne({ _id: id, active: false }).exec();
   }
-  updateActive(id: string, dto: UpdateSubjectDto) {
+  updateActiveSubject(id: string, dto: UpdateSubjectDto) {
     return this.subjects
       .findOneAndUpdate(
         { _id: id, active: true },
@@ -63,7 +72,7 @@ export class SubjectsRepository {
       )
       .exec();
   }
-  restoreInactive(id: string) {
+  restoreInactiveSubject(id: string) {
     return this.subjects
       .findOneAndUpdate(
         { _id: id, active: false },
@@ -73,7 +82,8 @@ export class SubjectsRepository {
       .exec();
   }
 
-  async deactivateWithDependents(id: string) {
+  /** Desativa a disciplina e indisponibiliza os seus apontamentos publicados. */
+  async deactivateSubject(id: string) {
     const session = await this.connection.startSession();
     try {
       return await session.withTransaction(async () => {

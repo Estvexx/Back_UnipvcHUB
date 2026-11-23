@@ -1,79 +1,83 @@
 import {
   BadRequestException,
-  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import type { CreateSubjectDto } from '../dto/subjects/create-subject.dto';
 import type { ListSubjectsQueryDto } from '../dto/subjects/list-subjects-query.dto';
 import type { UpdateSubjectDto } from '../dto/subjects/update-subject.dto';
+import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
+import { CoursesRepository } from '../repositories/courses.repository';
+import { SchoolsRepository } from '../repositories/schools.repository';
 import { SubjectsRepository } from '../repositories/subjects.repository';
 
 @Injectable()
 export class SubjectsService {
-  constructor(private readonly subjects: SubjectsRepository) {}
+  constructor(
+    private readonly subjects: SubjectsRepository,
+    private readonly coursesRepository: CoursesRepository,
+    private readonly schoolsRepository: SchoolsRepository,
+  ) {}
 
-  private async requireActiveCourse(id: string): Promise<void> {
-    const course = await this.subjects.findCourseById(id);
-    if (!course) throw new NotFoundException('Curso não encontrado.');
-    if (!course.active) throw new ConflictException('O curso está inativo.');
-    const school = await this.subjects.findSchoolById(
-      course.schoolId.toString(),
+  private async validateCourseAndSchoolAreActive(id: string): Promise<void> {
+    const course = await this.coursesRepository.findCourseById(id);
+    if (!course?.active)
+      throw new NotFoundException('Curso não encontrado.');
+    if (
+      !(await this.schoolsRepository.isSchoolActive(course.schoolId.toString()))
+    )
+      throw new NotFoundException('Polo não encontrado.');
+  }
+
+  async createSubject(dto: CreateSubjectDto) {
+    await this.validateCourseAndSchoolAreActive(dto.courseId);
+    return this.subjects.createSubject(dto);
+  }
+
+  async listSubjects(query: ListSubjectsQueryDto, includeInactive = false) {
+    const { data, total } = await this.subjects.listSubjects(
+      query,
+      includeInactive,
     );
-    if (!school) throw new NotFoundException('Polo não encontrado.');
-    if (!school.active) throw new ConflictException('O polo está inativo.');
+    return createPaginatedResponse(data, total, query);
   }
 
-  async create(dto: CreateSubjectDto) {
-    await this.requireActiveCourse(dto.courseId);
-    return this.subjects.create(dto);
-  }
-
-  async findAll(query: ListSubjectsQueryDto, includeInactive = false) {
-    const { page, limit } = query;
-    const { data, total } = await this.subjects.findAll(query, includeInactive);
-    return {
-      data,
-      meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
-    };
-  }
-
-  async findOne(id: string) {
-    const subject = await this.subjects.findActiveById(id);
+  async findSubjectById(id: string) {
+    const subject = await this.subjects.findActiveSubjectById(id);
     if (!subject)
-      throw new NotFoundException('Disciplina não encontrada ou inativa.');
+      throw new NotFoundException('Disciplina não encontrada.');
     return subject;
   }
 
-  async update(id: string, dto: UpdateSubjectDto) {
+  async updateSubject(id: string, dto: UpdateSubjectDto) {
     if (!Object.keys(dto).length)
       throw new BadRequestException(
         'Indica pelo menos um campo para atualizar.',
       );
-    const subject = await this.subjects.updateActive(id, dto);
+    const subject = await this.subjects.updateActiveSubject(id, dto);
     if (!subject)
-      throw new NotFoundException('Disciplina não encontrada ou inativa.');
+      throw new NotFoundException('Disciplina não encontrada.');
     return subject;
   }
 
-  async remove(id: string) {
-    const subject = await this.subjects.deactivateWithDependents(id);
+  async deactivateSubject(id: string) {
+    const subject = await this.subjects.deactivateSubject(id);
     if (!subject)
-      throw new NotFoundException('Disciplina não encontrada ou inativa.');
+      throw new NotFoundException('Disciplina não encontrada.');
     return subject;
   }
 
-  async restore(id: string) {
-    const subject = await this.subjects.findInactiveById(id);
+  async restoreSubject(id: string) {
+    const subject = await this.subjects.findInactiveSubjectById(id);
     if (!subject)
       throw new NotFoundException(
-        'Disciplina não encontrada ou já está ativa.',
+        'Disciplina não encontrada.',
       );
-    await this.requireActiveCourse(subject.courseId.toString());
-    const restored = await this.subjects.restoreInactive(id);
+    await this.validateCourseAndSchoolAreActive(subject.courseId.toString());
+    const restored = await this.subjects.restoreInactiveSubject(id);
     if (!restored)
       throw new NotFoundException(
-        'Disciplina não encontrada ou já está ativa.',
+        'Disciplina não encontrada.',
       );
     return restored;
   }

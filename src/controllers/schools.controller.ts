@@ -26,28 +26,28 @@ export class SchoolsController {
   @Roles('admin', 'staff')
   @ApiOperation({ summary: 'Criar polo da Unipvc' })
   create(@Body() dto: CreateSchoolDto) {
-    return this.schoolsService.create(dto);
+    return this.schoolsService.createSchool(dto);
   }
 
   @Get()
   @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Listar polos ativos com paginação' })
   findAll(@Query() query: ListSchoolsQueryDto) {
-    return this.schoolsService.findAll(query);
+    return this.schoolsService.listSchools(query);
   }
 
   @Get('all')
   @Roles('admin')
   @ApiOperation({ summary: 'Listar todos os polos com paginação' })
   findAllForAdmin(@Query() query: ListSchoolsQueryDto) {
-    return this.schoolsService.findAll(query, true);
+    return this.schoolsService.listSchools(query, true);
   }
 
   @Get(':id')
   @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Consultar um polo' })
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.schoolsService.findOne(id);
+    return this.schoolsService.findSchoolById(id);
   }
 
   @Patch(':id')
@@ -57,20 +57,20 @@ export class SchoolsController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() dto: UpdateSchoolDto,
   ) {
-    return this.schoolsService.update(id, dto);
+    return this.schoolsService.updateSchool(id, dto);
   }
 
   @Patch(':id/restore')
   @Roles('admin')
   @ApiOperation({ summary: 'Reativar um polo' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.schoolsService.restore(id);
+    return this.schoolsService.restoreSchool(id);
   }
 
   @Delete(':id')
   @Roles('admin')
   @ApiOperation({ summary: 'Desativar um polo' })
   remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.schoolsService.remove(id);
+    return this.schoolsService.deactivateSchool(id);
   }
 }

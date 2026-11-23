@@ -29,21 +29,25 @@ export class NoteFilesService {
     this.directory = resolve(
       config.get<string>('NOTES_UPLOAD_DIR') || 'uploads/notes',
     );
-    this.maxImages = this.positiveInteger(config, 'NOTES_MAX_IMAGES', 10);
-    this.maxPdfs = this.positiveInteger(config, 'NOTES_MAX_PDFS', 3);
-    this.maxFileBytes = this.positiveInteger(
+    this.maxImages = this.getPositiveIntegerConfig(
+      config,
+      'NOTES_MAX_IMAGES',
+      10,
+    );
+    this.maxPdfs = this.getPositiveIntegerConfig(config, 'NOTES_MAX_PDFS', 3);
+    this.maxFileBytes = this.getPositiveIntegerConfig(
       config,
       'NOTES_MAX_FILE_BYTES',
       10 * 1024 * 1024,
     );
-    this.maxTotalBytes = this.positiveInteger(
+    this.maxTotalBytes = this.getPositiveIntegerConfig(
       config,
       'NOTES_MAX_TOTAL_BYTES',
       50 * 1024 * 1024,
     );
   }
 
-  private positiveInteger(
+  private getPositiveIntegerConfig(
     config: ConfigService,
     key: string,
     fallback: number,
@@ -56,7 +60,7 @@ export class NoteFilesService {
     return Number(raw);
   }
 
-  private detectType(buffer: Buffer): string | null {
+  private detectFileMimeType(buffer: Buffer): string | null {
     if (buffer.subarray(0, 5).equals(Buffer.from('%PDF-')))
       return 'application/pdf';
     if (
@@ -81,7 +85,7 @@ export class NoteFilesService {
     return null;
   }
 
-  validateFiles(
+  validateNoteFiles(
     files: UploadedNoteFile[],
     existing: NoteAttachment[] = [],
   ): void {
@@ -95,7 +99,7 @@ export class NoteFilesService {
     ).length;
     let total = existing.reduce((sum, file) => sum + file.size, 0);
     for (const file of files) {
-      const type = this.detectType(file.buffer);
+      const type = this.detectFileMimeType(file.buffer);
       const extension = extname(file.originalname).toLowerCase();
       const extensions: Record<string, string[]> = {
         'application/pdf': ['.pdf'],
@@ -136,7 +140,7 @@ export class NoteFilesService {
     }
   }
 
-  async saveFiles(files: UploadedNoteFile[]): Promise<NoteAttachment[]> {
+  async saveNoteFiles(files: UploadedNoteFile[]): Promise<NoteAttachment[]> {
     await mkdir(this.directory, { recursive: true });
     const attachments: NoteAttachment[] = [];
     for (const file of files) {
@@ -164,7 +168,7 @@ export class NoteFilesService {
     return attachments;
   }
 
-  private filePath(storageKey: string): string {
+  private resolveNoteFilePath(storageKey: string): string {
     if (
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
         storageKey,
@@ -175,8 +179,8 @@ export class NoteFilesService {
     return join(this.directory, storageKey);
   }
 
-  async getPath(storageKey: string): Promise<string> {
-    const path = this.filePath(storageKey);
+  async getNoteFilePath(storageKey: string): Promise<string> {
+    const path = this.resolveNoteFilePath(storageKey);
     try {
       const info = await stat(path);
       if (!info.isFile())
@@ -193,7 +197,7 @@ export class NoteFilesService {
     }
   }
 
-  async deleteFile(storageKey: string): Promise<void> {
-    await unlink(this.filePath(storageKey));
+  async deleteNoteFile(storageKey: string): Promise<void> {
+    await unlink(this.resolveNoteFilePath(storageKey));
   }
 }
