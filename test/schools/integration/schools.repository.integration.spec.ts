@@ -1,0 +1,186 @@
+import { randomUUID } from 'node:crypto';
+import { createConnection, type Connection, type Model, Types } from 'mongoose';
+import { ListSchoolsQueryDto } from '../../../src/dto/schools/list-schools-query.dto';
+import { Course, CourseSchema } from '../../../src/models/course.schema';
+import { Note, NoteSchema } from '../../../src/models/note.schema';
+import { School, SchoolSchema } from '../../../src/models/school.schema';
+import { Space, SpaceSchema } from '../../../src/models/space.schema';
+import { Subject, SubjectSchema } from '../../../src/models/subject.schema';
+import { SchoolsRepository } from '../../../src/repositories/schools.repository';
+
+describe('SchoolsRepository com MongoDB real', () => {
+  let connection: Connection;
+  let schools: Model<School>;
+  let courses: Model<Course>;
+  let subjects: Model<Subject>;
+  let spaces: Model<Space>;
+  let notes: Model<Note>;
+  let repository: SchoolsRepository;
+  let disposableDatabase = false;
+
+  beforeAll(async () => {
+    const uri = process.env.MONGODB_TEST_URI;
+    if (!uri)
+      throw new Error('Define MONGODB_TEST_URI para um MongoDB de teste.');
+    const match = uri.match(/^mongodb(?:\+srv)?:\/\/[^/]+\/([^?]+)(?:\?|$)/);
+    if (!match || !/^[a-zA-Z0-9_-]+_test$/.test(match[1])) {
+      throw new Error(
+        'MONGODB_TEST_URI deve indicar uma base cujo nome termine em _test.',
+      );
+    }
+    // A base de dados é única por execução e nunca coincide com a da URI.
+    const dbName = `schools_test_${randomUUID().replace(/-/g, '')}`;
+    connection = createConnection(uri, {
+      dbName,
+      serverSelectionTimeoutMS: 5000,
+    });
+    await connection.asPromise();
+    const hello = await connection.db!.admin().command({ hello: 1 });
+    if (!hello.setName)
+      throw new Error('Os testes exigem um replica set MongoDB.');
+    disposableDatabase = true;
+    schools = connection.model(School.name, SchoolSchema);
+    courses = connection.model(Course.name, CourseSchema);
+    subjects = connection.model(Subject.name, SubjectSchema);
+    spaces = connection.model(Space.name, SpaceSchema);
+    notes = connection.model(Note.name, NoteSchema);
+    repository = new SchoolsRepository(
+      schools,
+      courses,
+      subjects,
+      spaces,
+      notes,
+      connection,
+    );
+    // As coleções e índices são criados antes da transação.
+    await Promise.all(
+      [schools, courses, subjects, spaces, notes].map((model) => model.init()),
+    );
+  }, 20000);
+
+  beforeEach(async () => {
+    await Promise.all(
+      [schools, courses, subjects, spaces, notes].map((model) =>
+        model.deleteMany({}).exec(),
+      ),
+    );
+  });
+
+  afterAll(async () => {
+    if (connection) {
+      try {
+        if (
+          disposableDatabase &&
+          /^schools_test_[a-f0-9]{32}$/.test(connection.name)
+        ) {
+          await connection.dropDatabase();
+        }
+      } finally {
+        await connection.close();
+      }
+    }
+  });
+
+  it('aplica o índice único de nomes ignorando maiúsculas e acentos, também em concorrência', async () => {
+    const results = await Promise.allSettled([
+      schools.create({ name: 'Gestão', code: 'GES' }),
+      schools.create({ name: 'GESTAO', code: 'GTA' }),
+    ]);
+    expect(
+      results.filter((result) => result.status === 'fulfilled'),
+    ).toHaveLength(1);
+    const rejected = results.find((result) => result.status === 'rejected');
+    expect(rejected).toMatchObject({ reason: { code: 11000 } });
+    expect(await schools.countDocuments()).toBe(1);
+  });
+
+  it('filtra, ordena e pagina polos e verifica a existência de ativos', async () => {
+    await schools.create([
+      { name: 'Alfa', code: 'AL' },
+      { name: 'Beta', code: 'BE' },
+      { name: 'Gama', code: 'GA', active: false },
+    ]);
+    const query = Object.assign(new ListSchoolsQueryDto(), {
+      page: 2,
+      limit: 1,
+    });
+    const active = await repository.listSchools(query, false);
+    expect(active.total).toBe(2);
+    expect(active.data.map((item) => item.name)).toEqual(['Beta']);
+    expect((await repository.listSchools(query, true)).total).toBe(3);
+    expect(await repository.isSchoolActive(active.data[0]._id.toString())).toBe(
+      true,
+    );
+    expect(
+      await repository.isSchoolActive(new Types.ObjectId().toString()),
+    ).toBe(false);
+  });
+
+  async function createCascadeFixture() {
+    const school = await schools.create({ name: 'Polo', code: 'PO' });
+    const courseId = new Types.ObjectId();
+    const subjectId = new Types.ObjectId();
+    const spaceId = new Types.ObjectId();
+    const noteId = new Types.ObjectId();
+    await courses.collection.insertOne({
+      _id: courseId,
+      schoolId: school._id,
+      active: true,
+    } as never);
+    await subjects.collection.insertOne({
+      _id: subjectId,
+      courseId,
+      active: true,
+    } as never);
+    await spaces.collection.insertOne({
+      _id: spaceId,
+      schoolId: school._id,
+      active: true,
+    } as never);
+    await notes.collection.insertOne({
+      _id: noteId,
+      subjectId,
+      status: 'published',
+    } as never);
+    return { school, courseId, subjectId, spaceId, noteId };
+  }
+
+  it('desativa dependentes e restaura apenas o polo', async () => {
+    const { school, courseId, subjectId, spaceId, noteId } =
+      await createCascadeFixture();
+    await repository.deactivateSchool(school._id.toString());
+    expect((await schools.findById(school._id))?.active).toBe(false);
+    expect((await courses.findById(courseId))?.active).toBe(false);
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await spaces.findById(spaceId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    await repository.restoreInactiveSchool(school._id.toString());
+    expect((await schools.findById(school._id))?.active).toBe(true);
+    expect((await courses.findById(courseId))?.active).toBe(false);
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await spaces.findById(spaceId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+  });
+
+  it('reverte a desativação quando ocorre uma falha durante a transação', async () => {
+    const { school, courseId, subjectId, spaceId, noteId } =
+      await createCascadeFixture();
+    const failure = jest
+      .spyOn(notes, 'updateMany')
+      .mockImplementationOnce(() => {
+        throw new Error('falha simulada');
+      });
+    try {
+      await expect(
+        repository.deactivateSchool(school._id.toString()),
+      ).rejects.toThrow('falha simulada');
+    } finally {
+      failure.mockRestore();
+    }
+    expect((await schools.findById(school._id))?.active).toBe(true);
+    expect((await courses.findById(courseId))?.active).toBe(true);
+    expect((await subjects.findById(subjectId))?.active).toBe(true);
+    expect((await spaces.findById(spaceId))?.active).toBe(true);
+    expect((await notes.findById(noteId))?.status).toBe('published');
+  });
+});

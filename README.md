@@ -87,6 +87,25 @@ remoção de anexos e apontamentos.
 
 ### MongoDB e transações
 
+#### Testes de polos
+
+`npm test -- --runInBand` executa os testes unitários; para executar apenas os
+de polos, usa `npm test -- --runInBand test/schools/unit`. Os testes de
+integração usam um MongoDB real com replica set e são executados com
+`npm run test:integration`; `npm run test:all` executa ambos os conjuntos.
+
+Define `MONGODB_TEST_URI` no ambiente com uma URI de teste cujo nome de base
+termine em `_test` e com as credenciais e opções necessárias para o replica
+set. Não uses a URI da aplicação. Os testes criam uma base temporária própria
+com um nome aleatório e removem apenas essa base no fim; o utilizador do
+MongoDB tem de ter permissões para criar e remover essa base. Se a ligação ou
+o processo terminar inesperadamente, poderá ser necessário removê-la
+manualmente. Não partilhes nem registes a URI se contiver credenciais.
+
+O índice único `school_name_unique_insensitive` requer collation portuguesa de
+força 1. Em bases existentes, verifica duplicados e o índice instalado antes
+de o criar ou alterar: a alteração do schema não substitui índices antigos.
+
 A desativação de polos usa transações para evitar alterações parciais. O
 `compose.yaml` configura um replica set local de um único membro, preservando
 o volume `mongo_data` e a autenticação. A cascata desativa os cursos ativos e
