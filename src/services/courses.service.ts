@@ -13,7 +13,7 @@ import { SchoolsRepository } from '../repositories/schools.repository';
 @Injectable()
 export class CoursesService {
   constructor(
-    private readonly courses: CoursesRepository,
+    private readonly coursesRepository: CoursesRepository,
     private readonly schoolsRepository: SchoolsRepository,
   ) {}
 
@@ -24,11 +24,11 @@ export class CoursesService {
 
   async createCourse(dto: CreateCourseDto) {
     await this.validateSchoolIsActive(dto.schoolId);
-    return this.courses.createCourse(dto);
+    return this.coursesRepository.createCourse(dto);
   }
 
   async listCourses(query: ListCoursesQueryDto, includeInactive = false) {
-    const { data, total } = await this.courses.listCourses(
+    const { data, total } = await this.coursesRepository.listCourses(
       query,
       includeInactive,
     );
@@ -36,7 +36,7 @@ export class CoursesService {
   }
 
   async findCourseById(id: string) {
-    const course = await this.courses.findActiveCourseById(id);
+    const course = await this.coursesRepository.findActiveCourseById(id);
     if (!course) throw new NotFoundException('Curso não encontrado.');
     return course;
   }
@@ -46,22 +46,22 @@ export class CoursesService {
       throw new BadRequestException(
         'Indica pelo menos um campo para atualizar.',
       );
-    const course = await this.courses.updateActiveCourse(id, dto);
+    const course = await this.coursesRepository.updateActiveCourse(id, dto);
     if (!course) throw new NotFoundException('Curso não encontrado.');
     return course;
   }
 
   async deactivateCourse(id: string) {
-    const course = await this.courses.deactivateCourse(id);
+    const course = await this.coursesRepository.deactivateCourse(id);
     if (!course) throw new NotFoundException('Curso não encontrado.');
     return course;
   }
 
   async restoreCourse(id: string) {
-    const course = await this.courses.findInactiveCourseById(id);
+    const course = await this.coursesRepository.findInactiveCourseById(id);
     if (!course) throw new NotFoundException('Curso não encontrado.');
     await this.validateSchoolIsActive(course.schoolId.toString());
-    const restored = await this.courses.restoreInactiveCourse(id);
+    const restored = await this.coursesRepository.restoreInactiveCourse(id);
     if (!restored) throw new NotFoundException('Curso não encontrado.');
     return restored;
   }

@@ -28,9 +28,9 @@ export class NotesService {
   private readonly audience: string;
 
   constructor(
-    private readonly notes: NotesRepository,
-    private readonly users: UsersService,
-    private readonly files: NoteFilesService,
+    private readonly notesRepository: NotesRepository,
+    private readonly usersService: UsersService,
+    private readonly noteFilesService: NoteFilesService,
     config: ConfigService,
     private readonly subjectsRepository: SubjectsRepository,
     private readonly coursesRepository: CoursesRepository,
@@ -74,7 +74,7 @@ export class NotesService {
   }
 
   private async getNote(id: string): Promise<StoredNote> {
-    const note = await this.notes.findNoteById(id);
+    const note = await this.notesRepository.findNoteById(id);
     if (!note) throw new NotFoundException('Apontamento não encontrado.');
     return note;
   }
@@ -105,7 +105,7 @@ export class NotesService {
   ): Promise<void> {
     if (this.isAdmin(payload)) return;
     await this.validateNoteIsReadable(note, payload);
-    const user = await this.users.getOwnProfile(payload);
+    const user = await this.usersService.getOwnProfile(payload);
     if (note.authorId.toString() !== user._id.toString()) {
       throw new ForbiddenException(
         'Não tens permissão para gerir este apontamento.',
@@ -119,10 +119,10 @@ export class NotesService {
     files: UploadedNoteFile[],
   ) {
     await this.validateSubjectAndCourseAreActive(dto.subjectId);
-    const author = await this.users.getOwnProfile(payload);
-    this.files.validateNoteFiles(files);
-    const attachments = await this.files.saveNoteFiles(files);
-    const note = await this.notes.createNote(
+    const author = await this.usersService.getOwnProfile(payload);
+    this.noteFilesService.validateNoteFiles(files);
+    const attachments = await this.noteFilesService.saveNoteFiles(files);
+    const note = await this.notesRepository.createNote(
       dto,
       author._id.toString(),
       attachments,
@@ -137,9 +137,13 @@ export class NotesService {
   ) {
     const authorId =
       mode === 'mine'
-        ? (await this.users.getOwnProfile(payload))._id.toString()
+        ? (await this.usersService.getOwnProfile(payload))._id.toString()
         : undefined;
-    const { data, total } = await this.notes.listNotes(query, mode, authorId);
+    const { data, total } = await this.notesRepository.listNotes(
+      query,
+      mode,
+      authorId,
+    );
     return createPaginatedResponse(
       data.map((note) => this.toPublicNote(note)),
       total,
@@ -160,7 +164,7 @@ export class NotesService {
       );
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
-    return this.toPublicNote(await this.notes.updateNote(note, dto));
+    return this.toPublicNote(await this.notesRepository.updateNote(note, dto));
   }
 
   async addNoteAttachments(
@@ -170,10 +174,10 @@ export class NotesService {
   ) {
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
-    this.files.validateNoteFiles(files, note.attachments);
-    const attachments = await this.files.saveNoteFiles(files);
+    this.noteFilesService.validateNoteFiles(files, note.attachments);
+    const attachments = await this.noteFilesService.saveNoteFiles(files);
     return this.toPublicNote(
-      await this.notes.addNoteAttachments(note, attachments),
+      await this.notesRepository.addNoteAttachments(note, attachments),
     );
   }
 
@@ -200,9 +204,12 @@ export class NotesService {
       throw new BadRequestException(
         'O apontamento deve manter pelo menos um anexo.',
       );
-    await this.files.deleteNoteFile(attachment.storageKey);
+    await this.noteFilesService.deleteNoteFile(attachment.storageKey);
     return this.toPublicNote(
-      await this.notes.removeNoteAttachment(note, attachment.id.toString()),
+      await this.notesRepository.removeNoteAttachment(
+        note,
+        attachment.id.toString(),
+      ),
     );
   }
 
@@ -216,7 +223,7 @@ export class NotesService {
     const attachment = this.findNoteAttachment(note, attachmentId);
     return {
       attachment,
-      path: await this.files.getNoteFilePath(attachment.storageKey),
+      path: await this.noteFilesService.getNoteFilePath(attachment.storageKey),
     };
   }
 
@@ -247,7 +254,7 @@ export class NotesService {
     return Promise.all(
       attachments.map(async (attachment) => ({
         originalName: attachment.originalName,
-        path: await this.files.getNoteFilePath(attachment.storageKey),
+        path: await this.noteFilesService.getNoteFilePath(attachment.storageKey),
       })),
     );
   }
@@ -257,15 +264,15 @@ export class NotesService {
     if (note.status !== 'unavailable')
       throw new ConflictException('O apontamento já está publicado.');
     await this.validateSubjectAndCourseAreActive(note.subjectId.toString());
-    return this.toPublicNote(await this.notes.restoreNote(note));
+    return this.toPublicNote(await this.notesRepository.restoreNote(note));
   }
 
   async deleteNote(id: string, payload: JWTPayload): Promise<void> {
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
     for (const attachment of note.attachments) {
-      await this.files.deleteNoteFile(attachment.storageKey);
+      await this.noteFilesService.deleteNoteFile(attachment.storageKey);
     }
-    await this.notes.deleteNote(note);
+    await this.notesRepository.deleteNote(note);
   }
 }
