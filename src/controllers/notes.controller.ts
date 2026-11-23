@@ -1,3 +1,6 @@
+import { createReadStream } from 'node:fs';
+import { basename, extname } from 'node:path';
+import type { PassThrough } from 'node:stream';
 import {
   Body,
   Controller,
@@ -24,19 +27,16 @@ import {
 } from '@nestjs/swagger';
 import type { Response } from 'express';
 import type { JWTPayload } from 'jose';
-import { createReadStream } from 'node:fs';
-import { basename, extname } from 'node:path';
-import { PassThrough } from 'node:stream';
 import { ZipFile } from 'yazl';
 import { Roles } from '../auth/decorators/roles.decorator';
 import type { AuthenticatedRequest } from '../auth/guards/authentication.guard';
 import { NoteFilesInterceptor } from '../common/interceptors/note-files.interceptor';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateNoteDto } from '../dto/notes/create-note.dto';
+import { DownloadNoteAttachmentsDto } from '../dto/notes/download-note-attachments.dto';
 import { ListAllNotesQueryDto } from '../dto/notes/list-all-notes-query.dto';
 import { ListNotesQueryDto } from '../dto/notes/list-notes-query.dto';
 import { UpdateNoteDto } from '../dto/notes/update-note.dto';
-import { DownloadNoteAttachmentsDto } from '../dto/notes/download-note-attachments.dto';
 import type { UploadedNoteFile } from '../services/note-files.service';
 import { NotesService } from '../services/notes.service';
 
@@ -72,7 +72,7 @@ export class NotesController {
     @Body() dto: CreateNoteDto,
     @UploadedFiles() files: UploadedNoteFile[] = [],
   ) {
-    return this.notes.create(this.payload(request), dto, files);
+    return this.notes.createNote(this.payload(request), dto, files);
   }
 
   @Get()
@@ -81,7 +81,7 @@ export class NotesController {
     @Req() request: AuthenticatedRequest,
     @Query() query: ListNotesQueryDto,
   ) {
-    return this.notes.findAll(this.payload(request), query, 'published');
+    return this.notes.listNotes(this.payload(request), query, 'published');
   }
 
   @Get('me')
@@ -90,7 +90,7 @@ export class NotesController {
     @Req() request: AuthenticatedRequest,
     @Query() query: ListNotesQueryDto,
   ) {
-    return this.notes.findAll(this.payload(request), query, 'mine');
+    return this.notes.listNotes(this.payload(request), query, 'mine');
   }
 
   @Get('all')
@@ -100,7 +100,7 @@ export class NotesController {
     @Req() request: AuthenticatedRequest,
     @Query() query: ListAllNotesQueryDto,
   ) {
-    return this.notes.findAll(this.payload(request), query, 'all');
+    return this.notes.listNotes(this.payload(request), query, 'all');
   }
 
   @Get(':id')
@@ -109,7 +109,7 @@ export class NotesController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Req() request: AuthenticatedRequest,
   ) {
-    return this.notes.findOne(id, this.payload(request));
+    return this.notes.findNoteById(id, this.payload(request));
   }
 
   @Patch(':id')
@@ -119,14 +119,14 @@ export class NotesController {
     @Req() request: AuthenticatedRequest,
     @Body() dto: UpdateNoteDto,
   ) {
-    return this.notes.update(id, this.payload(request), dto);
+    return this.notes.updateNote(id, this.payload(request), dto);
   }
 
   @Patch(':id/restore')
   @Roles('admin')
   @ApiOperation({ summary: 'Reativar apontamento' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.notes.restore(id);
+    return this.notes.restoreNote(id);
   }
 
   @Post(':id/attachments')
@@ -147,7 +147,7 @@ export class NotesController {
     @Req() request: AuthenticatedRequest,
     @UploadedFiles() files: UploadedNoteFile[] = [],
   ) {
-    return this.notes.addAttachments(id, this.payload(request), files);
+    return this.notes.addNoteAttachments(id, this.payload(request), files);
   }
 
   @Delete(':id/attachments/:attachmentId')
@@ -157,7 +157,11 @@ export class NotesController {
     @Param('attachmentId', ParseObjectIdPipe) attachmentId: string,
     @Req() request: AuthenticatedRequest,
   ) {
-    return this.notes.removeAttachment(id, attachmentId, this.payload(request));
+    return this.notes.removeNoteAttachment(
+      id,
+      attachmentId,
+      this.payload(request),
+    );
   }
 
   @Get(':id/attachments/:attachmentId/preview')
@@ -181,7 +185,7 @@ export class NotesController {
     @Body() dto: DownloadNoteAttachmentsDto,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const files = await this.notes.filesForDownload(
+    const files = await this.notes.getNoteFilesForDownload(
       id,
       this.payload(request),
       dto?.attachmentIds,
@@ -240,7 +244,7 @@ export class NotesController {
     request: AuthenticatedRequest,
     response: Response,
   ) {
-    const { attachment, path } = await this.notes.file(
+    const { attachment, path } = await this.notes.getNoteAttachmentFile(
       id,
       attachmentId,
       this.payload(request),
@@ -265,6 +269,6 @@ export class NotesController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Req() request: AuthenticatedRequest,
   ) {
-    return this.notes.remove(id, this.payload(request));
+    return this.notes.deleteNote(id, this.payload(request));
   }
 }

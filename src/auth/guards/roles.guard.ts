@@ -7,11 +7,10 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
-
-import { ROLES_KEY } from '../decorators/roles.decorator';
-import type { AppRole } from '../decorators/roles.decorator';
-import type { AuthenticatedRequest } from './authentication.guard';
 import { getClientRoles } from '../client-roles';
+import type { AppRole } from '../decorators/roles.decorator';
+import { ROLES_KEY } from '../decorators/roles.decorator';
+import type { AuthenticatedRequest } from './authentication.guard';
 
 @Injectable()
 export class RolesGuard implements CanActivate {

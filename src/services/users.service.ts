@@ -7,25 +7,23 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { InjectModel } from '@nestjs/mongoose';
 import type { JWTPayload } from 'jose';
-import { Model, mongo } from 'mongoose';
 import { getClientRoles } from '../auth/client-roles';
-import { CreateUserProfileDto } from '../dto/users/create-user-profile.dto';
-import { UpdateUserProfileDto } from '../dto/users/update-user-profile.dto';
-import { Course } from '../models/course.schema';
-import { School } from '../models/school.schema';
-import { User, UserDocument } from '../models/user.schema';
+import type { CreateUserProfileDto } from '../dto/users/create-user-profile.dto';
+import type { UpdateUserProfileDto } from '../dto/users/update-user-profile.dto';
+import { UsersRepository } from '../repositories/users.repository';
+import { CoursesRepository } from '../repositories/courses.repository';
+import { SchoolsRepository } from '../repositories/schools.repository';
 
 @Injectable()
 export class UsersService {
   private readonly audience: string;
 
   constructor(
-    @InjectModel(User.name) private readonly userModel: Model<User>,
-    @InjectModel(Course.name) private readonly courseModel: Model<Course>,
-    @InjectModel(School.name) private readonly schoolModel: Model<School>,
+    private readonly users: UsersRepository,
     config: ConfigService,
+    private readonly coursesRepository: CoursesRepository,
+    private readonly schoolsRepository: SchoolsRepository,
   ) {
     this.audience = config.getOrThrow<string>('KEYCLOAK_AUDIENCE');
   }
@@ -61,41 +59,18 @@ export class UsersService {
     return roles.includes('staff') || roles.includes('admin');
   }
 
-  private async findByKeycloakIdentity(
-    payload: JWTPayload,
-  ): Promise<UserDocument | null> {
-    return this.userModel
-      .findOne({ keycloakId: this.getKeycloakId(payload) })
-      .exec();
+  private async findByKeycloakIdentity(payload: JWTPayload) {
+    return this.users.findUserByKeycloakId(this.getKeycloakId(payload));
   }
 
-  async ensureStaffProfile(payload: JWTPayload): Promise<UserDocument> {
+  async ensureStaffProfile(payload: JWTPayload) {
     const existing = await this.findByKeycloakIdentity(payload);
     if (existing) return existing;
     const identity = this.getKeycloakIdentity(payload);
-    try {
-      return await this.userModel
-        .findOneAndUpdate(
-          { keycloakId: identity.keycloakId },
-          { $setOnInsert: identity },
-          {
-            upsert: true,
-            new: true,
-            runValidators: true,
-            setDefaultsOnInsert: true,
-          },
-        )
-        .exec();
-    } catch (error) {
-      if (error instanceof mongo.MongoServerError && error.code === 11000) {
-        const user = await this.findByKeycloakIdentity(payload);
-        if (user) return user;
-      }
-      throw error;
-    }
+    return this.users.ensureStaffProfile(identity);
   }
 
-  async getOwnProfile(payload: JWTPayload): Promise<UserDocument> {
+  async getOwnProfile(payload: JWTPayload) {
     const user = await this.findByKeycloakIdentity(payload);
     if (!user) throw new NotFoundException('Perfil não encontrado.');
     return user;
@@ -114,13 +89,14 @@ export class UsersService {
     }
   }
 
-  private async ensureCourseIsActive(id: string): Promise<void> {
-    const course = await this.courseModel.findById(id).exec();
-    if (!course) throw new NotFoundException('Curso não encontrado.');
-    if (!course.active) throw new ConflictException('O curso está inativo.');
-    const school = await this.schoolModel.findById(course.schoolId).exec();
-    if (!school) throw new NotFoundException('Polo não encontrado.');
-    if (!school.active) throw new ConflictException('O polo está inativo.');
+  private async validateCourseAndSchoolAreActive(id: string): Promise<void> {
+    const course = await this.coursesRepository.findCourseById(id);
+    if (!course?.active)
+      throw new NotFoundException('Curso não encontrado.');
+    if (
+      !(await this.schoolsRepository.isSchoolActive(course.schoolId.toString()))
+    )
+      throw new NotFoundException('Polo não encontrado.');
   }
 
   private ensureStudent(payload: JWTPayload): void {
@@ -129,36 +105,27 @@ export class UsersService {
     }
   }
 
-  async createOwnProfile(
-    payload: JWTPayload,
-    dto: CreateUserProfileDto,
-  ): Promise<UserDocument> {
+  async createOwnProfile(payload: JWTPayload, dto: CreateUserProfileDto) {
     this.ensureStudent(payload);
     const identity = this.getKeycloakIdentity(payload);
     if (await this.findByKeycloakIdentity(payload))
       throw new ConflictException('O perfil já existe.');
-    await this.ensureCourseIsActive(dto.courseId);
-    return this.userModel.create({ ...identity, ...dto });
+    await this.validateCourseAndSchoolAreActive(dto.courseId);
+    return this.users.createUserProfile(identity, dto);
   }
 
-  async updateOwnProfile(
-    payload: JWTPayload,
-    dto: UpdateUserProfileDto,
-  ): Promise<UserDocument> {
+  async updateOwnProfile(payload: JWTPayload, dto: UpdateUserProfileDto) {
     this.ensureStudent(payload);
     if (!Object.keys(dto).length)
       throw new BadRequestException(
         'Indica pelo menos um campo para atualizar.',
       );
     if (dto.courseId !== undefined)
-      await this.ensureCourseIsActive(dto.courseId);
-    const user = await this.userModel
-      .findOneAndUpdate(
-        { keycloakId: this.getKeycloakId(payload) },
-        { $set: dto },
-        { new: true, runValidators: true },
-      )
-      .exec();
+      await this.validateCourseAndSchoolAreActive(dto.courseId);
+    const user = await this.users.updateUserByKeycloakId(
+      this.getKeycloakId(payload),
+      dto,
+    );
     if (!user) throw new NotFoundException('Perfil não encontrado.');
     return user;
   }

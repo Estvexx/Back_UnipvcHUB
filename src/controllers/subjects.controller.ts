@@ -25,27 +25,27 @@ export class SubjectsController {
   @Roles('admin', 'staff')
   @ApiOperation({ summary: 'Criar disciplina' })
   create(@Body() dto: CreateSubjectDto) {
-    return this.service.create(dto);
+    return this.service.createSubject(dto);
   }
 
   @Get()
   @Roles('user')
   @ApiOperation({ summary: 'Listar disciplinas ativas' })
   findAll(@Query() query: ListSubjectsQueryDto) {
-    return this.service.findAll(query);
+    return this.service.listSubjects(query);
   }
 
   @Get('all')
   @Roles('admin')
   @ApiOperation({ summary: 'Listar todas as disciplinas' })
   findAllForAdmin(@Query() query: ListSubjectsQueryDto) {
-    return this.service.findAll(query, true);
+    return this.service.listSubjects(query, true);
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Consultar disciplina ativa' })
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.service.findOne(id);
+    return this.service.findSubjectById(id);
   }
 
   @Patch(':id')
@@ -55,20 +55,20 @@ export class SubjectsController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() dto: UpdateSubjectDto,
   ) {
-    return this.service.update(id, dto);
+    return this.service.updateSubject(id, dto);
   }
 
   @Patch(':id/restore')
   @Roles('admin')
   @ApiOperation({ summary: 'Restaurar disciplina' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.service.restore(id);
+    return this.service.restoreSubject(id);
   }
 
   @Delete(':id')
   @Roles('admin')
   @ApiOperation({ summary: 'Desativar disciplina' })
   remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.service.remove(id);
+    return this.service.deactivateSubject(id);
   }
 }

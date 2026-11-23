@@ -1,12 +1,12 @@
 import { NotFoundException } from '@nestjs/common';
-import { Connection, Model, Types } from 'mongoose';
-import { SchoolsService } from '../../src/services/schools.service';
-import { School } from '../../src/models/school.schema';
-import { Course } from '../../src/models/course.schema';
-import { Subject } from '../../src/models/subject.schema';
-import { Space } from '../../src/models/space.schema';
-import { Note } from '../../src/models/note.schema';
+import { type Connection, type Model, Types } from 'mongoose';
 import { ListSchoolsQueryDto } from '../../src/dto/schools/list-schools-query.dto';
+import type { Course } from '../../src/models/course.schema';
+import type { Note } from '../../src/models/note.schema';
+import type { School } from '../../src/models/school.schema';
+import type { Space } from '../../src/models/space.schema';
+import type { Subject } from '../../src/models/subject.schema';
+import { SchoolsService } from '../../src/services/schools.service';
 
 describe('SchoolsService', () => {
   const id = new Types.ObjectId();

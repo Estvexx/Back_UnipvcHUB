@@ -2,10 +2,18 @@ services:
   mongo:
     image: mongo:8.0
     restart: unless-stopped
-    entrypoint: ['bash', '/opt/unipvc/mongo-entrypoint.sh']
-    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all', '--keyFile', '/run/mongo-key/keyfile']
+    entrypoint: ["bash", "/opt/unipvc/mongo-entrypoint.sh"]
+    command:
+      [
+        "mongod",
+        "--replSet",
+        "rs0",
+        "--bind_ip_all",
+        "--keyFile",
+        "/run/mongo-key/keyfile",
+      ]
     ports:
-      - '127.0.0.1:27017:27017'
+      - "127.0.0.1:27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Define MONGO_ROOT_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Define MONGO_ROOT_PASSWORD}
@@ -17,7 +25,15 @@ services:
     tmpfs:
       - /run/mongo-key
     healthcheck:
-      test: ['CMD', 'mongosh', '--quiet', '--host', '127.0.0.1', '/opt/unipvc/mongo-healthcheck.js']
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--host",
+          "127.0.0.1",
+          "/opt/unipvc/mongo-healthcheck.js",
+        ]
       interval: 5s
       timeout: 10s
       retries: 20
@@ -33,7 +49,7 @@ services:
     volumes:
       - keycloak_db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U keycloak -d keycloak']
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -41,9 +57,9 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2
     restart: unless-stopped
-    command: ['start-dev']
+    command: ["start-dev"]
     ports:
-      - '127.0.0.1:8080:8080'
+      - "127.0.0.1:8080:8080"
     environment:
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak

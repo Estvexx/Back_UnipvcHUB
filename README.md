@@ -27,6 +27,18 @@
 
 ## Project setup
 
+### Biome
+
+Executa `npm run biome:check` para verificar o código sem o alterar. Para
+formatar os ficheiros abrangidos pela configuração, usa `npm run biome:format`;
+este comando modifica ficheiros, incluindo testes. `npm run format` formata
+apenas `src/` e `test/` com o Biome. O ESLint mantém-se disponível em separado.
+
+O parser aceita os decorators de parâmetros usados pelo NestJS. A organização
+automática de imports e a regra `useImportType` estão desativadas: classes utilizadas na injeção de
+dependências ou como DTOs precisam de imports normais para os metadados em
+tempo de execução, não de `import type`.
+
 ### Importação de dados académicos
 
 O scraper em `scraper/` produz `unipvc_dados.json`, incluído no repositório.
@@ -45,6 +57,7 @@ não zero. O token pode expirar durante a importação e terá de ser renovado.
 Os códigos dos cursos são siglas internas, não códigos oficiais da DGES.
 As disciplinas anuais são representadas no semestre 1. Os dados rejeitados
 pelas validações da API são indicados no relatório.
+
 ### Apontamentos e anexos
 
 Os anexos são guardados localmente em `uploads/notes` por defeito. A pasta

@@ -1,14 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { MongooseModule } from '@nestjs/mongoose';
-
-import { HealthController } from './controllers/health.controller';
-
 import { APP_FILTER } from '@nestjs/core';
-import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
-
-import { AcademicModule } from './modules/academic.module';
+import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
+import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
+import { HealthController } from './controllers/health.controller';
+import { AcademicModule } from './modules/academic.module';
 
 @Module({
   imports: [

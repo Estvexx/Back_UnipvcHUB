@@ -5,7 +5,7 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
-import { Observable } from 'rxjs';
+import type { Observable } from 'rxjs';
 import { NoteFilesService } from '../../services/note-files.service';
 
 @Injectable()

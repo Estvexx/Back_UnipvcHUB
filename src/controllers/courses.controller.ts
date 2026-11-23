@@ -9,8 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Roles } from '../auth/decorators/roles.decorator';
 import { AllowIncompleteProfile } from '../auth/decorators/allow-incomplete-profile.decorator';
+import { Roles } from '../auth/decorators/roles.decorator';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateCourseDto } from '../dto/courses/create-course.dto';
 import { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';
@@ -26,28 +26,28 @@ export class CoursesController {
   @Roles('admin', 'staff')
   @ApiOperation({ summary: 'Criar curso' })
   create(@Body() dto: CreateCourseDto) {
-    return this.service.create(dto);
+    return this.service.createCourse(dto);
   }
 
   @Get()
   @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Listar cursos ativos' })
   findAll(@Query() query: ListCoursesQueryDto) {
-    return this.service.findAll(query);
+    return this.service.listCourses(query);
   }
 
   @Get('all')
   @Roles('admin')
   @ApiOperation({ summary: 'Listar todos os cursos' })
   findAllForAdmin(@Query() query: ListCoursesQueryDto) {
-    return this.service.findAll(query, true);
+    return this.service.listCourses(query, true);
   }
 
   @Get(':id')
   @AllowIncompleteProfile()
   @ApiOperation({ summary: 'Consultar curso ativo' })
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.service.findOne(id);
+    return this.service.findCourseById(id);
   }
 
   @Patch(':id')
@@ -57,20 +57,20 @@ export class CoursesController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() dto: UpdateCourseDto,
   ) {
-    return this.service.update(id, dto);
+    return this.service.updateCourse(id, dto);
   }
 
   @Patch(':id/restore')
   @Roles('admin')
   @ApiOperation({ summary: 'Restaurar curso' })
   restore(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.service.restore(id);
+    return this.service.restoreCourse(id);
   }
 
   @Delete(':id')
   @Roles('admin')
   @ApiOperation({ summary: 'Desativar curso e disciplinas' })
   remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.service.remove(id);
+    return this.service.deactivateCourse(id);
   }
 }
