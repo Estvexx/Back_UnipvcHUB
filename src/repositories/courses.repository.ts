@@ -6,6 +6,7 @@ import type { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto'
 import type { UpdateCourseDto } from '../dto/courses/update-course.dto';
 import { Course } from '../models/course.schema';
 import { Note } from '../models/note.schema';
+import { NoteRequest } from '../models/note-request.schema';
 import { Subject } from '../models/subject.schema';
 
 @Injectable()
@@ -15,6 +16,8 @@ export class CoursesRepository {
     @InjectModel(Subject.name) private readonly subjects: Model<Subject>,
     @InjectModel(Note.name) private readonly notes: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
+    @InjectModel(NoteRequest.name)
+    private readonly noteRequests: Model<NoteRequest>,
   ) {}
 
   findCourseById(id: string) {
@@ -113,6 +116,16 @@ export class CoursesRepository {
               status: 'published',
             },
             { $set: { status: 'unavailable' } },
+            { session },
+          )
+          .exec();
+        await this.noteRequests
+          .updateMany(
+            {
+              subjectId: { $in: subjects.map((subject) => subject._id) },
+              active: true,
+            },
+            { $set: { active: false } },
             { session },
           )
           .exec();
