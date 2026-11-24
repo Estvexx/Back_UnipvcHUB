@@ -14,6 +14,7 @@ import type { UpdateNoteDto } from '../dto/notes/update-note.dto';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
 import { CoursesRepository } from '../repositories/courses.repository';
 import { NotesRepository } from '../repositories/notes.repository';
+import { NoteRequestsRepository } from '../repositories/note-requests.repository';
 import { SubjectsRepository } from '../repositories/subjects.repository';
 import { NoteFilesService, UploadedNoteFile } from './note-files.service';
 import { UsersService } from './users.service';
@@ -34,6 +35,7 @@ export class NotesService {
     config: ConfigService,
     private readonly subjectsRepository: SubjectsRepository,
     private readonly coursesRepository: CoursesRepository,
+    private readonly noteRequestsRepository: NoteRequestsRepository,
   ) {
     this.audience = config.getOrThrow<string>('KEYCLOAK_AUDIENCE');
   }
@@ -47,12 +49,14 @@ export class NotesService {
     if (!subject?.active)
       throw new NotFoundException('Disciplina não encontrada.');
     if (
-      !(await this.coursesRepository.isCourseActive(subject.courseId.toString()))
+      !(await this.coursesRepository.isCourseActive(
+        subject.courseId.toString(),
+      ))
     )
       throw new NotFoundException('Curso não encontrado.');
   }
 
-  private toPublicNote(note: StoredNote) {
+  toPublicNote(note: StoredNote) {
     return {
       _id: note._id,
       authorId: note.authorId,
@@ -122,12 +126,46 @@ export class NotesService {
     const author = await this.usersService.getOwnProfile(payload);
     this.noteFilesService.validateNoteFiles(files);
     const attachments = await this.noteFilesService.saveNoteFiles(files);
-    const note = await this.notesRepository.createNote(
-      dto,
-      author._id.toString(),
-      attachments,
-    );
-    return this.toPublicNote(note);
+    try {
+      const note = dto.requestId
+        ? await this.noteRequestsRepository.withTransaction(async (session) => {
+            const request =
+              await this.noteRequestsRepository.lockActiveNoteRequest(
+                dto.requestId!,
+                dto.subjectId,
+                session,
+              );
+            if (!request)
+              throw new NotFoundException(
+                'Pedido não encontrado ou disciplina incompatível.',
+              );
+            const created = await this.notesRepository.createNote(
+              dto,
+              author._id.toString(),
+              attachments,
+              session,
+            );
+            await this.noteRequestsRepository.createRequestNote(
+              dto.requestId!,
+              created._id.toString(),
+              session,
+            );
+            return created;
+          })
+        : await this.notesRepository.createNote(
+            dto,
+            author._id.toString(),
+            attachments,
+          );
+      return this.toPublicNote(note);
+    } catch (error) {
+      await Promise.allSettled(
+        attachments.map((attachment) =>
+          this.noteFilesService.deleteNoteFile(attachment.storageKey),
+        ),
+      );
+      throw error;
+    }
   }
 
   async listNotes(
@@ -254,7 +292,9 @@ export class NotesService {
     return Promise.all(
       attachments.map(async (attachment) => ({
         originalName: attachment.originalName,
-        path: await this.noteFilesService.getNoteFilePath(attachment.storageKey),
+        path: await this.noteFilesService.getNoteFilePath(
+          attachment.storageKey,
+        ),
       })),
     );
   }
@@ -270,9 +310,9 @@ export class NotesService {
   async deleteNote(id: string, payload: JWTPayload): Promise<void> {
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
+    await this.notesRepository.deleteNote(note);
     for (const attachment of note.attachments) {
       await this.noteFilesService.deleteNoteFile(attachment.storageKey);
     }
-    await this.notesRepository.deleteNote(note);
   }
 }

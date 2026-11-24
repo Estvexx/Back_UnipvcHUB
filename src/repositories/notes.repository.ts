@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import type { Model, Types } from 'mongoose';
+import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import type { ClientSession, Connection, Model, Types } from 'mongoose';
 import type { CreateNoteDto } from '../dto/notes/create-note.dto';
 import type { ListAllNotesQueryDto } from '../dto/notes/list-all-notes-query.dto';
 import type { UpdateNoteDto } from '../dto/notes/update-note.dto';
 import { Note, NoteAttachment, NoteDocument } from '../models/note.schema';
+import { RequestNote } from '../models/request-note.schema';
 import { CoursesRepository } from './courses.repository';
 import { SubjectsRepository } from './subjects.repository';
 
@@ -14,24 +15,44 @@ export class NotesRepository {
     @InjectModel(Note.name) private readonly notes: Model<Note>,
     private readonly subjectsRepository: SubjectsRepository,
     private readonly coursesRepository: CoursesRepository,
+    @InjectModel(RequestNote.name) private readonly links: Model<RequestNote>,
+    @InjectConnection() private readonly connection: Connection,
   ) {}
 
   findNoteById(id: string) {
     return this.notes.findById(id).exec();
   }
 
+  lockPublishedNote(id: string, subjectId: string, session: ClientSession) {
+    return this.notes
+      .findOneAndUpdate(
+        { _id: id, subjectId, status: 'published' },
+        { $set: { updated_at: new Date() } },
+        { new: true, session, timestamps: false },
+      )
+      .exec();
+  }
+
   createNote(
     dto: CreateNoteDto,
     authorId: string,
     attachments: NoteAttachment[],
+    session?: ClientSession,
   ) {
-    return this.notes.create({ ...dto, authorId, attachments });
+    const { title, description, subjectId } = dto;
+    const fields = { title, description, subjectId };
+    if (session)
+      return this.notes
+        .create([{ ...fields, authorId, attachments }], { session })
+        .then((notes) => notes[0]);
+    return this.notes.create({ ...fields, authorId, attachments });
   }
 
   async listNotes(
     query: ListAllNotesQueryDto,
     mode: 'published' | 'mine' | 'all',
     authorId?: string,
+    noteIds?: Types.ObjectId[],
   ) {
     const { page, limit, sortBy, order, courseId, subjectId, status } = query;
     const includeUnavailable = mode === 'all';
@@ -60,6 +81,7 @@ export class NotesRepository {
           : {}
         : { status: 'published' }),
       ...(mode === 'mine' ? { authorId } : {}),
+      ...(noteIds ? { _id: { $in: noteIds } } : {}),
     };
     const direction: 1 | -1 = order === 'asc' ? 1 : -1;
     const [data, total] = await Promise.all([
@@ -97,6 +119,14 @@ export class NotesRepository {
   }
 
   async deleteNote(note: NoteDocument): Promise<void> {
-    await note.deleteOne();
+    const session = await this.connection.startSession();
+    try {
+      await session.withTransaction(async () => {
+        await this.notes.deleteOne({ _id: note._id }, { session }).exec();
+        await this.links.deleteMany({ noteId: note._id }, { session }).exec();
+      });
+    } finally {
+      await session.endSession();
+    }
   }
 }

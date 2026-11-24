@@ -6,6 +6,7 @@ import type { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto'
 import type { UpdateSchoolDto } from '../dto/schools/update-school.dto';
 import { Course } from '../models/course.schema';
 import { Note } from '../models/note.schema';
+import { NoteRequest } from '../models/note-request.schema';
 import { School } from '../models/school.schema';
 import { Space } from '../models/space.schema';
 import { Subject } from '../models/subject.schema';
@@ -19,6 +20,8 @@ export class SchoolsRepository {
     @InjectModel(Space.name) private readonly spaceModel: Model<Space>,
     @InjectModel(Note.name) private readonly noteModel: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
+    @InjectModel(NoteRequest.name)
+    private readonly noteRequests: Model<NoteRequest>,
   ) {}
 
   async isSchoolActive(id: string): Promise<boolean> {
@@ -93,6 +96,16 @@ export class SchoolsRepository {
               status: 'published',
             },
             { $set: { status: 'unavailable' } },
+            { session },
+          )
+          .exec();
+        await this.noteRequests
+          .updateMany(
+            {
+              subjectId: { $in: subjects.map((subject) => subject._id) },
+              active: true,
+            },
+            { $set: { active: false } },
             { session },
           )
           .exec();

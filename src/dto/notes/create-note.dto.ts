@@ -1,6 +1,12 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsMongoId, IsNotEmpty, IsString, Length } from 'class-validator';
+import {
+  IsMongoId,
+  IsNotEmpty,
+  IsString,
+  Length,
+  ValidateIf,
+} from 'class-validator';
 
 export class CreateNoteDto {
   @ApiProperty({
@@ -39,4 +45,11 @@ export class CreateNoteDto {
   })
   @IsMongoId({ message: 'Indica um identificador de disciplina válido.' })
   readonly subjectId!: string;
+
+  @ApiPropertyOptional({
+    description: 'Identificador do pedido de apontamentos',
+  })
+  @ValidateIf((_object, value: unknown) => value !== undefined)
+  @IsMongoId({ message: 'Indica um identificador de pedido válido.' })
+  readonly requestId?: string;
 }

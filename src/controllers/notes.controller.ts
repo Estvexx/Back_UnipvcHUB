@@ -62,6 +62,10 @@ export class NotesController {
         title: { type: 'string', example: 'Introdução à programação' },
         description: { type: 'string', example: 'Resumo da matéria.' },
         subjectId: { type: 'string', description: 'ID da disciplina ativa' },
+        requestId: {
+          type: 'string',
+          description: 'ID opcional do pedido de apontamentos',
+        },
         files: { type: 'array', items: { type: 'string', format: 'binary' } },
       },
     },

@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import type { Connection, Model, Types } from 'mongoose';
+import type { ClientSession, Connection, Model, Types } from 'mongoose';
 import type { CreateSubjectDto } from '../dto/subjects/create-subject.dto';
 import type { ListSubjectsQueryDto } from '../dto/subjects/list-subjects-query.dto';
 import type { UpdateSubjectDto } from '../dto/subjects/update-subject.dto';
 import { Note } from '../models/note.schema';
+import { NoteRequest } from '../models/note-request.schema';
 import { Subject } from '../models/subject.schema';
 
 @Injectable()
@@ -13,10 +14,22 @@ export class SubjectsRepository {
     @InjectModel(Subject.name) private readonly subjects: Model<Subject>,
     @InjectModel(Note.name) private readonly notes: Model<Note>,
     @InjectConnection() private readonly connection: Connection,
+    @InjectModel(NoteRequest.name)
+    private readonly noteRequests: Model<NoteRequest>,
   ) {}
 
   findSubjectById(id: string) {
     return this.subjects.findById(id).exec();
+  }
+
+  lockActiveSubject(id: string, session: ClientSession) {
+    return this.subjects
+      .findOneAndUpdate(
+        { _id: id, active: true },
+        { $set: { updated_at: new Date() } },
+        { new: true, session, timestamps: false },
+      )
+      .exec();
   }
 
   listSubjectIds(
@@ -99,6 +112,13 @@ export class SubjectsRepository {
           .updateMany(
             { subjectId: subject._id, status: 'published' },
             { $set: { status: 'unavailable' } },
+            { session },
+          )
+          .exec();
+        await this.noteRequests
+          .updateMany(
+            { subjectId: subject._id, active: true },
+            { $set: { active: false } },
             { session },
           )
           .exec();

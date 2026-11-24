@@ -2,6 +2,6 @@ import { OmitType, PartialType } from '@nestjs/swagger';
 import { CreateNoteDto } from './create-note.dto';
 
 export class UpdateNoteDto extends PartialType(
-  OmitType(CreateNoteDto, ['subjectId'] as const),
+  OmitType(CreateNoteDto, ['subjectId', 'requestId'] as const),
   { skipNullProperties: false },
 ) {}
