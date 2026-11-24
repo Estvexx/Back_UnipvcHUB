@@ -143,29 +143,38 @@ export class NoteFilesService {
   async saveNoteFiles(files: UploadedNoteFile[]): Promise<NoteAttachment[]> {
     await mkdir(this.directory, { recursive: true });
     const attachments: NoteAttachment[] = [];
-    for (const file of files) {
-      const storageKey = randomUUID();
-      await writeFile(join(this.directory, storageKey), file.buffer, {
-        flag: 'wx',
-        mode: 0o600,
-      });
-      const originalName =
-        Array.from(basename(file.originalname.replace(/\\/g, '/')))
-          .filter((char) => {
-            const code = char.charCodeAt(0);
-            return code >= 32 && code !== 127;
-          })
-          .slice(0, 255)
-          .join('') || 'ficheiro';
-      attachments.push({
-        id: new Types.ObjectId(),
-        originalName,
-        mimeType: file.mimetype,
-        size: file.size,
-        storageKey,
-      });
+    try {
+      for (const file of files) {
+        const storageKey = randomUUID();
+        await writeFile(join(this.directory, storageKey), file.buffer, {
+          flag: 'wx',
+          mode: 0o600,
+        });
+        const originalName =
+          Array.from(basename(file.originalname.replace(/\\/g, '/')))
+            .filter((char) => {
+              const code = char.charCodeAt(0);
+              return code >= 32 && code !== 127;
+            })
+            .slice(0, 255)
+            .join('') || 'ficheiro';
+        attachments.push({
+          id: new Types.ObjectId(),
+          originalName,
+          mimeType: file.mimetype,
+          size: file.size,
+          storageKey,
+        });
+      }
+      return attachments;
+    } catch (error) {
+      await Promise.allSettled(
+        attachments.map((attachment) =>
+          unlink(join(this.directory, attachment.storageKey)),
+        ),
+      );
+      throw error;
     }
-    return attachments;
   }
 
   private resolveNoteFilePath(storageKey: string): string {
