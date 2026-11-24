@@ -87,6 +87,24 @@ remoção de anexos e apontamentos.
 
 ### MongoDB e transações
 
+#### Pedidos de apontamentos
+
+Os pedidos usam `note_requests` e as ligações aos apontamentos usam
+`request_notes`; não alteram a coleção `requests` dos anúncios. As rotas
+`/note-requests` permitem criar e listar pedidos, e `/note-requests/me` lista
+os próprios. O detalhe, a edição e a desativação usam `/note-requests/:id`.
+As respostas são listadas em `GET /note-requests/:id/notes`; usa
+`POST` ou `DELETE /note-requests/:id/notes/:noteId` para gerir uma associação.
+Também é possível enviar `requestId` ao publicar uma note.
+
+As transações exigem um replica set MongoDB. Antes de disponibilizar a API,
+garante a criação dos índices dos schemas, nomeadamente o índice único
+`{ requestId: 1, noteId: 1 }` em `request_notes`. Se a criação automática de
+índices estiver desativada, cria-os no processo de implantação. Caso já existam
+associações duplicadas, resolve-as antes de criar o índice único.
+Para os testes de integração, define `MONGODB_TEST_URI` com uma base de teste
+cujo nome termina em `_test`; os testes exigem um replica set.
+
 #### Testes de polos
 
 `npm test -- --runInBand` executa os testes unitários; para executar apenas os
