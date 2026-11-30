@@ -164,6 +164,47 @@ disciplinas inativas. Novas operações de escrita em cursos, disciplinas e
 espaços devem coordenar-se com o estado do polo para evitar criações
 concorrentes durante a cascata.
 
+### Espaços e condições em tempo real
+
+`GET /spaces` lista os espaços ativos, com paginação, filtros `schoolId` e
+`type` e ordenação por nome por defeito. `GET /spaces/:id` devolve a ficha.
+Estudantes (`user`), `staff` e `admin` podem consultar qualquer polo e indicar
+condições com `PATCH /spaces/:id/conditions`, por exemplo `{"occupancy":0,"noise":"low"}`.
+Cada campo indicado recebe a hora do MongoDB em `reportedAt` (ex.: `reportedAt.noise`);
+campos omitidos mantêm o valor e a hora anteriores. Pedidos vazios e `null`
+são rejeitados. Uma condição desconhecida ou de outro dia de Lisboa é devolvida
+como `null`, com data `null`; isto inclui dados antigos sem data por condição.
+
+`staff` e `admin` podem criar (`POST /spaces`), editar (`PATCH /spaces/:id`),
+desativar (`DELETE /spaces/:id`), consultar também os desativados (`GET /spaces/all`)
+e restaurar (`PATCH /spaces/:id/restore`). O polo da ficha não muda. O restauro
+exige polo ativo e limpa as condições; `closed` não desativa a ficha.
+
+No cliente, ligar ao namespace Socket.IO `/spaces` com `auth: { token }` (JWT
+sem `Bearer`). Registar os listeners antes de ligar. Em cada `connect`, incluindo
+reconexões, carregar a lista ou ficha por HTTP. Depois de uma indicação guardada,
+`space:conditionsChanged` contém `{ spaceId }`: se esse espaço estiver visível,
+voltar a consultar os seus dados. O aviso não transporta valores antigos que
+possam sobrescrever os novos. Se houver pedidos HTTP sobrepostos, aplicar apenas
+a resposta do pedido mais recente. À meia-noite de `Europe/Lisbon`, o aviso
+`spaces:dayChanged` manda recarregar os dados visíveis, mesmo sem novas indicações.
+Como no marketplace, a distribuição dos eventos é local à instância do backend.
+
+A criação e o restauro usam transações no replica set para coordenar com a
+desativação do polo. Antes de servir pedidos, resolver eventuais duplicados
+(incluindo espaços desativados) e garantir que o índice existe, sobretudo se
+`autoIndex` estiver desligado:
+
+```javascript
+db.spaces.createIndex(
+  { schoolId: 1, building: 1, floor: 1, name: 1 },
+  { unique: true, collation: { locale: 'pt', strength: 2 } }
+)
+```
+
+A comparação do nome e edifício ignora maiúsculas, mas distingue acentos.
+Edifício e piso omitidos ocupam a mesma posição no índice que valores nulos.
+
 ### Perfil de utilizador
 
 O Keycloak gere a autenticação e as credenciais. O token de acesso validado
