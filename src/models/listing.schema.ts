@@ -7,6 +7,22 @@ import {
 
 export type ListingDocument = HydratedDocument<Listing>;
 
+export const MARKETPLACE_CATEGORIES = [
+  'books',
+  'electronics',
+  'academic-material',
+  'furniture',
+  'other',
+] as const;
+
+export const MARKETPLACE_CONDITIONS = [
+  'new',
+  'like-new',
+  'good',
+  'fair',
+  'needs-repair',
+] as const;
+
 @Schema({
   collection: 'listings',
   strict: 'throw',
@@ -29,8 +45,11 @@ export class Listing {
   @Prop({ required: true, trim: true })
   description!: string;
 
-  @Prop({ required: true, trim: true })
+  @Prop({ required: true, enum: MARKETPLACE_CATEGORIES })
   category!: string;
+
+  @Prop({ required: true, enum: ['offer', 'request'] })
+  kind!: 'offer' | 'request';
 
   @Prop({
     required: true,
@@ -41,7 +60,7 @@ export class Listing {
   @Prop({
     type: Number,
     default: null,
-    min: 0,
+    min: 1,
     validate: {
       validator: (value: number | null) =>
         value === null || Number.isSafeInteger(value),
@@ -50,21 +69,48 @@ export class Listing {
   })
   priceCents!: number | null;
 
-  @Prop({ required: true, trim: true })
-  condition!: string;
+  @Prop({ type: String, enum: MARKETPLACE_CONDITIONS, default: null })
+  condition!: string | null;
 
   @Prop({ type: [String], default: [] })
   images!: string[];
 
   @Prop({
     required: true,
-    enum: ['active', 'reserved', 'completed', 'removed'],
+    enum: ['active', 'completed', 'removed'],
     default: 'active',
   })
-  status!: 'active' | 'reserved' | 'completed' | 'removed';
+  status!: 'active' | 'completed' | 'removed';
 
   created_at!: Date;
   updated_at!: Date;
 }
 
 export const ListingSchema = SchemaFactory.createForClass(Listing);
+
+ListingSchema.index({ status: 1, created_at: -1, _id: -1 });
+ListingSchema.index({ ownerId: 1, status: 1, created_at: -1, _id: -1 });
+
+ListingSchema.pre('validate', function () {
+  if (this.kind === 'offer') {
+    if (!this.condition)
+      this.invalidate('condition', 'Indica o estado do bem.');
+    if (this.images.length < 1 || this.images.length > 3)
+      this.invalidate('images', 'Envia entre uma e três fotografias.');
+    if (this.type === 'sale' && this.priceCents == null)
+      this.invalidate('priceCents', 'Indica o preço de venda.');
+  } else if (this.kind === 'request') {
+    if (this.condition != null)
+      this.invalidate('condition', 'Um pedido não tem estado do bem.');
+    if (this.images.length)
+      this.invalidate('images', 'Um pedido não tem fotografias.');
+  }
+  if (
+    (this.kind !== 'offer' || this.type !== 'sale') &&
+    this.priceCents != null
+  )
+    this.invalidate(
+      'priceCents',
+      'O preço só é permitido em ofertas de venda.',
+    );
+});
