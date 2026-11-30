@@ -15,6 +15,10 @@ export class UsersRepository {
     return this.users.findOne({ keycloakId }).exec();
   }
 
+  findUserDisplayNameById(id: string) {
+    return this.users.findById(id).select('username').lean().exec();
+  }
+
   async ensureStaffProfile(identity: Identity) {
     try {
       return await this.users

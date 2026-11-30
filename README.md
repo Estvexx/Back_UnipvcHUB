@@ -248,3 +248,105 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+# Marketplace
+
+O marketplace permite publicar ofertas e pedidos de bens materiais e negociar
+por chat. Todas as rotas exigem autenticação e perfil completo, de acordo com
+os guards globais. Os códigos são:
+
+- `kind`: `offer` (oferta) ou `request` (pedido).
+- `type`: `sale` (venda/compra), `donation` (doação) ou `loan` (empréstimo).
+- `category`: `books`, `electronics`, `academic-material`, `furniture`,
+  `other`.
+- `condition`: `new`, `like-new`, `good`, `fair`, `needs-repair`.
+- `status`: `active`, `completed`, `removed`.
+
+Uma oferta exige condição e entre uma e três fotografias. Uma oferta de venda
+exige `priceCents`, inteiro superior a zero; nas restantes modalidades não
+existe preço. Os pedidos não aceitam condição, preço nem fotografias. Título e
+descrição são obrigatórios. Não se pode alterar o tipo nem a modalidade após
+criação. Só o autor pode editar; o autor e os administradores podem concluir ou
+retirar. O fecho é definitivo.
+
+### API HTTP
+
+- `POST /marketplace/listings`: `multipart/form-data`, com os campos da
+  publicação e ficheiros repetidos em `images`.
+- `GET /marketplace/listings`: pesquisa paginada de publicações abertas;
+  aceita `page`, `limit`, `search`, `kind`, `type` e `category`. A pesquisa
+  textual ignora diferenças de maiúsculas, mas não de acentos. A ordenação é por
+  data de criação descendente, com desempate por identificador.
+- `GET /marketplace/listings/me`: publicações próprias abertas e concluídas.
+- `GET /marketplace/listings/:id`: detalhe de uma publicação visível.
+- `PATCH /marketplace/listings/:id`: alteração parcial dos dados editáveis;
+  `null` e pedidos vazios são rejeitados.
+- `PUT /marketplace/listings/:id/images`: substitui **todas** as fotografias
+  por uma a três imagens enviadas no campo `images`.
+- `GET /marketplace/listings/:id/images/:index`: obtém a fotografia, com
+  índice a começar em zero e as mesmas regras de acesso à publicação.
+- `POST /marketplace/listings/:id/complete`: conclui a publicação.
+- `DELETE /marketplace/listings/:id`: retira a publicação.
+- `POST /marketplace/listings/:id/conversations`: inicia ou reutiliza uma
+  conversa com o autor, apenas enquanto a publicação estiver aberta.
+- `GET /marketplace/conversations`, `GET /marketplace/conversations/:id` e
+  `GET /marketplace/conversations/:id/messages`: conversas e histórico do
+  participante autenticado. As listagens aceitam `page` e `limit`; as mensagens
+  são ordenadas da mais recente para a mais antiga.
+
+As publicações concluídas só são acessíveis ao autor e aos participantes em
+conversas associadas. As retiradas não são acessíveis. Em ambos os casos, as
+conversas existentes continuam a permitir mensagens; numa conversa associada a
+uma publicação retirada, `listing` é `null`. Não é possível contactar o
+próprio autor nem iniciar novas conversas após o fecho.
+
+### Chat em tempo real
+
+Ligar ao namespace Socket.IO `/marketplace` com o JWT no campo
+`auth: { token: '<access_token>' }` do handshake, sem o prefixo `Bearer`. O
+servidor valida a sessão e o perfil no handshake e novamente ao processar e
+distribuir mensagens. Não são registados tokens nem conteúdos de mensagens.
+
+O cliente emite `message:send` com
+`{ conversationId: '<id>', text: 'Olá!' }`. O servidor valida a participação,
+remove espaços no início e fim, rejeita texto vazio ou com mais de 500
+caracteres e guarda a mensagem antes de emitir `message:new` aos participantes
+ligados, incluindo o remetente. O evento contém `id`, `conversationId`,
+`senderId`, `text` e `created_at`. Erros de envio produzem `message:error` com
+uma mensagem genérica. Não existe confirmação de entrega, indicador de leitura
+ou notificação para utilizadores desligados; estes consultam o histórico HTTP.
+O acesso direto à base de dados permite ler as mensagens.
+
+A distribuição em tempo real é local à instância do servidor; para várias
+instâncias é necessário implementar um mecanismo de distribuição partilhado
+antes de as usar em produção.
+
+### Armazenamento e índices
+
+As imagens são guardadas em `uploads/marketplace`, ou no caminho configurado
+por `MARKETPLACE_UPLOAD_DIR`. São aceites JPEG, PNG e WebP até 10 MiB por
+ficheiro, verificando extensão, MIME e assinatura. Esta verificação não
+substitui antivírus. O diretório deve ser persistente e protegido por
+permissões adequadas. Falhas do processo podem deixar ficheiros órfãos; a
+limpeza de ficheiros e cópias de segurança deve ter em conta a base de dados.
+
+As operações transacionais de conversas exigem MongoDB em **replica set**.
+Garante que as coleções e índices são criados antes de receber pedidos,
+especialmente quando `autoIndex` está desativado. Em particular, cria o índice
+único `{ listingId: 1, participantId: 1 }` em `marketplace_conversations`;
+os restantes índices estão definidos nos respetivos schemas. O índice único
+impede duplicações em pedidos simultâneos. A coleção antiga `requests` já não
+é utilizada pelo marketplace e não é eliminada automaticamente.
+
+Por exemplo, com `mongosh` ligado à base de dados da aplicação:
+
+```javascript
+db.marketplace_conversations.createIndex(
+  { listingId: 1, participantId: 1 },
+  { unique: true }
+)
+db.marketplace_conversations.createIndex({ ownerId: 1, updated_at: -1, _id: -1 })
+db.marketplace_conversations.createIndex({ participantId: 1, updated_at: -1, _id: -1 })
+db.marketplace_messages.createIndex({ conversationId: 1, created_at: 1, _id: 1 })
+db.listings.createIndex({ status: 1, created_at: -1, _id: -1 })
+db.listings.createIndex({ ownerId: 1, status: 1, created_at: -1, _id: -1 })
+```
