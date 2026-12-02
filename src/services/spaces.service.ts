@@ -13,7 +13,6 @@ import type { ListSpacesQueryDto } from '../dto/spaces/list-spaces-query.dto';
 import type { UpdateSpaceConditionsDto } from '../dto/spaces/update-space-conditions.dto';
 import type { UpdateSpaceDto } from '../dto/spaces/update-space.dto';
 import { CONDITION_FIELDS, type SpaceDocument } from '../models/space.schema';
-import { SpacesGateway } from '../modules/spaces.gateway';
 import { SchoolsRepository } from '../repositories/schools.repository';
 import { SpacesRepository } from '../repositories/spaces.repository';
 
@@ -36,7 +35,6 @@ export class SpacesService {
   constructor(
     private readonly spaces: SpacesRepository,
     private readonly schools: SchoolsRepository,
-    private readonly gateway: SpacesGateway,
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
@@ -77,11 +75,7 @@ export class SpacesService {
   async updateSpaceConditions(id: string, dto: UpdateSpaceConditionsDto) {
     if (!CONDITION_FIELDS.some((field) => dto[field] !== undefined))
       throw new BadRequestException('Indica pelo menos uma condição.');
-    const space = presentSpace(
-      await this.spaces.updateSpaceConditions(id, dto),
-    );
-    await this.gateway.notifySpaceConditionsChanged(id);
-    return space;
+    return presentSpace(await this.spaces.updateSpaceConditions(id, dto));
   }
 
   async deactivateSpace(id: string) {
