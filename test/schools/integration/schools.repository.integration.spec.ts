@@ -15,6 +15,7 @@ import { School, SchoolSchema } from '../../../src/models/school.schema';
 import { Space, SpaceSchema } from '../../../src/models/space.schema';
 import { Subject, SubjectSchema } from '../../../src/models/subject.schema';
 import { SchoolsRepository } from '../../../src/repositories/schools.repository';
+import { SpacesRepository } from '../../../src/repositories/spaces.repository';
 
 describe('SchoolsRepository com MongoDB real', () => {
   let connection: Connection;
@@ -106,6 +107,39 @@ describe('SchoolsRepository com MongoDB real', () => {
         await connection.close();
       }
     }
+  });
+
+  it('preserva a unicidade e as condições independentes dos espaços de um polo', async () => {
+    const schoolId = new Types.ObjectId();
+    const space = await spaces.create({
+      name: 'Sala A',
+      schoolId,
+      type: 'study_room',
+    });
+    const repository = new SpacesRepository(spaces);
+    const id = space.id as string;
+    await Promise.all([
+      repository.updateSpaceConditions(id, { occupancy: 0 }),
+      repository.updateSpaceConditions(id, { noise: 'medium' }),
+    ]);
+    const before = await repository.findActiveSpaceById(id);
+    expect(before).toMatchObject({ occupancy: 0, noise: 'medium' });
+    const after = await repository.updateSpaceConditions(id, { noise: 'high' });
+    expect(after?.reportedAt?.occupancy).toBeInstanceOf(Date);
+    expect(after?.reportedAt?.occupancy).toEqual(before?.reportedAt?.occupancy);
+    await repository.deactivateSpace(id);
+    await expect(
+      repository.updateSpaceConditions(id, { status: 'open' }),
+    ).resolves.toBeNull();
+    await expect(
+      spaces.create({ name: 'SALA A', schoolId, type: 'library' }),
+    ).rejects.toMatchObject({ code: 11000 });
+    const restored = await connection.transaction((session) =>
+      repository.restoreSpace(id, session),
+    );
+    expect(restored?.active).toBe(true);
+    expect(restored?.occupancy).toBeUndefined();
+    expect(restored?.reportedAt?.noise).toBeUndefined();
   });
 
   it('aplica o índice único de nomes ignorando maiúsculas e acentos, também em concorrência', async () => {

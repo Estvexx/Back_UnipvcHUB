@@ -7,6 +7,7 @@ import { MongoExceptionFilter } from './common/filters/mongo-exception.filter';
 import { HealthController } from './controllers/health.controller';
 import { AcademicModule } from './modules/academic.module';
 import { MarketplaceModule } from './modules/marketplace.module';
+import { SpacesModule } from './modules/spaces.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { MarketplaceModule } from './modules/marketplace.module';
 
     AcademicModule,
     MarketplaceModule,
+    SpacesModule,
     AuthModule,
   ],
   controllers: [HealthController],

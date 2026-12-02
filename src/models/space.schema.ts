@@ -6,6 +6,16 @@ import {
 } from 'mongoose';
 
 export type SpaceDocument = HydratedDocument<Space>;
+export const SPACE_TYPES = ['library', 'study_room', 'computer_room'] as const;
+export const NOISE_LEVELS = ['low', 'medium', 'high'] as const;
+export const WIFI_LEVELS = ['poor', 'medium', 'good', 'excellent'] as const;
+export const SPACE_STATUSES = ['open', 'closed'] as const;
+export const CONDITION_FIELDS = [
+  'occupancy',
+  'noise',
+  'wifi',
+  'status',
+] as const;
 
 @Schema({
   collection: 'spaces',
@@ -43,30 +53,36 @@ export class Space {
 
   @Prop({
     required: true,
-    enum: ['library', 'study_room', 'computer_room'],
+    enum: SPACE_TYPES,
   })
   type!: 'library' | 'study_room' | 'computer_room';
 
-  @Prop({ required: true, min: 0, max: 100 })
-  occupancy!: number;
+  @Prop({ min: 0, max: 100, validate: Number.isInteger })
+  occupancy?: number;
 
   @Prop({
-    required: true,
-    enum: ['low', 'medium', 'high'],
+    type: String,
+    enum: NOISE_LEVELS,
   })
-  noise!: 'low' | 'medium' | 'high';
+  noise?: (typeof NOISE_LEVELS)[number];
 
   @Prop({
-    required: true,
-    enum: ['poor', 'medium', 'good', 'excellent'],
+    type: String,
+    enum: WIFI_LEVELS,
   })
-  wifi!: 'poor' | 'medium' | 'good' | 'excellent';
+  wifi?: (typeof WIFI_LEVELS)[number];
 
   @Prop({
-    required: true,
-    enum: ['open', 'closed'],
+    type: String,
+    enum: SPACE_STATUSES,
   })
-  status!: 'open' | 'closed';
+  status?: (typeof SPACE_STATUSES)[number];
+
+  @Prop({
+    type: { occupancy: Date, noise: Date, wifi: Date, status: Date },
+    _id: false,
+  })
+  reportedAt?: Partial<Record<(typeof CONDITION_FIELDS)[number], Date>>;
 
   @Prop({ required: true, default: true })
   active!: boolean;
@@ -76,3 +92,7 @@ export class Space {
 }
 
 export const SpaceSchema = SchemaFactory.createForClass(Space);
+SpaceSchema.index(
+  { schoolId: 1, building: 1, floor: 1, name: 1 },
+  { unique: true, collation: { locale: 'pt', strength: 2 } },
+);
