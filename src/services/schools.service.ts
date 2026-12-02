@@ -1,11 +1,8 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import type { Connection } from 'mongoose';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateSchoolDto } from '../dto/schools/create-school.dto';
 import type { ListSchoolsQueryDto } from '../dto/schools/list-schools-query.dto';
 import type { UpdateSchoolDto } from '../dto/schools/update-school.dto';
@@ -49,11 +46,7 @@ export class SchoolsService {
   }
 
   async updateSchool(id: string, dto: UpdateSchoolDto) {
-    if (Object.keys(dto).length === 0) {
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
-    }
+    ensureNonEmptyUpdate(dto);
     const school = await this.schoolsRepository.updateActiveSchool(id, dto);
     if (!school) {
       throw new NotFoundException('Polo não encontrado.');

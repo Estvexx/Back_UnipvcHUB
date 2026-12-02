@@ -1,8 +1,5 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateSubjectDto } from '../dto/subjects/create-subject.dto';
 import type { ListSubjectsQueryDto } from '../dto/subjects/list-subjects-query.dto';
 import type { UpdateSubjectDto } from '../dto/subjects/update-subject.dto';
@@ -50,10 +47,7 @@ export class SubjectsService {
   }
 
   async updateSubject(id: string, dto: UpdateSubjectDto) {
-    if (!Object.keys(dto).length)
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto);
     const subject = await this.subjectsRepository.updateActiveSubject(id, dto);
     if (!subject)
       throw new NotFoundException('Disciplina não encontrada.');

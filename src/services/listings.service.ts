@@ -10,6 +10,7 @@ import type { JWTPayload } from 'jose';
 import { Types } from 'mongoose';
 import { getClientRoles } from '../auth/client-roles';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateListingDto } from '../dto/marketplace/create-listing.dto';
 import type {
   ListMarketplaceDto,
@@ -175,10 +176,7 @@ export class ListingsService {
     payload: JWTPayload,
     dto: UpdateListingDto,
   ) {
-    if (!Object.keys(dto).length)
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto);
     const listing = await this.visibleListing(id, payload);
     await this.ensureCanManage(listing, payload);
     if (listing.kind !== 'offer' && dto.condition !== undefined)

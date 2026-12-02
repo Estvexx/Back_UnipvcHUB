@@ -7,6 +7,7 @@ import { InjectConnection } from '@nestjs/mongoose';
 import type { ClientSession, Connection } from 'mongoose';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
 import { lisbonDay } from '../common/time/lisbon-day';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateSpaceDto } from '../dto/spaces/create-space.dto';
 import type { ListSpacesQueryDto } from '../dto/spaces/list-spaces-query.dto';
 import type { UpdateSpaceConditionsDto } from '../dto/spaces/update-space-conditions.dto';
@@ -69,10 +70,7 @@ export class SpacesService {
   }
 
   async updateSpace(id: string, dto: UpdateSpaceDto) {
-    if (!Object.values(dto).some((value) => value !== undefined))
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto, { ignoreUndefined: true });
     return presentSpace(await this.spaces.updateActiveSpace(id, dto));
   }
 

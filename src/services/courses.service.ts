@@ -1,8 +1,5 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateCourseDto } from '../dto/courses/create-course.dto';
 import type { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';
 import type { UpdateCourseDto } from '../dto/courses/update-course.dto';
@@ -42,10 +39,7 @@ export class CoursesService {
   }
 
   async updateCourse(id: string, dto: UpdateCourseDto) {
-    if (!Object.keys(dto).length)
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto);
     const course = await this.coursesRepository.updateActiveCourse(id, dto);
     if (!course) throw new NotFoundException('Curso não encontrado.');
     return course;
