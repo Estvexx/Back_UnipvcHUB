@@ -1,21 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import type { ClientSession, Connection, Model, Types } from 'mongoose';
+import { InjectModel } from '@nestjs/mongoose';
+import type { ClientSession, Model, Types } from 'mongoose';
 import type { CreateSubjectDto } from '../dto/subjects/create-subject.dto';
 import type { ListSubjectsQueryDto } from '../dto/subjects/list-subjects-query.dto';
 import type { UpdateSubjectDto } from '../dto/subjects/update-subject.dto';
-import { Note } from '../models/note.schema';
-import { NoteRequest } from '../models/note-request.schema';
 import { Subject } from '../models/subject.schema';
 
 @Injectable()
 export class SubjectsRepository {
   constructor(
     @InjectModel(Subject.name) private readonly subjects: Model<Subject>,
-    @InjectModel(Note.name) private readonly notes: Model<Note>,
-    @InjectConnection() private readonly connection: Connection,
-    @InjectModel(NoteRequest.name)
-    private readonly noteRequests: Model<NoteRequest>,
   ) {}
 
   findSubjectById(id: string) {
@@ -123,37 +117,13 @@ export class SubjectsRepository {
       .exec();
   }
 
-  /** Desativa a disciplina e indisponibiliza os seus apontamentos publicados. */
-  async deactivateSubject(id: string) {
-    const session = await this.connection.startSession();
-    try {
-      return await session.withTransaction(async () => {
-        const subject = await this.subjects
-          .findOneAndUpdate(
-            { _id: id, active: true },
-            { $set: { active: false } },
-            { new: true, runValidators: true, session },
-          )
-          .exec();
-        if (!subject) return null;
-        await this.notes
-          .updateMany(
-            { subjectId: subject._id, status: 'published' },
-            { $set: { status: 'unavailable' } },
-            { session },
-          )
-          .exec();
-        await this.noteRequests
-          .updateMany(
-            { subjectId: subject._id, active: true },
-            { $set: { active: false } },
-            { session },
-          )
-          .exec();
-        return subject;
-      });
-    } finally {
-      await session.endSession();
-    }
+  deactivateSubject(id: string, session: ClientSession) {
+    return this.subjects
+      .findOneAndUpdate(
+        { _id: id, active: true },
+        { $set: { active: false } },
+        { new: true, runValidators: true, session },
+      )
+      .exec();
   }
 }
