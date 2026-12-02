@@ -1,4 +1,4 @@
-import type { Connection, Model } from 'mongoose';
+import type { Model } from 'mongoose';
 import { ListSchoolsQueryDto } from '../../../src/dto/schools/list-schools-query.dto';
 import type { School } from '../../../src/models/school.schema';
 import { SchoolsRepository } from '../../../src/repositories/schools.repository';
@@ -11,11 +11,6 @@ describe('SchoolsRepository', () => {
   };
   const repository = new SchoolsRepository(
     schoolModel as unknown as Model<School>,
-    {} as never,
-    {} as never,
-    {} as never,
-    {} as never,
-    {} as Connection,
   );
 
   beforeEach(() => jest.resetAllMocks());

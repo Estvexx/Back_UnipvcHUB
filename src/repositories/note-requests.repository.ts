@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import type { ClientSession, Connection, Model } from 'mongoose';
+import type { ClientSession, Connection, Model, Types } from 'mongoose';
 import type { CreateNoteRequestDto } from '../dto/note-requests/create-note-request.dto';
 import type { ListNoteRequestsQueryDto } from '../dto/note-requests/list-note-requests-query.dto';
 import type { UpdateNoteRequestDto } from '../dto/note-requests/update-note-request.dto';
@@ -80,6 +80,19 @@ export class NoteRequestsRepository {
         { _id: id, active: true },
         { $set: { active: false } },
         { new: true, runValidators: true },
+      )
+      .exec();
+  }
+
+  deactivateNoteRequestsBySubjects(
+    subjectIds: Types.ObjectId[],
+    session: ClientSession,
+  ) {
+    return this.requests
+      .updateMany(
+        { subjectId: { $in: subjectIds }, active: true },
+        { $set: { active: false } },
+        { session },
       )
       .exec();
   }

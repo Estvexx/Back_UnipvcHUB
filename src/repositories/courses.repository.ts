@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import type { Connection, Model } from 'mongoose';
+import type { ClientSession, Connection, Model, Types } from 'mongoose';
 import type { CreateCourseDto } from '../dto/courses/create-course.dto';
 import type { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';
 import type { UpdateCourseDto } from '../dto/courses/update-course.dto';
@@ -41,6 +41,29 @@ export class CoursesRepository {
 
   createCourse(dto: CreateCourseDto) {
     return this.courses.create(dto);
+  }
+
+  async listActiveCourseIdsBySchool(
+    schoolId: Types.ObjectId,
+    session: ClientSession,
+  ) {
+    const courses = await this.courses
+      .find({ schoolId, active: true })
+      .select('_id')
+      .session(session)
+      .lean()
+      .exec();
+    return courses.map((course) => course._id);
+  }
+
+  deactivateCoursesBySchool(schoolId: Types.ObjectId, session: ClientSession) {
+    return this.courses
+      .updateMany(
+        { schoolId, active: true },
+        { $set: { active: false } },
+        { session },
+      )
+      .exec();
   }
 
   async listCourses(query: ListCoursesQueryDto, includeInactive: boolean) {

@@ -36,17 +36,45 @@ export class SubjectsRepository {
     courseIds: Types.ObjectId[],
     includeInactive: boolean,
     subjectId?: string,
+    session?: ClientSession,
   ) {
-    return this.subjects
+    const query = this.subjects
       .find({
         ...(includeInactive ? {} : { active: true }),
         courseId: { $in: courseIds },
         ...(subjectId ? { _id: subjectId } : {}),
       })
-      .select('_id')
-      .lean()
+      .select('_id');
+    if (session) query.session(session);
+    return query.lean().exec();
+  }
+
+  async listActiveSubjectIdsByCourses(
+    courseIds: Types.ObjectId[],
+    session: ClientSession,
+  ) {
+    const subjects = await this.listSubjectIds(
+      courseIds,
+      false,
+      undefined,
+      session,
+    );
+    return subjects.map((subject) => subject._id);
+  }
+
+  deactivateSubjectsByCourses(
+    courseIds: Types.ObjectId[],
+    session: ClientSession,
+  ) {
+    return this.subjects
+      .updateMany(
+        { courseId: { $in: courseIds }, active: true },
+        { $set: { active: false } },
+        { session },
+      )
       .exec();
   }
+
   createSubject(dto: CreateSubjectDto) {
     return this.subjects.create(dto);
   }

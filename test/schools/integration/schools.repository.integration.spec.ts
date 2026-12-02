@@ -16,6 +16,11 @@ import { Space, SpaceSchema } from '../../../src/models/space.schema';
 import { Subject, SubjectSchema } from '../../../src/models/subject.schema';
 import { SchoolsRepository } from '../../../src/repositories/schools.repository';
 import { SpacesRepository } from '../../../src/repositories/spaces.repository';
+import { CoursesRepository } from '../../../src/repositories/courses.repository';
+import { SubjectsRepository } from '../../../src/repositories/subjects.repository';
+import { NotesRepository } from '../../../src/repositories/notes.repository';
+import { NoteRequestsRepository } from '../../../src/repositories/note-requests.repository';
+import { SchoolsService } from '../../../src/services/schools.service';
 
 describe('SchoolsRepository com MongoDB real', () => {
   let connection: Connection;
@@ -27,6 +32,7 @@ describe('SchoolsRepository com MongoDB real', () => {
   let noteRequests: Model<NoteRequest>;
   let requestNotes: Model<RequestNote>;
   let repository: SchoolsRepository;
+  let service: SchoolsService;
   let disposableDatabase = false;
 
   beforeAll(async () => {
@@ -57,14 +63,40 @@ describe('SchoolsRepository com MongoDB real', () => {
     notes = connection.model(Note.name, NoteSchema);
     noteRequests = connection.model(NoteRequest.name, NoteRequestSchema);
     requestNotes = connection.model(RequestNote.name, RequestNoteSchema);
-    repository = new SchoolsRepository(
-      schools,
+    repository = new SchoolsRepository(schools);
+    const coursesRepository = new CoursesRepository(
       courses,
       subjects,
-      spaces,
       notes,
       connection,
       noteRequests,
+    );
+    const subjectsRepository = new SubjectsRepository(
+      subjects,
+      notes,
+      connection,
+      noteRequests,
+    );
+    service = new SchoolsService(
+      repository,
+      coursesRepository,
+      subjectsRepository,
+      new NotesRepository(
+        notes,
+        subjectsRepository,
+        coursesRepository,
+        requestNotes,
+        connection,
+      ),
+      new NoteRequestsRepository(
+        noteRequests,
+        requestNotes,
+        connection,
+        coursesRepository,
+        subjectsRepository,
+      ),
+      new SpacesRepository(spaces),
+      connection,
     );
     // As coleções e índices são criados antes da transação.
     await Promise.all(
@@ -215,7 +247,7 @@ describe('SchoolsRepository com MongoDB real', () => {
   it('desativa dependentes e restaura apenas o polo', async () => {
     const { school, courseId, subjectId, spaceId, noteId, requestId } =
       await createCascadeFixture();
-    await repository.deactivateSchool(school._id.toString());
+    await service.deactivateSchool(school._id.toString());
     expect((await schools.findById(school._id))?.active).toBe(false);
     expect((await courses.findById(courseId))?.active).toBe(false);
     expect((await subjects.findById(subjectId))?.active).toBe(false);
@@ -241,7 +273,7 @@ describe('SchoolsRepository com MongoDB real', () => {
       });
     try {
       await expect(
-        repository.deactivateSchool(school._id.toString()),
+        service.deactivateSchool(school._id.toString()),
       ).rejects.toThrow('falha simulada');
     } finally {
       failure.mockRestore();
