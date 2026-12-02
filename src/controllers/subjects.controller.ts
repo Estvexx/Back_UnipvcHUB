@@ -22,7 +22,7 @@ export class SubjectsController {
   constructor(private readonly service: SubjectsService) {}
 
   @Post()
-  @Roles('admin', 'staff')
+  @Roles('admin')
   @ApiOperation({ summary: 'Criar disciplina' })
   create(@Body() dto: CreateSubjectDto) {
     return this.service.createSubject(dto);
