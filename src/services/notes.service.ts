@@ -8,6 +8,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { JWTPayload } from 'jose';
 import { getClientRoles } from '../auth/client-roles';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateNoteDto } from '../dto/notes/create-note.dto';
 import type { ListAllNotesQueryDto } from '../dto/notes/list-all-notes-query.dto';
 import type { UpdateNoteDto } from '../dto/notes/update-note.dto';
@@ -196,10 +197,7 @@ export class NotesService {
   }
 
   async updateNote(id: string, payload: JWTPayload, dto: UpdateNoteDto) {
-    if (!Object.keys(dto).length)
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto);
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
     return this.toPublicNote(await this.notesRepository.updateNote(note, dto));

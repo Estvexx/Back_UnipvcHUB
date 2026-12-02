@@ -7,12 +7,12 @@ import { InjectConnection } from '@nestjs/mongoose';
 import type { ClientSession, Connection } from 'mongoose';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
 import { lisbonDay } from '../common/time/lisbon-day';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateSpaceDto } from '../dto/spaces/create-space.dto';
 import type { ListSpacesQueryDto } from '../dto/spaces/list-spaces-query.dto';
 import type { UpdateSpaceConditionsDto } from '../dto/spaces/update-space-conditions.dto';
 import type { UpdateSpaceDto } from '../dto/spaces/update-space.dto';
 import { CONDITION_FIELDS, type SpaceDocument } from '../models/space.schema';
-import { SpacesGateway } from '../modules/spaces.gateway';
 import { SchoolsRepository } from '../repositories/schools.repository';
 import { SpacesRepository } from '../repositories/spaces.repository';
 
@@ -35,7 +35,6 @@ export class SpacesService {
   constructor(
     private readonly spaces: SpacesRepository,
     private readonly schools: SchoolsRepository,
-    private readonly gateway: SpacesGateway,
     @InjectConnection() private readonly connection: Connection,
   ) {}
 
@@ -69,21 +68,14 @@ export class SpacesService {
   }
 
   async updateSpace(id: string, dto: UpdateSpaceDto) {
-    if (!Object.values(dto).some((value) => value !== undefined))
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto, { ignoreUndefined: true });
     return presentSpace(await this.spaces.updateActiveSpace(id, dto));
   }
 
   async updateSpaceConditions(id: string, dto: UpdateSpaceConditionsDto) {
     if (!CONDITION_FIELDS.some((field) => dto[field] !== undefined))
       throw new BadRequestException('Indica pelo menos uma condição.');
-    const space = presentSpace(
-      await this.spaces.updateSpaceConditions(id, dto),
-    );
-    await this.gateway.notifySpaceConditionsChanged(id);
-    return space;
+    return presentSpace(await this.spaces.updateSpaceConditions(id, dto));
   }
 
   async deactivateSpace(id: string) {

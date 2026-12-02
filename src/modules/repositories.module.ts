@@ -4,6 +4,7 @@ import { CoursesRepository } from '../repositories/courses.repository';
 import { NotesRepository } from '../repositories/notes.repository';
 import { NoteRequestsRepository } from '../repositories/note-requests.repository';
 import { SchoolsRepository } from '../repositories/schools.repository';
+import { SpacesRepository } from '../repositories/spaces.repository';
 import { SubjectsRepository } from '../repositories/subjects.repository';
 import { UsersRepository } from '../repositories/users.repository';
 
@@ -14,6 +15,7 @@ import { UsersRepository } from '../repositories/users.repository';
     NotesRepository,
     NoteRequestsRepository,
     SchoolsRepository,
+    SpacesRepository,
     SubjectsRepository,
     UsersRepository,
   ],
@@ -22,6 +24,7 @@ import { UsersRepository } from '../repositories/users.repository';
     NotesRepository,
     NoteRequestsRepository,
     SchoolsRepository,
+    SpacesRepository,
     SubjectsRepository,
     UsersRepository,
   ],

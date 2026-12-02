@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -9,6 +8,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { JWTPayload } from 'jose';
 import { getClientRoles } from '../auth/client-roles';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateUserProfileDto } from '../dto/users/create-user-profile.dto';
 import type { UpdateUserProfileDto } from '../dto/users/update-user-profile.dto';
 import { UsersRepository } from '../repositories/users.repository';
@@ -116,10 +116,7 @@ export class UsersService {
 
   async updateOwnProfile(payload: JWTPayload, dto: UpdateUserProfileDto) {
     this.ensureStudent(payload);
-    if (!Object.keys(dto).length)
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto);
     if (dto.courseId !== undefined)
       await this.validateCourseAndSchoolAreActive(dto.courseId);
     const user = await this.usersRepository.updateUserByKeycloakId(

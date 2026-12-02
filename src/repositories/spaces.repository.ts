@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import type { ClientSession, Model } from 'mongoose';
+import type { ClientSession, Model, Types } from 'mongoose';
 import type { CreateSpaceDto } from '../dto/spaces/create-space.dto';
 import type { ListSpacesQueryDto } from '../dto/spaces/list-spaces-query.dto';
 import type { UpdateSpaceConditionsDto } from '../dto/spaces/update-space-conditions.dto';
@@ -81,6 +81,16 @@ export class SpacesRepository {
         { _id: id, active },
         { $set: { active: false } },
         { new: true, runValidators: true },
+      )
+      .exec();
+  }
+
+  deactivateSpacesBySchool(schoolId: Types.ObjectId, session: ClientSession) {
+    return this.spaces
+      .updateMany(
+        { schoolId, active },
+        { $set: { active: false } },
+        { session },
       )
       .exec();
   }

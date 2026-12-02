@@ -9,6 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import type { JWTPayload } from 'jose';
 import { getClientRoles } from '../auth/client-roles';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
+import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateNoteRequestDto } from '../dto/note-requests/create-note-request.dto';
 import type { ListNoteRequestsQueryDto } from '../dto/note-requests/list-note-requests-query.dto';
 import type { UpdateNoteRequestDto } from '../dto/note-requests/update-note-request.dto';
@@ -122,10 +123,7 @@ export class NoteRequestsService {
     payload: JWTPayload,
     dto: UpdateNoteRequestDto,
   ) {
-    if (!Object.keys(dto).length)
-      throw new BadRequestException(
-        'Indica pelo menos um campo para atualizar.',
-      );
+    ensureNonEmptyUpdate(dto);
     const request = await this.getActiveRequest(id);
     await this.ensureOwner(request.authorId.toString(), payload);
     const updated = await this.requests.updateActiveNoteRequest(id, dto);

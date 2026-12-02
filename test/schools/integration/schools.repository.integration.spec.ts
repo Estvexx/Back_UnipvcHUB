@@ -16,6 +16,13 @@ import { Space, SpaceSchema } from '../../../src/models/space.schema';
 import { Subject, SubjectSchema } from '../../../src/models/subject.schema';
 import { SchoolsRepository } from '../../../src/repositories/schools.repository';
 import { SpacesRepository } from '../../../src/repositories/spaces.repository';
+import { CoursesRepository } from '../../../src/repositories/courses.repository';
+import { SubjectsRepository } from '../../../src/repositories/subjects.repository';
+import { NotesRepository } from '../../../src/repositories/notes.repository';
+import { NoteRequestsRepository } from '../../../src/repositories/note-requests.repository';
+import { SchoolsService } from '../../../src/services/schools.service';
+import { CoursesService } from '../../../src/services/courses.service';
+import { SubjectsService } from '../../../src/services/subjects.service';
 
 describe('SchoolsRepository com MongoDB real', () => {
   let connection: Connection;
@@ -27,6 +34,9 @@ describe('SchoolsRepository com MongoDB real', () => {
   let noteRequests: Model<NoteRequest>;
   let requestNotes: Model<RequestNote>;
   let repository: SchoolsRepository;
+  let service: SchoolsService;
+  let coursesService: CoursesService;
+  let subjectsService: SubjectsService;
   let disposableDatabase = false;
 
   beforeAll(async () => {
@@ -57,14 +67,47 @@ describe('SchoolsRepository com MongoDB real', () => {
     notes = connection.model(Note.name, NoteSchema);
     noteRequests = connection.model(NoteRequest.name, NoteRequestSchema);
     requestNotes = connection.model(RequestNote.name, RequestNoteSchema);
-    repository = new SchoolsRepository(
-      schools,
-      courses,
-      subjects,
-      spaces,
+    repository = new SchoolsRepository(schools);
+    const coursesRepository = new CoursesRepository(courses);
+    const subjectsRepository = new SubjectsRepository(subjects);
+    const notesRepository = new NotesRepository(
       notes,
+      subjectsRepository,
+      coursesRepository,
+      requestNotes,
       connection,
+    );
+    const noteRequestsRepository = new NoteRequestsRepository(
       noteRequests,
+      requestNotes,
+      connection,
+      coursesRepository,
+      subjectsRepository,
+    );
+    service = new SchoolsService(
+      repository,
+      coursesRepository,
+      subjectsRepository,
+      notesRepository,
+      noteRequestsRepository,
+      new SpacesRepository(spaces),
+      connection,
+    );
+    coursesService = new CoursesService(
+      coursesRepository,
+      repository,
+      subjectsRepository,
+      notesRepository,
+      noteRequestsRepository,
+      connection,
+    );
+    subjectsService = new SubjectsService(
+      subjectsRepository,
+      coursesRepository,
+      repository,
+      notesRepository,
+      noteRequestsRepository,
+      connection,
     );
     // As coleções e índices são criados antes da transação.
     await Promise.all(
@@ -215,7 +258,7 @@ describe('SchoolsRepository com MongoDB real', () => {
   it('desativa dependentes e restaura apenas o polo', async () => {
     const { school, courseId, subjectId, spaceId, noteId, requestId } =
       await createCascadeFixture();
-    await repository.deactivateSchool(school._id.toString());
+    await service.deactivateSchool(school._id.toString());
     expect((await schools.findById(school._id))?.active).toBe(false);
     expect((await courses.findById(courseId))?.active).toBe(false);
     expect((await subjects.findById(subjectId))?.active).toBe(false);
@@ -241,7 +284,7 @@ describe('SchoolsRepository com MongoDB real', () => {
       });
     try {
       await expect(
-        repository.deactivateSchool(school._id.toString()),
+        service.deactivateSchool(school._id.toString()),
       ).rejects.toThrow('falha simulada');
     } finally {
       failure.mockRestore();
@@ -250,6 +293,139 @@ describe('SchoolsRepository com MongoDB real', () => {
     expect((await courses.findById(courseId))?.active).toBe(true);
     expect((await subjects.findById(subjectId))?.active).toBe(true);
     expect((await spaces.findById(spaceId))?.active).toBe(true);
+    expect((await notes.findById(noteId))?.status).toBe('published');
+    expect((await noteRequests.findById(requestId))?.active).toBe(true);
+  });
+
+  it('desativa apenas os dependentes ativos do curso e restaura apenas o curso', async () => {
+    const { school, courseId, subjectId, spaceId, noteId, requestId } =
+      await createCascadeFixture();
+    const otherCourseId = new Types.ObjectId();
+    const inactiveSubjectId = new Types.ObjectId();
+    const otherSubjectId = new Types.ObjectId();
+    await subjects.collection.insertMany([
+      { _id: inactiveSubjectId, courseId, active: false },
+      { _id: otherSubjectId, courseId: otherCourseId, active: true },
+    ] as never[]);
+    const untouchedNotes = await notes.collection.insertMany([
+      { subjectId, status: 'pending' },
+      { subjectId: inactiveSubjectId, status: 'published' },
+      { subjectId: otherSubjectId, status: 'published' },
+    ] as never[]);
+    const otherRequest = await noteRequests.collection.insertOne({
+      subjectId: otherSubjectId,
+      active: true,
+    } as never);
+
+    await coursesService.deactivateCourse(courseId.toString());
+    expect((await courses.findById(courseId))?.active).toBe(false);
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    expect((await noteRequests.findById(requestId))?.active).toBe(false);
+    expect((await schools.findById(school._id))?.active).toBe(true);
+    expect((await spaces.findById(spaceId))?.active).toBe(true);
+    expect((await subjects.findById(otherSubjectId))?.active).toBe(true);
+    expect((await subjects.findById(inactiveSubjectId))?.active).toBe(false);
+    for (const [index, status] of [
+      'pending',
+      'published',
+      'published',
+    ].entries()) {
+      expect(
+        (await notes.findById(untouchedNotes.insertedIds[index]))?.status,
+      ).toBe(status);
+    }
+    expect((await noteRequests.findById(otherRequest.insertedId))?.active).toBe(
+      true,
+    );
+
+    await coursesService.restoreCourse(courseId.toString());
+    expect((await courses.findById(courseId))?.active).toBe(true);
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    expect((await noteRequests.findById(requestId))?.active).toBe(false);
+  });
+
+  it('reverte toda a cascata do curso se falhar a desativação das disciplinas', async () => {
+    const { courseId, subjectId, noteId, requestId } =
+      await createCascadeFixture();
+    const failure = jest
+      .spyOn(subjects, 'updateMany')
+      .mockImplementationOnce(() => {
+        throw new Error('falha simulada');
+      });
+    try {
+      await expect(
+        coursesService.deactivateCourse(courseId.toString()),
+      ).rejects.toThrow('falha simulada');
+    } finally {
+      failure.mockRestore();
+    }
+    expect((await courses.findById(courseId))?.active).toBe(true);
+    expect((await subjects.findById(subjectId))?.active).toBe(true);
+    expect((await notes.findById(noteId))?.status).toBe('published');
+    expect((await noteRequests.findById(requestId))?.active).toBe(true);
+  });
+
+  it('desativa os dependentes da disciplina e restaura apenas a disciplina', async () => {
+    const { school, courseId, subjectId, spaceId, noteId, requestId } =
+      await createCascadeFixture();
+    const otherSubjectId = new Types.ObjectId();
+    await subjects.collection.insertOne({
+      _id: otherSubjectId,
+      courseId,
+      active: true,
+    } as never);
+    const draftNote = await notes.collection.insertOne({
+      subjectId,
+      status: 'draft',
+    } as never);
+    const otherNote = await notes.collection.insertOne({
+      subjectId: otherSubjectId,
+      status: 'published',
+    } as never);
+    const otherRequest = await noteRequests.collection.insertOne({
+      subjectId: otherSubjectId,
+      active: true,
+    } as never);
+
+    await subjectsService.deactivateSubject(subjectId.toString());
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    expect((await noteRequests.findById(requestId))?.active).toBe(false);
+    expect((await schools.findById(school._id))?.active).toBe(true);
+    expect((await courses.findById(courseId))?.active).toBe(true);
+    expect((await spaces.findById(spaceId))?.active).toBe(true);
+    expect((await subjects.findById(otherSubjectId))?.active).toBe(true);
+    expect((await notes.findById(draftNote.insertedId))?.status).toBe('draft');
+    expect((await notes.findById(otherNote.insertedId))?.status).toBe(
+      'published',
+    );
+    expect((await noteRequests.findById(otherRequest.insertedId))?.active).toBe(
+      true,
+    );
+
+    await subjectsService.restoreSubject(subjectId.toString());
+    expect((await subjects.findById(subjectId))?.active).toBe(true);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    expect((await noteRequests.findById(requestId))?.active).toBe(false);
+  });
+
+  it('reverte a disciplina e os apontamentos se falhar a desativação dos pedidos', async () => {
+    const { subjectId, noteId, requestId } = await createCascadeFixture();
+    const failure = jest
+      .spyOn(noteRequests, 'updateMany')
+      .mockImplementationOnce(() => {
+        throw new Error('falha simulada');
+      });
+    try {
+      await expect(
+        subjectsService.deactivateSubject(subjectId.toString()),
+      ).rejects.toThrow('falha simulada');
+    } finally {
+      failure.mockRestore();
+    }
+    expect((await subjects.findById(subjectId))?.active).toBe(true);
     expect((await notes.findById(noteId))?.status).toBe('published');
     expect((await noteRequests.findById(requestId))?.active).toBe(true);
   });

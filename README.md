@@ -168,8 +168,9 @@ concorrentes durante a cascata.
 
 `GET /spaces` lista os espaços ativos, com paginação, filtros `schoolId` e
 `type` e ordenação por nome por defeito. `GET /spaces/:id` devolve a ficha.
-Estudantes (`user`), `staff` e `admin` podem consultar qualquer polo e indicar
-condições com `PATCH /spaces/:id/conditions`, por exemplo `{"occupancy":0,"noise":"low"}`.
+Estudantes (`user` com perfil completo), `staff` e `admin` podem consultar qualquer
+polo e indicar condições por Socket.IO. A ficha continua a ser gerida por HTTP;
+a rota `PATCH /spaces/:id/conditions` foi removida.
 Cada campo indicado recebe a hora do MongoDB em `reportedAt` (ex.: `reportedAt.noise`);
 campos omitidos mantêm o valor e a hora anteriores. Pedidos vazios e `null`
 são rejeitados. Uma condição desconhecida ou de outro dia de Lisboa é devolvida
@@ -182,12 +183,42 @@ exige polo ativo e limpa as condições; `closed` não desativa a ficha.
 
 No cliente, ligar ao namespace Socket.IO `/spaces` com `auth: { token }` (JWT
 sem `Bearer`). Registar os listeners antes de ligar. Em cada `connect`, incluindo
-reconexões, carregar a lista ou ficha por HTTP. Depois de uma indicação guardada,
-`space:conditionsChanged` contém `{ spaceId }`: se esse espaço estiver visível,
-voltar a consultar os seus dados. O aviso não transporta valores antigos que
-possam sobrescrever os novos. Se houver pedidos HTTP sobrepostos, aplicar apenas
-a resposta do pedido mais recente. À meia-noite de `Europe/Lisbon`, o aviso
-`spaces:dayChanged` manda recarregar os dados visíveis, mesmo sem novas indicações.
+reconexões, carregar a lista ou ficha por HTTP. Para indicar condições, emitir
+`space:updateConditions` com `spaceId` e um ou vários campos: `occupancy` (inteiro
+de 0 a 100), `noise` (`low`, `medium`, `high`), `wifi` (`poor`, `medium`, `good`,
+`excellent`) e `status` (`open`, `closed`). IDs inválidos, campos extra, valores
+`null` e pedidos sem condições são rejeitados.
+
+```javascript
+const result = await socket.timeout(5000).emitWithAck('space:updateConditions', {
+  spaceId: idDoEspaco,
+  occupancy: 0,
+  noise: 'low',
+});
+if (!result.ok) {
+  console.error(result.error.message);
+}
+```
+
+A confirmação é `{ ok: true, data }` ou
+`{ ok: false, error: { statusCode, message } }`; `message` pode ser um texto ou
+uma lista de mensagens de validação. Sem callback, o resultado chega pelo evento
+`space:conditionsResult`. Um timeout não garante que a escrita não ocorreu:
+voltar a consultar antes de repetir o envio.
+
+Depois de guardar, `space:conditionsChanged` é enviado aos clientes autorizados,
+incluindo o remetente. O payload contém `spaceId`, `occupancy`, `noise`, `wifi`,
+`status`, `reportedAt` e `updated_at`, sem a restante ficha do espaço. As datas
+são strings ISO e as condições desconhecidas ou expiradas são `null`.
+O frontend aplica os valores diretamente, sem um GET por alteração, e deve
+comparar `reportedAt` por campo para não substituir uma indicação mais recente
+por uma antiga em atualizações concorrentes ou consultas HTTP sobrepostas.
+Tratar a confirmação e o evento de forma idempotente: ambos incluem os mesmos
+dados. A sessão e as permissões são verificadas em cada alteração e antes da
+difusão; sessões inválidas não recebem os valores.
+
+À meia-noite de `Europe/Lisbon`, `spaces:dayChanged` avisa o cliente para limpar
+as condições do dia anterior ou recarregar os dados visíveis por HTTP.
 Como no marketplace, a distribuição dos eventos é local à instância do backend.
 
 A criação e o restauro usam transações no replica set para coordenar com a

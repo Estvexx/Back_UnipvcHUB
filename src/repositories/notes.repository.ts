@@ -23,6 +23,19 @@ export class NotesRepository {
     return this.notes.findById(id).exec();
   }
 
+  markPublishedNotesUnavailableBySubjects(
+    subjectIds: Types.ObjectId[],
+    session: ClientSession,
+  ) {
+    return this.notes
+      .updateMany(
+        { subjectId: { $in: subjectIds }, status: 'published' },
+        { $set: { status: 'unavailable' } },
+        { session },
+      )
+      .exec();
+  }
+
   lockPublishedNote(id: string, subjectId: string, session: ClientSession) {
     return this.notes
       .findOneAndUpdate(

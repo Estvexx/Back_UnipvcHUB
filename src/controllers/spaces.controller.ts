@@ -13,7 +13,6 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateSpaceDto } from '../dto/spaces/create-space.dto';
 import { ListSpacesQueryDto } from '../dto/spaces/list-spaces-query.dto';
-import { UpdateSpaceConditionsDto } from '../dto/spaces/update-space-conditions.dto';
 import { UpdateSpaceDto } from '../dto/spaces/update-space.dto';
 import { SpacesService } from '../services/spaces.service';
 
@@ -57,15 +56,6 @@ export class SpacesController {
     @Body() dto: UpdateSpaceDto,
   ) {
     return this.service.updateSpace(id, dto);
-  }
-
-  @Patch(':id/conditions')
-  @ApiOperation({ summary: 'Indicar uma ou várias condições do espaço' })
-  updateConditions(
-    @Param('id', ParseObjectIdPipe) id: string,
-    @Body() dto: UpdateSpaceConditionsDto,
-  ) {
-    return this.service.updateSpaceConditions(id, dto);
   }
 
   @Patch(':id/restore')

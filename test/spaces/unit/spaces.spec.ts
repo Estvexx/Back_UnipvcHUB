@@ -3,12 +3,9 @@ import { plainToInstance } from 'class-transformer';
 import { model, Types } from 'mongoose';
 import { nextLisbonMidnight } from '../../../src/common/time/lisbon-day';
 import { UpdateSpaceConditionsDto } from '../../../src/dto/spaces/update-space-conditions.dto';
+import { UpdateSpaceDto } from '../../../src/dto/spaces/update-space.dto';
 import { Space, SpaceSchema } from '../../../src/models/space.schema';
 import { SpacesService } from '../../../src/services/spaces.service';
-
-jest.mock('../../../src/modules/spaces.gateway', () => ({
-  SpacesGateway: class {},
-}));
 
 describe('Condições de espaços', () => {
   const spaces = model<Space>('SpacesUnit', SpaceSchema);
@@ -17,11 +14,9 @@ describe('Condições de espaços', () => {
     findActiveSpaceById: jest.fn(),
     updateSpaceConditions: jest.fn(),
   };
-  const gateway = { notifySpaceConditionsChanged: jest.fn() };
   const service = new SpacesService(
     repository as never,
     {} as never,
-    gateway as never,
     {} as never,
   );
 
@@ -67,7 +62,7 @@ describe('Condições de espaços', () => {
     });
   });
 
-  it('não notifica sobre pedidos vazios nem alterações não guardadas', async () => {
+  it('rejeita pedidos vazios e espaços inexistentes ou inativos', async () => {
     await expect(
       service.updateSpaceConditions(
         id,
@@ -79,8 +74,55 @@ describe('Condições de espaços', () => {
     await expect(
       service.updateSpaceConditions(id, { noise: 'low' }),
     ).rejects.toThrow('Espaço não encontrado');
-    expect(gateway.notifySpaceConditionsChanged).not.toHaveBeenCalled();
   });
+
+  it('guarda uma indicação parcial e apresenta apenas condições do dia', async () => {
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-02T12:00Z'));
+    repository.updateSpaceConditions.mockResolvedValue(
+      new spaces({
+        occupancy: 0,
+        noise: 'high',
+        reportedAt: {
+          occupancy: new Date(),
+          noise: new Date('2026-12-01T12:00Z'),
+        },
+      }),
+    );
+    await expect(
+      service.updateSpaceConditions(id, { occupancy: 0 }),
+    ).resolves.toMatchObject({
+      occupancy: 0,
+      noise: null,
+      wifi: null,
+      status: null,
+      reportedAt: {
+        occupancy: new Date(),
+        noise: null,
+        wifi: null,
+        status: null,
+      },
+    });
+    expect(repository.updateSpaceConditions).toHaveBeenCalledWith(id, {
+      occupancy: 0,
+    });
+  });
+
+  it.each(['occupancy', 'noise', 'wifi', 'status'])(
+    'não permite alterar %s pelo DTO HTTP da ficha',
+    async (field) => {
+      const pipe = new ValidationPipe({
+        transform: true,
+        whitelist: true,
+        forbidNonWhitelisted: true,
+      });
+      await expect(
+        pipe.transform(
+          { [field]: 'valor' },
+          { type: 'body', metatype: UpdateSpaceDto },
+        ),
+      ).rejects.toBeInstanceOf(BadRequestException);
+    },
+  );
 
   it.each([
     { occupancy: null },
