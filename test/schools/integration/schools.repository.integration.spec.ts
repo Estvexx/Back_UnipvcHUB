@@ -21,6 +21,7 @@ import { SubjectsRepository } from '../../../src/repositories/subjects.repositor
 import { NotesRepository } from '../../../src/repositories/notes.repository';
 import { NoteRequestsRepository } from '../../../src/repositories/note-requests.repository';
 import { SchoolsService } from '../../../src/services/schools.service';
+import { CoursesService } from '../../../src/services/courses.service';
 
 describe('SchoolsRepository com MongoDB real', () => {
   let connection: Connection;
@@ -33,6 +34,7 @@ describe('SchoolsRepository com MongoDB real', () => {
   let requestNotes: Model<RequestNote>;
   let repository: SchoolsRepository;
   let service: SchoolsService;
+  let coursesService: CoursesService;
   let disposableDatabase = false;
 
   beforeAll(async () => {
@@ -64,38 +66,42 @@ describe('SchoolsRepository com MongoDB real', () => {
     noteRequests = connection.model(NoteRequest.name, NoteRequestSchema);
     requestNotes = connection.model(RequestNote.name, RequestNoteSchema);
     repository = new SchoolsRepository(schools);
-    const coursesRepository = new CoursesRepository(
-      courses,
-      subjects,
-      notes,
-      connection,
-      noteRequests,
-    );
+    const coursesRepository = new CoursesRepository(courses);
     const subjectsRepository = new SubjectsRepository(
       subjects,
       notes,
       connection,
       noteRequests,
     );
+    const notesRepository = new NotesRepository(
+      notes,
+      subjectsRepository,
+      coursesRepository,
+      requestNotes,
+      connection,
+    );
+    const noteRequestsRepository = new NoteRequestsRepository(
+      noteRequests,
+      requestNotes,
+      connection,
+      coursesRepository,
+      subjectsRepository,
+    );
     service = new SchoolsService(
       repository,
       coursesRepository,
       subjectsRepository,
-      new NotesRepository(
-        notes,
-        subjectsRepository,
-        coursesRepository,
-        requestNotes,
-        connection,
-      ),
-      new NoteRequestsRepository(
-        noteRequests,
-        requestNotes,
-        connection,
-        coursesRepository,
-        subjectsRepository,
-      ),
+      notesRepository,
+      noteRequestsRepository,
       new SpacesRepository(spaces),
+      connection,
+    );
+    coursesService = new CoursesService(
+      coursesRepository,
+      repository,
+      subjectsRepository,
+      notesRepository,
+      noteRequestsRepository,
       connection,
     );
     // As coleções e índices são criados antes da transação.
@@ -282,6 +288,76 @@ describe('SchoolsRepository com MongoDB real', () => {
     expect((await courses.findById(courseId))?.active).toBe(true);
     expect((await subjects.findById(subjectId))?.active).toBe(true);
     expect((await spaces.findById(spaceId))?.active).toBe(true);
+    expect((await notes.findById(noteId))?.status).toBe('published');
+    expect((await noteRequests.findById(requestId))?.active).toBe(true);
+  });
+
+  it('desativa apenas os dependentes ativos do curso e restaura apenas o curso', async () => {
+    const { school, courseId, subjectId, spaceId, noteId, requestId } =
+      await createCascadeFixture();
+    const otherCourseId = new Types.ObjectId();
+    const inactiveSubjectId = new Types.ObjectId();
+    const otherSubjectId = new Types.ObjectId();
+    await subjects.collection.insertMany([
+      { _id: inactiveSubjectId, courseId, active: false },
+      { _id: otherSubjectId, courseId: otherCourseId, active: true },
+    ] as never[]);
+    const untouchedNotes = await notes.collection.insertMany([
+      { subjectId, status: 'pending' },
+      { subjectId: inactiveSubjectId, status: 'published' },
+      { subjectId: otherSubjectId, status: 'published' },
+    ] as never[]);
+    const otherRequest = await noteRequests.collection.insertOne({
+      subjectId: otherSubjectId,
+      active: true,
+    } as never);
+
+    await coursesService.deactivateCourse(courseId.toString());
+    expect((await courses.findById(courseId))?.active).toBe(false);
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    expect((await noteRequests.findById(requestId))?.active).toBe(false);
+    expect((await schools.findById(school._id))?.active).toBe(true);
+    expect((await spaces.findById(spaceId))?.active).toBe(true);
+    expect((await subjects.findById(otherSubjectId))?.active).toBe(true);
+    expect((await subjects.findById(inactiveSubjectId))?.active).toBe(false);
+    for (const [index, status] of [
+      'pending',
+      'published',
+      'published',
+    ].entries()) {
+      expect(
+        (await notes.findById(untouchedNotes.insertedIds[index]))?.status,
+      ).toBe(status);
+    }
+    expect((await noteRequests.findById(otherRequest.insertedId))?.active).toBe(
+      true,
+    );
+
+    await coursesService.restoreCourse(courseId.toString());
+    expect((await courses.findById(courseId))?.active).toBe(true);
+    expect((await subjects.findById(subjectId))?.active).toBe(false);
+    expect((await notes.findById(noteId))?.status).toBe('unavailable');
+    expect((await noteRequests.findById(requestId))?.active).toBe(false);
+  });
+
+  it('reverte toda a cascata do curso se falhar a desativação das disciplinas', async () => {
+    const { courseId, subjectId, noteId, requestId } =
+      await createCascadeFixture();
+    const failure = jest
+      .spyOn(subjects, 'updateMany')
+      .mockImplementationOnce(() => {
+        throw new Error('falha simulada');
+      });
+    try {
+      await expect(
+        coursesService.deactivateCourse(courseId.toString()),
+      ).rejects.toThrow('falha simulada');
+    } finally {
+      failure.mockRestore();
+    }
+    expect((await courses.findById(courseId))?.active).toBe(true);
+    expect((await subjects.findById(subjectId))?.active).toBe(true);
     expect((await notes.findById(noteId))?.status).toBe('published');
     expect((await noteRequests.findById(requestId))?.active).toBe(true);
   });

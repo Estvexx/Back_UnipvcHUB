@@ -1,23 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import type { ClientSession, Connection, Model, Types } from 'mongoose';
+import { InjectModel } from '@nestjs/mongoose';
+import type { ClientSession, Model, Types } from 'mongoose';
 import type { CreateCourseDto } from '../dto/courses/create-course.dto';
 import type { ListCoursesQueryDto } from '../dto/courses/list-courses-query.dto';
 import type { UpdateCourseDto } from '../dto/courses/update-course.dto';
 import { Course } from '../models/course.schema';
-import { Note } from '../models/note.schema';
-import { NoteRequest } from '../models/note-request.schema';
-import { Subject } from '../models/subject.schema';
 
 @Injectable()
 export class CoursesRepository {
   constructor(
     @InjectModel(Course.name) private readonly courses: Model<Course>,
-    @InjectModel(Subject.name) private readonly subjects: Model<Subject>,
-    @InjectModel(Note.name) private readonly notes: Model<Note>,
-    @InjectConnection() private readonly connection: Connection,
-    @InjectModel(NoteRequest.name)
-    private readonly noteRequests: Model<NoteRequest>,
   ) {}
 
   findCourseById(id: string) {
@@ -113,56 +105,13 @@ export class CoursesRepository {
       .exec();
   }
 
-  /** Desativa o curso e as disciplinas e indisponibiliza os seus apontamentos. */
-  async deactivateCourse(id: string) {
-    const session = await this.connection.startSession();
-    try {
-      return await session.withTransaction(async () => {
-        const course = await this.courses
-          .findOneAndUpdate(
-            { _id: id, active: true },
-            { $set: { active: false } },
-            { new: true, session },
-          )
-          .exec();
-        if (!course) return null;
-        const subjects = await this.subjects
-          .find({ courseId: course._id, active: true })
-          .select('_id')
-          .session(session)
-          .lean()
-          .exec();
-        await this.notes
-          .updateMany(
-            {
-              subjectId: { $in: subjects.map((subject) => subject._id) },
-              status: 'published',
-            },
-            { $set: { status: 'unavailable' } },
-            { session },
-          )
-          .exec();
-        await this.noteRequests
-          .updateMany(
-            {
-              subjectId: { $in: subjects.map((subject) => subject._id) },
-              active: true,
-            },
-            { $set: { active: false } },
-            { session },
-          )
-          .exec();
-        await this.subjects
-          .updateMany(
-            { courseId: course._id, active: true },
-            { $set: { active: false } },
-            { session },
-          )
-          .exec();
-        return course;
-      });
-    } finally {
-      await session.endSession();
-    }
+  deactivateCourse(id: string, session: ClientSession) {
+    return this.courses
+      .findOneAndUpdate(
+        { _id: id, active: true },
+        { $set: { active: false } },
+        { new: true, session },
+      )
+      .exec();
   }
 }
