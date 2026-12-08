@@ -49,7 +49,13 @@ describe('Modelos do chat do marketplace', () => {
         ...base,
         kind: 'offer',
         condition: 'good',
-        images: ['imagem'],
+        images: [{
+          storageKey: 'chave',
+          url: 'https://test.ufs.sh/f/chave',
+          originalName: 'imagem.png',
+          mimeType: 'image/png',
+          size: 10,
+        }],
         priceCents: 1000,
       }).validate(),
     ).resolves.toBeUndefined();

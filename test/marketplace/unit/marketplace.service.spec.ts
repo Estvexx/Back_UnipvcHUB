@@ -36,7 +36,13 @@ describe('MarketplaceService', () => {
       category: 'electronics',
       condition: 'good',
       priceCents: 100,
-      images: ['imagem'],
+      images: [{
+        storageKey: 'imagem',
+        url: 'https://test.ufs.sh/f/imagem',
+        originalName: 'imagem.png',
+        mimeType: 'image/png',
+        size: 10,
+      }],
       updated_at: new Date(),
     };
     repository = {

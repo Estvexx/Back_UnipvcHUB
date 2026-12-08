@@ -60,25 +60,86 @@ pelas validações da API são indicados no relatório.
 
 ### Apontamentos e anexos
 
-Os anexos são guardados localmente em `uploads/notes` por defeito. A pasta
-fica fora do Git e deve ser preservada e incluída nas cópias de segurança.
-`NOTES_UPLOAD_DIR`, `NOTES_MAX_IMAGES`, `NOTES_MAX_PDFS`,
-`NOTES_MAX_FILE_BYTES` e `NOTES_MAX_TOTAL_BYTES` configuram o diretório e os
-limites; os valores de tamanho são expressos em bytes. Só são aceites imagens
-JPEG, PNG e WebP e ficheiros PDF. O backend corre na máquina; se for colocado
-num contentor, é necessário montar um volume persistente para os anexos.
+Os anexos são enviados pelo backend para o UploadThing através de UTApi.
+Define `UPLOADTHING_TOKEN` no ambiente do backend (ou no `.env` local); no
+Render, configura-o como segredo do serviço. Nunca o envies para o frontend
+nem o registes. Usa uma aplicação UploadThing com ACL `public-read`.
+Não há FileRouter, webhooks, rotas públicas de upload nem fallback para disco.
+`NOTES_MAX_IMAGES`, `NOTES_MAX_PDFS`, `NOTES_MAX_FILE_BYTES` e
+`NOTES_MAX_TOTAL_BYTES` mantêm os limites de quantidade e tamanho em bytes:
+por defeito, 10 imagens, 3 PDFs, 10 MiB por ficheiro e 50 MiB no total.
+Só são aceites JPEG, PNG, WebP e PDF, verificando assinatura, MIME e extensão.
 
 As rotas de pré-visualização e download exigem autenticação. O frontend deve
 enviar o token ao obter o conteúdo; abrir um URL diretamente no navegador pode
 não enviar o header `Authorization`. A verificação do formato usa a assinatura
-do ficheiro, não substitui uma análise antivírus. Falhas de armazenamento podem
-deixar ficheiros órfãos ou remoções parciais; não há reconciliação automática.
+do ficheiro, não substitui uma análise antivírus nem uma validação integral do
+formato. No plano gratuito, os ficheiros também são públicos para quem conhecer
+o URL do CDN, mesmo que o apontamento fique indisponível. As autorizações da
+API não revogam URLs já conhecidos; os headers da API não protegem o acesso
+direto ao CDN.
 
 Para descarregar vários anexos num ZIP, usa `POST /notes/:id/download` com
 `{ "attachmentIds": ["<id-do-anexo>"] }`. Para descarregar todos os anexos,
 envia `{}` ou omite o corpo. Uma lista vazia é rejeitada; se um dos IDs ou
 ficheiros não existir, o pedido falha. Os nomes repetidos são diferenciados no
 ZIP. Para descarregar apenas um ficheiro, envia uma lista com o respetivo ID.
+O ZIP abre um stream remoto de cada vez, sem acumular os anexos em memória.
+Antes de começar verifica a disponibilidade de todos os ficheiros. Falhas de
+leitura posteriores interrompem o download, que deve ser repetido.
+Fechar o download cancela as leituras remotas; cada ficheiro tem timeout.
+
+#### Estrutura e consistência do armazenamento
+
+- `src/common/files/file-validation.ts`: conteúdo, extensão, MIME e nomes seguros.
+- `src/services/uploadthing.service.ts`: SDK, uploads, leitura do CDN, timeouts e
+  eliminação; só aceita referências guardadas pelo servidor, com URLs HTTPS
+  `https://<app>.ufs.sh/f/<chave>`, sem redirecionamentos ou credenciais na leitura.
+- `src/services/note-files.service.ts`: limites de apontamentos, metadados e ZIP.
+- `src/services/marketplace-files.service.ts`: regras específicas das fotografias.
+- Services de negócio: permissões e associação dos metadados pelos repositórios.
+  MongoDB guarda a chave do fornecedor, URL público estável, nome, MIME e tamanho;
+  os contratos públicos continuam a omitir as chaves e URLs do fornecedor.
+
+Um upload parcial ou uma falha de persistência tenta eliminar apenas os novos
+ficheiros dessa operação. Depois de confirmar a alteração no MongoDB, a limpeza
+de ficheiros antigos nunca elimina os novos. Adições e remoções de anexos usam
+controlo de versão para evitar ultrapassar limites ou remover o último anexo
+em pedidos concorrentes. As chamadas remotas ficam fora dos callbacks de
+transações MongoDB.
+
+Se uma eliminação remota falhar depois da gravação, a API responde com HTTP 502
+e indica que a alteração foi guardada mas a limpeza está pendente. Consulta
+primeiro o estado atualizado pela API antes de repetir a operação. O log
+`Eliminação remota pendente` identifica `operation` e `pendingStorageKeys`:
+um operador deve confirmar que essas chaves já não estão referenciadas e
+eliminá-las no painel do UploadThing. Falhas de compensação também são registadas,
+mas preservam o erro original do pedido. Protege e conserva estes logs.
+Não há atomicidade distribuída, filas ou reconciliação automática; uma paragem
+abrupta ou resposta perdida pode deixar ficheiros órfãos cuja identificação
+exige comparar o armazenamento com as referências da base de dados.
+
+Os ficheiros locais antigos e backups não são eliminados. A configuração
+`*_UPLOAD_DIR` deixou de ser usada. Não há migração automática: bases antigas
+com UUIDs/caminhos locais precisam de uma migração explícita antes da implantação.
+Preserva `uploads/` e associações antigas até essa decisão; não basta copiar a
+base MongoDB para recuperar os conteúdos.
+
+Os testes de armazenamento simulam o fornecedor e o CDN; os testes HTTP isolados usam
+repositórios simulados, sem carregar o `.env`, contactar Atlas ou UploadThing.
+O e2e de marketplace com MongoDB também substitui o fornecedor e continua a
+exigir um `MONGODB_TEST_URI` seguro, separado da aplicação.
+Os testes em `test/notes/integration/` verificam as adições e remoções
+concorrentes e a eliminação transacional com bases descartáveis próprias.
+Executa-os apenas num replica set dedicado, nunca no Atlas da aplicação.
+
+Verifica também `npm audit --omit=dev` antes de implantar. O SDK
+`uploadthing@7.7.4` fixa versões antigas de `effect` e `@effect/platform`.
+Os overrides em `package.json`, restritos à árvore do UploadThing, usam
+`effect@3.22.2` e `@effect/platform@0.97.2` para corrigir os avisos conhecidos
+dessas dependências. Os testes de contrato exercitam uploads e eliminações
+com o SDK instalado e transporte HTTP simulado. Revê estes overrides ao
+atualizar o SDK; não foi aplicado `npm audit fix` às restantes dependências.
 
 Verificação manual: publicar com imagens e PDFs, testar limites e tipos
 inválidos, autorizações de autor e administrador, filtros, pré-visualização e
@@ -86,6 +147,29 @@ download, desativação de disciplina/curso/polo, reativação administrativa e
 remoção de anexos e apontamentos.
 
 ### MongoDB e transações
+
+#### Ligação ao MongoDB Atlas
+
+O backend usa MongoDB Atlas através de `MONGODB_URI`. O `compose.yaml`
+mantém apenas o Keycloak e o respetivo PostgreSQL locais; já não fornece
+MongoDB para desenvolvimento ou testes.
+
+Configura `MONGODB_URI` no ambiente ou no `.env` local com a URI fornecida
+pelo Atlas, indicando a base da aplicação. O exemplo em `.env.example` contém
+apenas marcadores fictícios. Usa as opções fornecidas pelo Atlas, sem impor
+o nome do antigo replica set local. Codifica os caracteres especiais das
+credenciais na URI e garante que o utilizador da base de dados tem as
+permissões necessárias e que o IP do backend está autorizado no Atlas.
+Não partilhes nem registes a URI.
+
+O Atlas suporta as transações usadas pela aplicação; sessões, cascatas,
+atomicidade, índices e validações continuam necessários.
+
+A remoção do serviço MongoDB do Compose não elimina volumes nem contentores
+existentes. Preserva os dados locais antigos e as cópias de segurança para
+eventual recuperação, bem como os anexos em `uploads/`. Não uses
+`docker compose down -v`: esse comando remove os volumes, incluindo o do
+PostgreSQL do Keycloak.
 
 #### Pedidos de apontamentos
 
@@ -120,31 +204,20 @@ MongoDB tem de ter permissões para criar e remover essa base. Se a ligação ou
 o processo terminar inesperadamente, poderá ser necessário removê-la
 manualmente. Não partilhes nem registes a URI se contiver credenciais.
 
+O projeto já não fornece um MongoDB local para estes testes. Disponibiliza
+um replica set dedicado a testes e define `MONGODB_TEST_URI` no ambiente do
+processo; não dependas apenas do `.env`, pois os testes de repositórios não
+o carregam. Não executes estes testes no Atlas da aplicação, mesmo indicando
+outro nome de base: criam índices e dados e removem bases temporárias.
+`npm run test:all` também exige este destino de teste seguro.
+
 O índice único `school_name_unique_insensitive` requer collation portuguesa de
 força 1. Em bases existentes, verifica duplicados e o índice instalado antes
 de o criar ou alterar: a alteração do schema não substitui índices antigos.
 
-A desativação de polos usa transações para evitar alterações parciais. O
-`compose.yaml` configura um replica set local de um único membro, preservando
-o volume `mongo_data` e a autenticação. A cascata desativa os cursos ativos e
-as suas disciplinas, bem como os espaços do polo. O restauro reativa apenas o
-polo.
-
-Antes de arrancar:
-
-1. Define `MONGO_REPLICA_KEY` no `.env` com uma chave aleatória base64 de
-   64 a 1024 caracteres. Por exemplo, gera-a localmente com
-   `openssl rand -base64 756` e coloca o resultado numa única linha. Não
-   partilhes nem registes a chave.
-2. Acrescenta `replicaSet=rs0` à `MONGODB_URI` no `.env`, como no
-   `.env.example`. A configuração anunciada usa `127.0.0.1` e destina-se ao
-   backend executado na máquina, não noutro contentor.
-3. Executa `docker compose up -d mongo` e aguarda que o serviço fique
-   saudável com `docker compose ps`. A inicialização é automática e não
-   remove o volume. Mantém as credenciais do MongoDB já existente.
-
-A chave é criada num ficheiro temporário com permissões restritas em cada
-arranque. Não uses `docker compose down -v`: esse comando remove os volumes.
+A desativação de polos usa transações para evitar alterações parciais.
+A cascata desativa os cursos ativos e as suas disciplinas, bem como os
+espaços do polo. O restauro reativa apenas o polo.
 
 Os espaços antigos sem o campo `active` são considerados ativos pela cascata.
 Os novos tipos de formação aceites em `Course.degree` são `CTeSP`,
@@ -394,12 +467,15 @@ antes de as usar em produção.
 
 ### Armazenamento e índices
 
-As imagens são guardadas em `uploads/marketplace`, ou no caminho configurado
-por `MARKETPLACE_UPLOAD_DIR`. São aceites JPEG, PNG e WebP até 10 MiB por
-ficheiro, verificando extensão, MIME e assinatura. Esta verificação não
-substitui antivírus. O diretório deve ser persistente e protegido por
-permissões adequadas. Falhas do processo podem deixar ficheiros órfãos; a
-limpeza de ficheiros e cópias de segurança deve ter em conta a base de dados.
+As imagens usam o mesmo UploadThing configurado para os apontamentos, sem
+depender do disco persistente do Render. São aceites uma a três imagens JPEG,
+PNG ou WebP, até 10 MiB por ficheiro (até 30 MiB por pedido), verificando extensão,
+MIME e assinatura. Aplicam-se os limites do plano do fornecedor.
+A API mantém as rotas autenticadas de imagens e os headers de segurança;
+os URLs diretos do CDN são públicos. Retirar ou concluir uma publicação mantém
+as imagens armazenadas, como anteriormente; a substituição elimina as antigas
+apenas depois de guardar as novas referências. Aplica-se a política de falhas
+e recuperação manual descrita na secção de apontamentos.
 
 As operações transacionais de conversas exigem MongoDB em **replica set**.
 Garante que as coleções e índices são criados antes de receber pedidos,

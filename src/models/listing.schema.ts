@@ -7,6 +7,26 @@ import {
 
 export type ListingDocument = HydratedDocument<Listing>;
 
+@Schema({ _id: false })
+export class MarketplaceImage {
+  @Prop({ required: true })
+  storageKey!: string;
+
+  @Prop({ required: true })
+  url!: string;
+
+  @Prop({ required: true })
+  originalName!: string;
+
+  @Prop({ required: true, enum: ['image/jpeg', 'image/png', 'image/webp'] })
+  mimeType!: string;
+
+  @Prop({ required: true, min: 1 })
+  size!: number;
+}
+
+const MarketplaceImageSchema = SchemaFactory.createForClass(MarketplaceImage);
+
 export const MARKETPLACE_CATEGORIES = [
   'books',
   'electronics',
@@ -72,8 +92,8 @@ export class Listing {
   @Prop({ type: String, enum: MARKETPLACE_CONDITIONS, default: null })
   condition!: string | null;
 
-  @Prop({ type: [String], default: [] })
-  images!: string[];
+  @Prop({ type: [MarketplaceImageSchema], default: [] })
+  images!: MarketplaceImage[];
 
   @Prop({
     required: true,

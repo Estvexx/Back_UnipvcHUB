@@ -10,9 +10,10 @@ import { MarketplaceConversationsService } from '../services/marketplace-convers
 import { MarketplaceGateway } from './marketplace.gateway';
 import { RepositoriesModule } from './repositories.module';
 import { UsersModule } from './users.module';
+import { StorageModule } from './storage.module';
 
 @Module({
-  imports: [ModelsModule, RepositoriesModule, UsersModule],
+  imports: [ModelsModule, RepositoriesModule, UsersModule, StorageModule],
   controllers: [MarketplaceController],
   providers: [
     ListingsRepository,

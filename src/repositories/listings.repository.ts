@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { ClientSession, Model } from 'mongoose';
-import { Listing } from '../models/listing.schema';
+import { Listing, type MarketplaceImage } from '../models/listing.schema';
 
 @Injectable()
 export class ListingsRepository {
@@ -37,7 +37,7 @@ export class ListingsRepository {
   updateActiveListing(
     id: string,
     update: Record<string, unknown>,
-    previousImages?: string[],
+    previousImages?: MarketplaceImage[],
   ) {
     return this.listings
       .findOneAndUpdate(
