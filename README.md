@@ -39,6 +39,47 @@ automática de imports e a regra `useImportType` estão desativadas: classes uti
 dependências ou como DTOs precisam de imports normais para os metadados em
 tempo de execução, não de `import type`.
 
+### Variáveis de ambiente e Render
+
+O `.env.example` distingue as variáveis do backend das usadas apenas pelo
+Keycloak/PostgreSQL do `compose.yaml` local e pelas ferramentas de teste/importação.
+`KEYCLOAK_ISSUER` e `KEYCLOAK_AUDIENCE` são obrigatórias: o backend usa-as para
+validar o emissor e a audiência dos tokens. Os exemplos locais são
+`http://localhost:8080/realms/unipvc-hub` e `unipvc-api`, respetivamente.
+
+No serviço de backend do Render, configura:
+
+```dotenv
+NODE_ENV=production
+MONGODB_URI=<URI_PRIVADA_DO_ATLAS>
+UPLOADTHING_TOKEN=<TOKEN_PRIVADO>
+KEYCLOAK_ISSUER=https://unipvchubauth.duckdns.org/realms/unipvc-hub
+KEYCLOAK_AUDIENCE=unipvc-api
+SCALAR_REDIRECT_URI=https://ENDERECO_DO_BACKEND.onrender.com/docs
+```
+
+Substitui os marcadores pelos valores reais apenas no ambiente do serviço.
+`MONGODB_URI` e `UPLOADTHING_TOKEN` são privados e nunca devem ser enviados para
+o frontend ou incluídos no Git. No Render, usa o `PORT` fornecido pela plataforma;
+`PORT=3000` é apenas o exemplo de desenvolvimento local.
+
+Não copies o `.env` local inteiro para o Render. O backend usa o Keycloak
+externo e não precisa das variáveis do Compose: `KEYCLOAK_DB_PASSWORD`,
+`KEYCLOAK_ADMIN_USERNAME`, `KEYCLOAK_ADMIN_PASSWORD`, `KEYCLOAK_REALM`,
+`KEYCLOAK_CLIENT` e `UNIPVC_TEST_STAFF_EMAIL`. Não configures também
+`POPULATE_ADMIN_TOKEN` nem `MONGODB_TEST_URI` no serviço de produção.
+
+### Scalar e OAuth2
+
+A documentação em `/docs` lê o callback OAuth2 de `SCALAR_REDIRECT_URI`:
+
+- Local: `http://localhost:3000/docs`.
+- Render: `https://ENDERECO_DO_BACKEND.onrender.com/docs`.
+
+Define a variável no ambiente do backend e regista o mesmo URL nas
+`Valid redirect URIs` do cliente `unipvc-scalar` no Keycloak.
+O endereço do Keycloak continua a ser obtido de `KEYCLOAK_ISSUER`.
+
 ### Importação de dados académicos
 
 O scraper em `scraper/` produz `unipvc_dados.json`, incluído no repositório.
