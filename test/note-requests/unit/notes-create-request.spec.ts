@@ -9,9 +9,8 @@ describe('criação de note para um pedido', () => {
       getOwnProfile: jest.fn().mockResolvedValue({ _id: 'autor' }),
     };
     const files = {
-      validateNoteFiles: jest.fn(),
-      saveNoteFiles: jest.fn().mockResolvedValue([{ storageKey: 'ficheiro' }]),
-      deleteNoteFile: jest.fn().mockResolvedValue(undefined),
+      uploadNoteFiles: jest.fn().mockResolvedValue([{ storageKey: 'ficheiro' }]),
+      discardNoteFiles: jest.fn().mockResolvedValue(undefined),
     };
     const config = { getOrThrow: jest.fn().mockReturnValue('client') };
     const subjects = {
@@ -45,6 +44,8 @@ describe('criação de note para um pedido', () => {
       NotFoundException,
     );
     expect(notes.createNote).not.toHaveBeenCalled();
-    expect(files.deleteNoteFile).toHaveBeenCalledWith('ficheiro');
+    expect(files.discardNoteFiles).toHaveBeenCalledWith(
+      [{ storageKey: 'ficheiro' }], 'createNote:autor',
+    );
   });
 });

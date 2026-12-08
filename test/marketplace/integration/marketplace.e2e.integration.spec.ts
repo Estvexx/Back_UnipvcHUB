@@ -1,8 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { Readable } from 'node:stream';
 import type { Server } from 'node:http';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { getConnectionToken } from '@nestjs/mongoose';
 import { Test } from '@nestjs/testing';
@@ -12,6 +10,8 @@ import { io, type Socket } from 'socket.io-client';
 import request from 'supertest';
 import { AppModule } from '../../../src/app.module';
 import { TokenVerifierService } from '../../../src/auth/token-verifier.service';
+import { UploadThingService } from '../../../src/services/uploadthing.service';
+import type { UploadedFile, StoredFile } from '../../../src/common/files/uploaded-file';
 
 jest.mock('jose', () => ({
   createRemoteJWKSet: jest.fn(),
@@ -26,7 +26,7 @@ describe('Marketplace HTTP e Socket.IO', () => {
   let app: INestApplication;
   let connection: Connection;
   let base: string;
-  let uploads: string;
+  const uploadedFiles = new Map<string, Buffer>();
   const sockets: Socket[] = [];
   const dbName = `marketplace_e2e_test_${randomUUID().replace(/-/g, '')}`;
   const auth = (name: string) => `Bearer ${name}`;
@@ -83,9 +83,21 @@ describe('Marketplace HTTP e Socket.IO', () => {
     );
     process.env.KEYCLOAK_ISSUER = 'https://keycloak.invalid/realms/test';
     process.env.KEYCLOAK_AUDIENCE = 'api';
-    uploads = await mkdtemp(join(tmpdir(), 'marketplace-e2e-'));
-    process.env.MARKETPLACE_UPLOAD_DIR = uploads;
     const module = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(UploadThingService)
+      .useValue({
+        uploadStoredFiles: (files: UploadedFile[]) => files.map((file) => {
+          const storageKey = randomUUID();
+          uploadedFiles.set(storageKey, file.buffer);
+          return {
+            storageKey, url: `https://test.ufs.sh/f/${storageKey}`,
+            originalName: file.originalname, mimeType: file.mimetype, size: file.size,
+          };
+        }),
+        openStoredFile: (file: StoredFile) => Readable.from([uploadedFiles.get(file.storageKey)!]),
+        deleteStoredFiles: (keys: string[]) => { for (const key of keys) uploadedFiles.delete(key); },
+        discardStoredFiles: (keys: string[]) => { for (const key of keys) uploadedFiles.delete(key); },
+      })
       .overrideProvider(TokenVerifierService)
       .useValue({
         verify: (token: string) => {
@@ -118,7 +130,7 @@ describe('Marketplace HTTP e Socket.IO', () => {
     for (const socket of sockets) socket.disconnect();
     if (connection?.name === dbName) await connection.dropDatabase();
     if (app) await app.close();
-    if (uploads) await rm(uploads, { recursive: true, force: true });
+    uploadedFiles.clear();
   });
 
   it('rejeita ligações Socket.IO sem sessão válida', async () => {
