@@ -87,6 +87,29 @@ remoção de anexos e apontamentos.
 
 ### MongoDB e transações
 
+#### Ligação ao MongoDB Atlas
+
+O backend usa MongoDB Atlas através de `MONGODB_URI`. O `compose.yaml`
+mantém apenas o Keycloak e o respetivo PostgreSQL locais; já não fornece
+MongoDB para desenvolvimento ou testes.
+
+Configura `MONGODB_URI` no ambiente ou no `.env` local com a URI fornecida
+pelo Atlas, indicando a base da aplicação. O exemplo em `.env.example` contém
+apenas marcadores fictícios. Usa as opções fornecidas pelo Atlas, sem impor
+o nome do antigo replica set local. Codifica os caracteres especiais das
+credenciais na URI e garante que o utilizador da base de dados tem as
+permissões necessárias e que o IP do backend está autorizado no Atlas.
+Não partilhes nem registes a URI.
+
+O Atlas suporta as transações usadas pela aplicação; sessões, cascatas,
+atomicidade, índices e validações continuam necessários.
+
+A remoção do serviço MongoDB do Compose não elimina volumes nem contentores
+existentes. Preserva os dados locais antigos e as cópias de segurança para
+eventual recuperação, bem como os anexos em `uploads/`. Não uses
+`docker compose down -v`: esse comando remove os volumes, incluindo o do
+PostgreSQL do Keycloak.
+
 #### Pedidos de apontamentos
 
 Os pedidos usam `note_requests` e as ligações aos apontamentos usam
@@ -120,31 +143,20 @@ MongoDB tem de ter permissões para criar e remover essa base. Se a ligação ou
 o processo terminar inesperadamente, poderá ser necessário removê-la
 manualmente. Não partilhes nem registes a URI se contiver credenciais.
 
+O projeto já não fornece um MongoDB local para estes testes. Disponibiliza
+um replica set dedicado a testes e define `MONGODB_TEST_URI` no ambiente do
+processo; não dependas apenas do `.env`, pois os testes de repositórios não
+o carregam. Não executes estes testes no Atlas da aplicação, mesmo indicando
+outro nome de base: criam índices e dados e removem bases temporárias.
+`npm run test:all` também exige este destino de teste seguro.
+
 O índice único `school_name_unique_insensitive` requer collation portuguesa de
 força 1. Em bases existentes, verifica duplicados e o índice instalado antes
 de o criar ou alterar: a alteração do schema não substitui índices antigos.
 
-A desativação de polos usa transações para evitar alterações parciais. O
-`compose.yaml` configura um replica set local de um único membro, preservando
-o volume `mongo_data` e a autenticação. A cascata desativa os cursos ativos e
-as suas disciplinas, bem como os espaços do polo. O restauro reativa apenas o
-polo.
-
-Antes de arrancar:
-
-1. Define `MONGO_REPLICA_KEY` no `.env` com uma chave aleatória base64 de
-   64 a 1024 caracteres. Por exemplo, gera-a localmente com
-   `openssl rand -base64 756` e coloca o resultado numa única linha. Não
-   partilhes nem registes a chave.
-2. Acrescenta `replicaSet=rs0` à `MONGODB_URI` no `.env`, como no
-   `.env.example`. A configuração anunciada usa `127.0.0.1` e destina-se ao
-   backend executado na máquina, não noutro contentor.
-3. Executa `docker compose up -d mongo` e aguarda que o serviço fique
-   saudável com `docker compose ps`. A inicialização é automática e não
-   remove o volume. Mantém as credenciais do MongoDB já existente.
-
-A chave é criada num ficheiro temporário com permissões restritas em cada
-arranque. Não uses `docker compose down -v`: esse comando remove os volumes.
+A desativação de polos usa transações para evitar alterações parciais.
+A cascata desativa os cursos ativos e as suas disciplinas, bem como os
+espaços do polo. O restauro reativa apenas o polo.
 
 Os espaços antigos sem o campo `active` são considerados ativos pela cascata.
 Os novos tipos de formação aceites em `Course.degree` são `CTeSP`,
