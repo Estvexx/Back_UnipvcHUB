@@ -14,9 +14,10 @@ import { SchoolsService } from '../services/schools.service';
 import { SubjectsService } from '../services/subjects.service';
 import { UsersModule } from './users.module';
 import { RepositoriesModule } from './repositories.module';
+import { StorageModule } from './storage.module';
 
 @Module({
-  imports: [ModelsModule, RepositoriesModule, UsersModule],
+  imports: [ModelsModule, RepositoriesModule, UsersModule, StorageModule],
   controllers: [
     SchoolsController,
     CoursesController,

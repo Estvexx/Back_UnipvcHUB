@@ -8,16 +8,18 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { JWTPayload } from 'jose';
 import { getClientRoles } from '../auth/client-roles';
+import type { UploadedFile } from '../common/files/uploaded-file';
 import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateNoteDto } from '../dto/notes/create-note.dto';
 import type { ListAllNotesQueryDto } from '../dto/notes/list-all-notes-query.dto';
 import type { UpdateNoteDto } from '../dto/notes/update-note.dto';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
+import type { NoteDocument } from '../models/note.schema';
 import { CoursesRepository } from '../repositories/courses.repository';
 import { NotesRepository } from '../repositories/notes.repository';
 import { NoteRequestsRepository } from '../repositories/note-requests.repository';
 import { SubjectsRepository } from '../repositories/subjects.repository';
-import { NoteFilesService, UploadedNoteFile } from './note-files.service';
+import { NoteFilesService } from './note-files.service';
 import { UsersService } from './users.service';
 
 type StoredNote = NonNullable<
@@ -121,14 +123,18 @@ export class NotesService {
   async createNote(
     payload: JWTPayload,
     dto: CreateNoteDto,
-    files: UploadedNoteFile[],
+    files: UploadedFile[],
   ) {
     await this.validateSubjectAndCourseAreActive(dto.subjectId);
     const author = await this.usersService.getOwnProfile(payload);
-    this.noteFilesService.validateNoteFiles(files);
-    const attachments = await this.noteFilesService.saveNoteFiles(files);
+    const operation = `createNote:${author._id.toString()}`;
+    const attachments = await this.noteFilesService.uploadNoteFiles(
+      files,
+      operation,
+    );
+    let note: NoteDocument;
     try {
-      const note = dto.requestId
+      note = dto.requestId
         ? await this.noteRequestsRepository.withTransaction(async (session) => {
             const request =
               await this.noteRequestsRepository.lockActiveNoteRequest(
@@ -158,15 +164,11 @@ export class NotesService {
             author._id.toString(),
             attachments,
           );
-      return this.toPublicNote(note);
     } catch (error) {
-      await Promise.allSettled(
-        attachments.map((attachment) =>
-          this.noteFilesService.deleteNoteFile(attachment.storageKey),
-        ),
-      );
+      await this.noteFilesService.discardNoteFiles(attachments, operation);
       throw error;
     }
+    return this.toPublicNote(note);
   }
 
   async listNotes(
@@ -206,15 +208,32 @@ export class NotesService {
   async addNoteAttachments(
     id: string,
     payload: JWTPayload,
-    files: UploadedNoteFile[],
+    files: UploadedFile[],
   ) {
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
-    this.noteFilesService.validateNoteFiles(files, note.attachments);
-    const attachments = await this.noteFilesService.saveNoteFiles(files);
-    return this.toPublicNote(
-      await this.notesRepository.addNoteAttachments(note, attachments),
+    const operation = `addNoteAttachments:${id}`;
+    const attachments = await this.noteFilesService.uploadNoteFiles(
+      files,
+      operation,
+      note.attachments,
     );
+    let updated: NoteDocument;
+    try {
+      const saved = await this.notesRepository.addNoteAttachments(
+        note,
+        attachments,
+      );
+      if (!saved)
+        throw new ConflictException(
+          'O apontamento foi alterado. Tenta novamente.',
+        );
+      updated = saved;
+    } catch (error) {
+      await this.noteFilesService.discardNoteFiles(attachments, operation);
+      throw error;
+    }
+    return this.toPublicNote(updated);
   }
 
   private findNoteAttachment(
@@ -240,33 +259,39 @@ export class NotesService {
       throw new BadRequestException(
         'O apontamento deve manter pelo menos um anexo.',
       );
-    await this.noteFilesService.deleteNoteFile(attachment.storageKey);
-    return this.toPublicNote(
-      await this.notesRepository.removeNoteAttachment(
-        note,
-        attachment.id.toString(),
-      ),
+    const updated = await this.notesRepository.removeNoteAttachment(
+      note,
+      attachment.id.toString(),
     );
+    if (!updated)
+      throw new ConflictException('O apontamento foi alterado. Tenta novamente.');
+    await this.noteFilesService.deleteNoteFiles(
+      [attachment],
+      `removeNoteAttachment:${id}`,
+    );
+    return this.toPublicNote(updated);
   }
 
   async getNoteAttachmentFile(
     id: string,
     attachmentId: string,
     payload: JWTPayload,
+    signal?: AbortSignal,
   ) {
     const note = await this.getNote(id);
     await this.validateNoteIsReadable(note, payload);
     const attachment = this.findNoteAttachment(note, attachmentId);
     return {
       attachment,
-      path: await this.noteFilesService.getNoteFilePath(attachment.storageKey),
+      stream: await this.noteFilesService.openNoteFile(attachment, signal),
     };
   }
 
-  async getNoteFilesForDownload(
+  async createNoteDownload(
     id: string,
     payload: JWTPayload,
     attachmentIds?: string[],
+    signal?: AbortSignal,
   ) {
     const note = await this.getNote(id);
     await this.validateNoteIsReadable(note, payload);
@@ -287,14 +312,7 @@ export class NotesService {
       throw new NotFoundException('Não existem anexos para descarregar.');
     }
 
-    return Promise.all(
-      attachments.map(async (attachment) => ({
-        originalName: attachment.originalName,
-        path: await this.noteFilesService.getNoteFilePath(
-          attachment.storageKey,
-        ),
-      })),
-    );
+    return this.noteFilesService.createNoteArchive(attachments, signal);
   }
 
   async restoreNote(id: string) {
@@ -308,9 +326,12 @@ export class NotesService {
   async deleteNote(id: string, payload: JWTPayload): Promise<void> {
     const note = await this.getNote(id);
     await this.validateNoteIsManageable(note, payload);
-    await this.notesRepository.deleteNote(note);
-    for (const attachment of note.attachments) {
-      await this.noteFilesService.deleteNoteFile(attachment.storageKey);
+    if (!(await this.notesRepository.deleteNote(note))) {
+      throw new ConflictException('O apontamento foi alterado. Tenta novamente.');
     }
+    await this.noteFilesService.deleteNoteFiles(
+      note.attachments,
+      `deleteNote:${id}`,
+    );
   }
 }

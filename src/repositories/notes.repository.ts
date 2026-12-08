@@ -114,16 +114,25 @@ export class NotesRepository {
     return note.save();
   }
 
-  async addNoteAttachments(note: NoteDocument, attachments: NoteAttachment[]) {
-    note.attachments.push(...attachments);
-    return note.save();
+  addNoteAttachments(note: NoteDocument, attachments: NoteAttachment[]) {
+    // O snapshot protege os limites validados pelo service de alterações concorrentes.
+    return this.notes
+      .findOneAndUpdate(
+        { _id: note._id, __v: note.__v, status: note.status },
+        { $push: { attachments: { $each: attachments } }, $inc: { __v: 1 } },
+        { new: true, runValidators: true },
+      )
+      .exec();
   }
 
-  async removeNoteAttachment(note: NoteDocument, attachmentId: string) {
-    note.attachments = note.attachments.filter(
-      (item) => item.id.toString() !== attachmentId,
-    );
-    return note.save();
+  removeNoteAttachment(note: NoteDocument, attachmentId: string) {
+    return this.notes
+      .findOneAndUpdate(
+        { _id: note._id, __v: note.__v, status: note.status },
+        { $pull: { attachments: { id: attachmentId } }, $inc: { __v: 1 } },
+        { new: true, runValidators: true },
+      )
+      .exec();
   }
 
   async restoreNote(note: NoteDocument) {
@@ -131,12 +140,19 @@ export class NotesRepository {
     return note.save();
   }
 
-  async deleteNote(note: NoteDocument): Promise<void> {
+  async deleteNote(note: NoteDocument): Promise<boolean> {
     const session = await this.connection.startSession();
     try {
-      await session.withTransaction(async () => {
-        await this.notes.deleteOne({ _id: note._id }, { session }).exec();
+      return await session.withTransaction(async () => {
+        const result = await this.notes
+          .deleteOne(
+            { _id: note._id, __v: note.__v, status: note.status },
+            { session },
+          )
+          .exec();
+        if (!result.deletedCount) return false;
         await this.links.deleteMany({ noteId: note._id }, { session }).exec();
+        return true;
       });
     } finally {
       await session.endSession();

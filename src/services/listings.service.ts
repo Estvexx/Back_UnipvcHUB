@@ -9,6 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import type { JWTPayload } from 'jose';
 import { Types } from 'mongoose';
 import { getClientRoles } from '../auth/client-roles';
+import type { UploadedFile } from '../common/files/uploaded-file';
 import { createPaginatedResponse } from '../common/pagination/create-paginated-response';
 import { ensureNonEmptyUpdate } from '../common/validation/ensure-non-empty-update';
 import type { CreateListingDto } from '../dto/marketplace/create-listing.dto';
@@ -22,7 +23,6 @@ import { MarketplaceConversationsRepository } from '../repositories/marketplace-
 import { UsersRepository } from '../repositories/users.repository';
 import { MarketplaceFilesService } from './marketplace-files.service';
 import { toPublicListing } from './mappers/to-public-listing';
-import type { UploadedNoteFile } from './note-files.service';
 import { UsersService } from './users.service';
 
 @Injectable()
@@ -88,7 +88,7 @@ export class ListingsService {
   async createMarketplaceListing(
     payload: JWTPayload,
     dto: CreateListingDto,
-    images: UploadedNoteFile[],
+    images: UploadedFile[],
   ) {
     if (
       dto.kind === 'request' &&
@@ -116,23 +116,25 @@ export class ListingsService {
         'Indica o estado do bem e o preço de venda quando aplicável.',
       );
     const ownerId = await this.userId(payload);
-    const keys =
+    const operation = `createMarketplaceListing:${ownerId}`;
+    const stored =
       dto.kind === 'offer'
-        ? await this.files.saveMarketplaceImages(images)
+        ? await this.files.uploadMarketplaceImages(images, operation)
         : [];
+    let listing: ListingDocument;
     try {
-      const listing = await this.repository.createListing({
+      listing = await this.repository.createListing({
         ...dto,
         ownerId: new Types.ObjectId(ownerId),
-        images: keys,
+        images: stored,
         condition: dto.condition ?? null,
         priceCents: dto.priceCents ?? null,
       });
-      return this.listingResponse(listing);
     } catch (error) {
-      await this.files.deleteMarketplaceImages(keys);
+      await this.files.discardMarketplaceImages(stored, operation);
       throw error;
     }
+    return this.listingResponse(listing);
   }
 
   async listMarketplaceListings(
@@ -196,36 +198,51 @@ export class ListingsService {
   async replaceMarketplaceImages(
     id: string,
     payload: JWTPayload,
-    images: UploadedNoteFile[],
+    images: UploadedFile[],
   ) {
     const listing = await this.visibleListing(id, payload);
     await this.ensureCanManage(listing, payload);
     if (listing.kind !== 'offer')
       throw new BadRequestException('Os pedidos não têm fotografias.');
-    const keys = await this.files.saveMarketplaceImages(images);
+    if (listing.status !== 'active')
+      throw new NotFoundException('Publicação não encontrada.');
+    const operation = `replaceMarketplaceImages:${id}`;
+    const stored = await this.files.uploadMarketplaceImages(images, operation);
+    let updated: ListingDocument;
     try {
-      const updated = await this.repository.updateActiveListing(
+      const saved = await this.repository.updateActiveListing(
         id,
-        { images: keys },
+        { images: stored },
         listing.images,
       );
-      if (!updated)
+      if (!saved)
         throw new ConflictException(
           'A publicação foi alterada. Tenta novamente.',
         );
-      await this.files.deleteMarketplaceImages(listing.images);
-      return this.listingResponse(updated);
+      updated = saved;
     } catch (error) {
-      await this.files.deleteMarketplaceImages(keys);
+      await this.files.discardMarketplaceImages(stored, operation);
       throw error;
     }
+    // Já houve commit: uma falha desta limpeza nunca pode apagar as imagens novas.
+    await this.files.deleteMarketplaceImages(listing.images, operation);
+    return this.listingResponse(updated);
   }
 
-  async readMarketplaceImage(id: string, index: number, payload: JWTPayload) {
+  async readMarketplaceImage(
+    id: string,
+    index: number,
+    payload: JWTPayload,
+    signal?: AbortSignal,
+  ) {
     const listing = await this.visibleListing(id, payload);
-    const key = listing.images[index];
-    if (!key) throw new NotFoundException('Fotografia não encontrada.');
-    return this.files.readMarketplaceImage(key);
+    const image = listing.images[index];
+    if (!image) throw new NotFoundException('Fotografia não encontrada.');
+    return {
+      stream: await this.files.openMarketplaceImage(image, signal),
+      mime: image.mimeType,
+      size: image.size,
+    };
   }
 
   async closeMarketplaceListing(

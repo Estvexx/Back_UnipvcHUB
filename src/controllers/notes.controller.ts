@@ -1,6 +1,3 @@
-import { createReadStream } from 'node:fs';
-import { basename, extname } from 'node:path';
-import type { PassThrough } from 'node:stream';
 import {
   Body,
   Controller,
@@ -13,7 +10,6 @@ import {
   Query,
   Req,
   Res,
-  StreamableFile,
   UnauthorizedException,
   UploadedFiles,
   UseInterceptors,
@@ -27,9 +23,14 @@ import {
 } from '@nestjs/swagger';
 import type { Response } from 'express';
 import type { JWTPayload } from 'jose';
-import { ZipFile } from 'yazl';
 import { Roles } from '../auth/decorators/roles.decorator';
 import type { AuthenticatedRequest } from '../auth/guards/authentication.guard';
+import {
+  downloadSignal,
+  inlineDisposition,
+  streamDownload,
+} from '../common/files/download-response';
+import type { UploadedFile } from '../common/files/uploaded-file';
 import { NoteFilesInterceptor } from '../common/interceptors/note-files.interceptor';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateNoteDto } from '../dto/notes/create-note.dto';
@@ -37,7 +38,6 @@ import { DownloadNoteAttachmentsDto } from '../dto/notes/download-note-attachmen
 import { ListAllNotesQueryDto } from '../dto/notes/list-all-notes-query.dto';
 import { ListNotesQueryDto } from '../dto/notes/list-notes-query.dto';
 import { UpdateNoteDto } from '../dto/notes/update-note.dto';
-import type { UploadedNoteFile } from '../services/note-files.service';
 import { NotesService } from '../services/notes.service';
 
 @ApiTags('Notes')
@@ -74,7 +74,7 @@ export class NotesController {
   create(
     @Req() request: AuthenticatedRequest,
     @Body() dto: CreateNoteDto,
-    @UploadedFiles() files: UploadedNoteFile[] = [],
+    @UploadedFiles() files: UploadedFile[] = [],
   ) {
     return this.notes.createNote(this.payload(request), dto, files);
   }
@@ -149,7 +149,7 @@ export class NotesController {
   addAttachments(
     @Param('id', ParseObjectIdPipe) id: string,
     @Req() request: AuthenticatedRequest,
-    @UploadedFiles() files: UploadedNoteFile[] = [],
+    @UploadedFiles() files: UploadedFile[] = [],
   ) {
     return this.notes.addNoteAttachments(id, this.payload(request), files);
   }
@@ -189,54 +189,13 @@ export class NotesController {
     @Body() dto: DownloadNoteAttachmentsDto,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const files = await this.notes.getNoteFilesForDownload(
+    const stream = await this.notes.createNoteDownload(
       id,
       this.payload(request),
       dto?.attachmentIds,
+      downloadSignal(response),
     );
-    const archive = new ZipFile();
-    const output = archive.outputStream as PassThrough;
-    const openFiles = new Set<ReturnType<typeof createReadStream>>();
-    const fail = () => {
-      for (const file of openFiles) file.destroy();
-      output.destroy(new Error('Não foi possível gerar o ficheiro ZIP.'));
-    };
-    archive.on('error', fail);
-    output.on('error', () => undefined);
-    response.on('close', () => {
-      if (!response.writableEnded) {
-        for (const file of openFiles) file.destroy();
-        output.destroy();
-      }
-    });
-
-    const names = new Set<string>();
-    for (const file of files) {
-      const original =
-        basename(file.originalName.replace(/\\/g, '/')).replace(
-          /^[a-zA-Z]:/,
-          '',
-        ) || 'ficheiro';
-      const extension = extname(original);
-      const base = original.slice(0, original.length - extension.length);
-      let name = original;
-      let suffix = 2;
-      while (names.has(name.toLowerCase())) {
-        name = `${base} (${suffix++})${extension}`;
-      }
-      names.add(name.toLowerCase());
-      archive.addReadStreamLazy(name, { compressionLevel: 1 }, (callback) => {
-        const stream = createReadStream(file.path);
-        openFiles.add(stream);
-        stream.on('error', fail);
-        stream.on('close', () => openFiles.delete(stream));
-        callback(null, stream);
-      });
-    }
-    archive.end();
-    response.setHeader('X-Content-Type-Options', 'nosniff');
-    response.setHeader('Cache-Control', 'private, no-store');
-    return new StreamableFile(output, {
+    return streamDownload(response, stream, {
       type: 'application/zip',
       disposition: `attachment; filename="apontamento-${id}.zip"`,
     });
@@ -248,21 +207,16 @@ export class NotesController {
     request: AuthenticatedRequest,
     response: Response,
   ) {
-    const { attachment, path } = await this.notes.getNoteAttachmentFile(
+    const { attachment, stream } = await this.notes.getNoteAttachmentFile(
       id,
       attachmentId,
       this.payload(request),
+      downloadSignal(response),
     );
-    response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Content-Security-Policy', 'sandbox');
-    response.setHeader('Cache-Control', 'private, no-store');
-    const filename = encodeURIComponent(attachment.originalName).replace(
-      /['() *]/g,
-      (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
-    );
-    return new StreamableFile(createReadStream(path), {
+    return streamDownload(response, stream, {
       type: attachment.mimeType,
-      disposition: `inline; filename="ficheiro"; filename*=UTF-8''${filename}`,
+      disposition: inlineDisposition(attachment.originalName),
       length: attachment.size,
     });
   }

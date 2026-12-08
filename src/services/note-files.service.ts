@@ -1,53 +1,43 @@
-import { randomUUID } from 'node:crypto';
-import { mkdir, stat, unlink, writeFile } from 'node:fs/promises';
-import { basename, extname, join, resolve } from 'node:path';
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Readable, type PassThrough } from 'node:stream';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Types } from 'mongoose';
+import { ZipFile } from 'yazl';
+import {
+  uniqueDownloadNames,
+  validateUploadedFile,
+} from '../common/files/file-validation';
+import type { UploadedFile } from '../common/files/uploaded-file';
 import type { NoteAttachment } from '../models/note.schema';
-
-export interface UploadedNoteFile {
-  originalname: string;
-  mimetype: string;
-  size: number;
-  buffer: Buffer;
-}
+import { UploadThingService } from './uploadthing.service';
 
 @Injectable()
 export class NoteFilesService {
-  readonly directory: string;
+  private readonly logger = new Logger(NoteFilesService.name);
   readonly maxImages: number;
   readonly maxPdfs: number;
   readonly maxFileBytes: number;
   readonly maxTotalBytes: number;
 
-  constructor(config: ConfigService) {
-    this.directory = resolve(
-      config.get<string>('NOTES_UPLOAD_DIR') || 'uploads/notes',
-    );
-    this.maxImages = this.getPositiveIntegerConfig(
-      config,
-      'NOTES_MAX_IMAGES',
-      10,
-    );
-    this.maxPdfs = this.getPositiveIntegerConfig(config, 'NOTES_MAX_PDFS', 3);
-    this.maxFileBytes = this.getPositiveIntegerConfig(
+  constructor(
+    config: ConfigService,
+    private readonly storage: UploadThingService,
+  ) {
+    this.maxImages = this.getPositiveNoteLimit(config, 'NOTES_MAX_IMAGES', 10);
+    this.maxPdfs = this.getPositiveNoteLimit(config, 'NOTES_MAX_PDFS', 3);
+    this.maxFileBytes = this.getPositiveNoteLimit(
       config,
       'NOTES_MAX_FILE_BYTES',
       10 * 1024 * 1024,
     );
-    this.maxTotalBytes = this.getPositiveIntegerConfig(
+    this.maxTotalBytes = this.getPositiveNoteLimit(
       config,
       'NOTES_MAX_TOTAL_BYTES',
       50 * 1024 * 1024,
     );
   }
 
-  private getPositiveIntegerConfig(
+  private getPositiveNoteLimit(
     config: ConfigService,
     key: string,
     fallback: number,
@@ -60,33 +50,8 @@ export class NoteFilesService {
     return Number(raw);
   }
 
-  private detectFileMimeType(buffer: Buffer): string | null {
-    if (buffer.subarray(0, 5).equals(Buffer.from('%PDF-')))
-      return 'application/pdf';
-    if (
-      buffer.length >= 3 &&
-      buffer[0] === 0xff &&
-      buffer[1] === 0xd8 &&
-      buffer[2] === 0xff
-    )
-      return 'image/jpeg';
-    if (
-      buffer
-        .subarray(0, 8)
-        .equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
-    )
-      return 'image/png';
-    if (
-      buffer.length >= 12 &&
-      buffer.toString('ascii', 0, 4) === 'RIFF' &&
-      buffer.toString('ascii', 8, 12) === 'WEBP'
-    )
-      return 'image/webp';
-    return null;
-  }
-
   validateNoteFiles(
-    files: UploadedNoteFile[],
+    files: UploadedFile[],
     existing: NoteAttachment[] = [],
   ): void {
     if (!files.length)
@@ -99,33 +64,8 @@ export class NoteFilesService {
     ).length;
     let total = existing.reduce((sum, file) => sum + file.size, 0);
     for (const file of files) {
-      const type = this.detectFileMimeType(file.buffer);
-      const extension = extname(file.originalname).toLowerCase();
-      const extensions: Record<string, string[]> = {
-        'application/pdf': ['.pdf'],
-        'image/jpeg': ['.jpg', '.jpeg'],
-        'image/png': ['.png'],
-        'image/webp': ['.webp'],
-      };
-      if (
-        !type ||
-        type !== file.mimetype ||
-        !extensions[type].includes(extension)
-      ) {
-        throw new BadRequestException(
-          'Apenas são aceites ficheiros PDF, JPEG, PNG ou WebP válidos.',
-        );
-      }
-      if (
-        file.size < 1 ||
-        file.size !== file.buffer.length ||
-        file.size > this.maxFileBytes
-      ) {
-        throw new BadRequestException(
-          'O tamanho de um dos ficheiros é inválido ou excede o limite.',
-        );
-      }
-      if (type === 'application/pdf') pdfs++;
+      validateUploadedFile(file, this.maxFileBytes, true);
+      if (file.mimetype === 'application/pdf') pdfs++;
       else images++;
       total += file.size;
     }
@@ -140,73 +80,116 @@ export class NoteFilesService {
     }
   }
 
-  async saveNoteFiles(files: UploadedNoteFile[]): Promise<NoteAttachment[]> {
-    await mkdir(this.directory, { recursive: true });
-    const attachments: NoteAttachment[] = [];
-    try {
-      for (const file of files) {
-        const storageKey = randomUUID();
-        await writeFile(join(this.directory, storageKey), file.buffer, {
-          flag: 'wx',
-          mode: 0o600,
-        });
-        const originalName =
-          Array.from(basename(file.originalname.replace(/\\/g, '/')))
-            .filter((char) => {
-              const code = char.charCodeAt(0);
-              return code >= 32 && code !== 127;
-            })
-            .slice(0, 255)
-            .join('') || 'ficheiro';
-        attachments.push({
-          id: new Types.ObjectId(),
-          originalName,
-          mimeType: file.mimetype,
-          size: file.size,
-          storageKey,
-        });
-      }
-      return attachments;
-    } catch (error) {
-      await Promise.allSettled(
-        attachments.map((attachment) =>
-          unlink(join(this.directory, attachment.storageKey)),
-        ),
+  async uploadNoteFiles(
+    files: UploadedFile[],
+    operation: string,
+    existing: NoteAttachment[] = [],
+  ): Promise<NoteAttachment[]> {
+    this.validateNoteFiles(files, existing);
+    const stored = await this.storage.uploadStoredFiles(files, operation);
+    return stored.map((file) => ({ ...file, id: new Types.ObjectId() }));
+  }
+
+  deleteNoteFiles(
+    attachments: NoteAttachment[],
+    operation: string,
+  ): Promise<void> {
+    return this.storage.deleteStoredFiles(
+      attachments.map((file) => file.storageKey),
+      operation,
+    );
+  }
+
+  discardNoteFiles(
+    attachments: NoteAttachment[],
+    operation: string,
+  ): Promise<void> {
+    return this.storage.discardStoredFiles(
+      attachments.map((file) => file.storageKey),
+      operation,
+    );
+  }
+
+  openNoteFile(
+    attachment: NoteAttachment,
+    signal?: AbortSignal,
+  ): Promise<Readable> {
+    return this.storage.openStoredFile(attachment, signal);
+  }
+
+  async createNoteArchive(
+    attachments: NoteAttachment[],
+    signal?: AbortSignal,
+  ): Promise<Readable> {
+    // Verifica todos os ficheiros antes de enviar headers, sem descarregar os corpos.
+    for (const attachment of attachments)
+      await this.storage.checkStoredFile(attachment, signal);
+    signal?.throwIfAborted();
+    const archive = new ZipFile();
+    const output = archive.outputStream as PassThrough;
+    const controller = new AbortController();
+    const combined = AbortSignal.any([
+      controller.signal,
+      ...(signal ? [signal] : []),
+    ]);
+    let active: Readable | undefined;
+    let failed = false;
+    const fail = () => {
+      if (failed) return;
+      failed = true;
+      controller.abort();
+      active?.destroy();
+      output.destroy(new Error('Não foi possível gerar o ficheiro ZIP.'));
+    };
+    const cancel = () =>
+      archive.emit('error', new Error('Download cancelado.'));
+    archive.on('error', fail);
+    output.on('error', () => this.logger.warn('Geração do ZIP interrompida.'));
+    signal?.addEventListener('abort', cancel, { once: true });
+    output.once('close', () => {
+      signal?.removeEventListener('abort', cancel);
+      if (!output.readableEnded) cancel();
+      controller.abort();
+    });
+
+    const names = uniqueDownloadNames(
+      attachments.map((file) => file.originalName),
+    );
+    attachments.forEach((attachment, index) => {
+      archive.addReadStreamLazy(
+        names[index],
+        {
+          compressionLevel: 1,
+          size: attachment.size,
+        },
+        (callback) => {
+          void this.storage.openStoredFile(attachment, combined).then(
+            (stream) => {
+              if (combined.aborted) {
+                stream.destroy();
+                callback(new Error('Download cancelado.'), Readable.from([]));
+                return;
+              }
+              active = stream;
+              stream.once('close', () => {
+                if (active === stream) active = undefined;
+              });
+              stream.once('error', () =>
+                archive.emit('error', new Error('Falha na leitura do anexo.')),
+              );
+              callback(null, stream);
+            },
+            () =>
+              callback(
+                new Error('Não foi possível obter o anexo.'),
+                Readable.from([]),
+              ),
+          );
+        },
       );
-      throw error;
-    }
-  }
-
-  private resolveNoteFilePath(storageKey: string): string {
-    if (
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
-        storageKey,
-      )
-    ) {
-      throw new NotFoundException('Ficheiro não encontrado.');
-    }
-    return join(this.directory, storageKey);
-  }
-
-  async getNoteFilePath(storageKey: string): Promise<string> {
-    const path = this.resolveNoteFilePath(storageKey);
-    try {
-      const info = await stat(path);
-      if (!info.isFile())
-        throw new NotFoundException('Ficheiro não encontrado.');
-      return path;
-    } catch (error) {
-      if (
-        error instanceof NotFoundException ||
-        (error as NodeJS.ErrnoException).code === 'ENOENT'
-      ) {
-        throw new NotFoundException('Ficheiro não encontrado.');
-      }
-      throw error;
-    }
-  }
-
-  async deleteNoteFile(storageKey: string): Promise<void> {
-    await unlink(this.resolveNoteFilePath(storageKey));
+    });
+    archive.end();
+    if (signal?.aborted) cancel();
+    return output;
   }
 }

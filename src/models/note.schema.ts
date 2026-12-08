@@ -26,6 +26,9 @@ export class NoteAttachment {
 
   @Prop({ required: true })
   storageKey!: string;
+
+  @Prop({ required: true })
+  url!: string;
 }
 
 export const NoteAttachmentSchema =

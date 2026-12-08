@@ -20,6 +20,8 @@ import { FilesInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import type { AuthenticatedRequest } from '../auth/guards/authentication.guard';
+import { downloadSignal, streamDownload } from '../common/files/download-response';
+import type { UploadedFile } from '../common/files/uploaded-file';
 import { ParseObjectIdPipe } from '../common/pipes/parse-object-id.pipe';
 import { CreateListingDto } from '../dto/marketplace/create-listing.dto';
 import {
@@ -29,7 +31,6 @@ import {
 } from '../dto/marketplace/marketplace.dto';
 import { ListingsService } from '../services/listings.service';
 import { MarketplaceConversationsService } from '../services/marketplace-conversations.service';
-import type { UploadedNoteFile } from '../services/note-files.service';
 
 const images = FilesInterceptor('images', 3, {
   limits: { fileSize: 10 * 1024 * 1024, files: 3, fields: 10, fieldSize: 8192 },
@@ -76,7 +77,7 @@ export class MarketplaceController {
   createListing(
     @Req() req: AuthenticatedRequest,
     @Body() dto: CreateListingDto,
-    @UploadedFiles() files: UploadedNoteFile[] = [],
+    @UploadedFiles() files: UploadedFile[] = [],
   ) {
     return this.marketplace.createMarketplaceListing(
       this.payload(req),
@@ -139,7 +140,7 @@ export class MarketplaceController {
   replaceImages(
     @Param('id', ParseObjectIdPipe) id: string,
     @Req() req: AuthenticatedRequest,
-    @UploadedFiles() files: UploadedNoteFile[] = [],
+    @UploadedFiles() files: UploadedFile[] = [],
   ) {
     return this.marketplace.replaceMarketplaceImages(
       id,
@@ -153,17 +154,18 @@ export class MarketplaceController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Param('index', ParseIntPipe) index: number,
     @Req() req: AuthenticatedRequest,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const image = await this.marketplace.readMarketplaceImage(
       id,
       index,
       this.payload(req),
+      downloadSignal(res),
     );
-    res.setHeader('Content-Type', image.mime);
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Cache-Control', 'private, no-store');
-    res.send(image.buffer);
+    return streamDownload(res, image.stream, {
+      type: image.mime,
+      length: image.size,
+    });
   }
 
   @Post('listings/:id/complete')
