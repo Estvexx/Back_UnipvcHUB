@@ -60,7 +60,8 @@ async function bootstrap() {
             flows: {
               authorizationCode: {
                 "x-scalar-client-id": "unipvc-scalar",
-                "x-scalar-redirect-uri": "http://localhost:3000/docs",
+                "x-scalar-redirect-uri":
+                  config.getOrThrow<string>("SCALAR_REDIRECT_URI"),
                 "x-usePkce": "SHA-256",
                 selectedScopes: ["openid", "profile", "email"],
               },
